@@ -1,0 +1,33 @@
+<good-main-view layout="page">
+  <good-heading-1>QR code</good-heading-1>
+  <good-summary>Hand text or a link to another device with a locally generated SVG and useful defaults.</good-summary>
+  <good-section>
+    <good-paragraph>Supply a value to get a 192 px symbol with error correction M, four quiet modules, and black on white in both themes. No remote image service, canvas, or additional Angular QR package is needed.</good-paragraph>
+    <good-group title="Works with one input" appearance="plain">
+      <good-qr-code value="https://example.com/scan" ariaLabel="Scan to open the example resource" />
+      <good-link href="https://example.com/scan">Open the example resource</good-link>
+      <good-code-block [code]="minimalCode" language="html" />
+      <good-code-block [code]="importCode" language="typescript" />
+    </good-group>
+    <good-group title="Try a value and reading size" appearance="plain">
+      <good-input label="QR content" [showLabel]="true" [(value)]="value" />
+      <good-range-slider label="QR size in pixels" [showLabel]="true" [min]="128" [max]="384" [step]="16" [(value)]="size" />
+      <good-select label="Error correction" [showLabel]="true" [options]="correctionOptions" [value]="correction()" (valueChange)="setCorrection($event)" />
+      <good-qr-code [value]="value()" [size]="size()" [errorCorrection]="correction()" ariaLabel="QR preview for the entered content" />
+      <good-paragraph>Content stays on this device. Empty content shows an empty state; oversized content shows a local error. Higher correction can need more space. Keep pairing values out of image labels and surrounding source examples.</good-paragraph>
+    </good-group>
+    <good-group title="Custom size, correction, quiet zone, and colors" appearance="plain">
+      <good-qr-code value="https://example.com/scan" [size]="256" errorCorrection="Q" [margin]="6"
+        foreground="#123f7a" background="#ffffff" ariaLabel="Scan to open the example resource" />
+      <good-paragraph>Colors accept opaque #RGB or #RRGGBB values, with a lighter background and at least 4.5:1 contrast. The background includes the quiet zone. Keep the default dark-on-light symbol in Dark Mode; UI surfaces may change around it.</good-paragraph>
+      <good-code-block [code]="configuredCode" language="html" />
+      <good-code-block [code]="configuredTs" language="typescript" />
+    </good-group>
+    <good-group title="Choose the right place" appearance="plain">
+      <good-paragraph>Use a Card, Group, Modal, or detail view near the resource being shared. Keep a normal link alternative for public URLs. Applications own URL, Wi-Fi, contact, payment, and pairing payloads; this component displays their exact text and does not scan or navigate.</good-paragraph>
+      <good-paragraph>Size defaults to 192 and accepts 64–4096 px; margin defaults to four and accepts 4–32 modules. Error correction accepts L, M, Q, or H, with an automatic version and mask. ariaLabel names the SVG; encodingError reports invalid content or colors, and errorMessage() exposes the current error. The symbol shrinks to its parent width and keeps a square shape.</good-paragraph>
+      <good-paragraph>Keep the quiet zone clear and increase size for dense content. Do not clip, invert, or place a logo over the code. Test target phones and printed output; contrast checks and browser decoding do not replace those checks.</good-paragraph>
+      <good-paragraph>The uqr encoder is the only runtime dependency and has no dependencies of its own. GoodUI renders its matrix as a single SVG path, supports server rendering, and never uploads the value.</good-paragraph>
+    </good-group>
+  </good-section>
+</good-main-view>

@@ -1,0 +1,139 @@
+{
+  "$schema": "../component.schema.json",
+  "selector": "good-qr-code",
+  "className": "GoodQrCodeComponent",
+  "kind": "component",
+  "import": {
+    "package": "@cloudfrogger/goodui",
+    "symbol": "GoodQrCodeComponent"
+  },
+  "source": "angular/projects/goodui/src/lib/qr-code.ts",
+  "inputs": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "default": "192",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "errorCorrection",
+      "type": "GoodQrErrorCorrection",
+      "required": false,
+      "default": "M",
+      "allowedValues": [
+        "L",
+        "M",
+        "Q",
+        "H"
+      ],
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "margin",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "foreground",
+      "type": "string",
+      "required": false,
+      "default": "#000000",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "required": false,
+      "default": "#ffffff",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "default": "QR code",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "encodingError",
+      "type": "string",
+      "source": "angular/projects/goodui/src/lib/qr-code.ts"
+    }
+  ],
+  "variants": {
+    "errorCorrection": [
+      "L",
+      "M",
+      "Q",
+      "H"
+    ]
+  },
+  "composition": {
+    "projectedContent": [],
+    "relatedSelectors": [],
+    "notes": null
+  },
+  "forms": {
+    "controlValueAccessor": false,
+    "validator": false
+  },
+  "usageGuide": "guides/components/qr-code.md",
+  "usage": {
+    "summary": "`good-qr-code` displays text as a locally generated SVG QR code. Use it to hand a link, pairing value, or other application-owned text to another device. Start with only the content:",
+    "examples": [
+      "ai/examples/qr-code.html"
+    ]
+  },
+  "penpot": [
+    {
+      "penpotName": "goodui.qr-code",
+      "penpotId": "0ed5326d-0eac-802a-8009-056f699a6db8",
+      "kind": "component",
+      "state": null,
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.small",
+      "penpotId": "0ed5326d-0eac-802a-8009-056f697752eb",
+      "kind": "component",
+      "state": "small",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.large",
+      "penpotId": "0ed5326d-0eac-802a-8009-056f69c04152",
+      "kind": "component",
+      "state": "large",
+      "owner": null
+    }
+  ],
+  "missing": {
+    "usageGuide": false,
+    "penpotMapping": false
+  }
+}

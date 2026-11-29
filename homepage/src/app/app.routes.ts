@@ -45,6 +45,7 @@ export const routes: Routes = [
   { path: 'components/alerts', component: AlertsPageComponent },
   { path: 'components/progress', loadComponent: () => import('./progress-page').then(module => module.ProgressPageComponent) },
   { path: 'components/status-icons', loadComponent: () => import('./status-icons-page').then(module => module.StatusIconsPageComponent) },
+  { path: 'components/qr-code', loadComponent: () => import('./qr-code-page').then(module => module.QrCodePageComponent) },
   { path: 'components/pdf-preview', loadComponent: () => import('./pdf-preview-page').then(module => module.PdfPreviewPageComponent) },
   { path: 'components/error-pages', loadComponent: () => import('./error-pages-page').then(module => module.ErrorPagesPageComponent) },
   { path: 'components/typography', redirectTo: 'getting-started/typography' },

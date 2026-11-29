@@ -1,0 +1,56 @@
+{
+  "family": "goodui.qr-code",
+  "selector": "good-qr-code",
+  "penpotFileId": "0f428ff0-c8e2-8078-8008-fb55d9570459",
+  "page": "49 QR Codes",
+  "pageId": "0ed5326d-0eac-802a-8009-056f5c3af92a",
+  "components": [
+    {
+      "name": "goodui.qr-code",
+      "id": "0ed5326d-0eac-802a-8009-056f699a6db8",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-056f697a159b",
+      "size": 192
+    },
+    {
+      "name": "goodui.qr-code.small",
+      "id": "0ed5326d-0eac-802a-8009-056f697752eb",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-056f69536226",
+      "size": 128
+    },
+    {
+      "name": "goodui.qr-code.large",
+      "id": "0ed5326d-0eac-802a-8009-056f69c04152",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-056f69a0642e",
+      "size": 256
+    }
+  ],
+  "defaults": {
+    "value": "",
+    "size": 192,
+    "errorCorrection": "M",
+    "margin": 4,
+    "foreground": "#000000",
+    "background": "#ffffff",
+    "ariaLabel": "QR code"
+  },
+  "runtime": "Payload, colors, correction, margin and exact size are application-supplied runtime values. Published 128/192/256 px compositions map to the numeric size input; they are not a closed size enum. Empty/error states are runtime states.",
+  "rendering": "One SVG module path and an opaque background. Four-module minimum quiet zone. Fixed printable dark-on-light colors remain stable across UI themes; they are encoded content, not themed UI surfaces. Empty/error text uses shared semantic UI tokens.",
+  "dependency": {
+    "package": "uqr",
+    "version": "0.1.3",
+    "runtimeDependencies": 0,
+    "license": "MIT",
+    "source": "https://github.com/unjs/uqr"
+  },
+  "accessibility": "SVG role=img with purpose-specific ariaLabel; no automatic payload disclosure. Applications provide nearby descriptions and a Link alternative for public URLs.",
+  "errors": "Invalid content, correction or opaque hex colors replace the symbol with a local alert and emit encodingError. errorMessage exposes current status; empty content is not an error.",
+  "verification": {
+    "date": "2026-11-29",
+    "status": "verified-with-dark-export-limitation",
+    "live": "All three published component/main IDs and actual 128/192/256 px vector geometry inspected. Paper/modules remain #ffffff/#000000 in dark appearance. Penpot restored to appearance/light, 02 Shell.",
+    "exports": "Default light native PNG inspected. Two targeted dark native PNG exports timed out; dark exported visual parity remains unverified.",
+    "runtime": "Twelve automated cases include independent QR decoding, Unicode, correction levels, dimension/margin normalization, invalid content/colors and recovery. Real desktop/mobile SVG raster decoding and interactions verified separately.",
+    "bundle": "uqr encode-only esbuild browser bundle measures 10,185 bytes minified / 3,868 bytes gzip locally; measurement is encoder-only, not the complete Angular component.",
+    "deviceLimit": "No physical phone camera or printed output test was performed."
+  }
+}

@@ -364,3 +364,7 @@ MainView defaults to `layout="fillpadded"`; `fill` uses the entire bounded area 
 ### Continuous PDF reading
 
 The original PDF library/main IDs are preserved; the registry now distinguishes them correctly. `goodui.pdf-preview.single-page`, `.continuous-frameless`, and `.continuous-mobile` map to `singlePage`, `frameAppearance`, and responsive runtime layout. `goodui.pdf-page` is an internal rendered-paper part owned by `good-pdf-preview`, not a new public Angular selector. The viewer owns one scroll track, nearby canvas/text rendering, page navigation, a shared GoodUI mode Switch, and a whole-viewer height cap. Existing Button and Lucide instances remain linked. All IDs and verification limits are in [pdf-preview-contract.json](../../design/pdf-preview-contract.json).
+
+### QR code
+
+Page `49 QR Codes` publishes `goodui.qr-code` (192 px), `.small` (128 px), and `.large` (256 px). Each maps to `good-qr-code` with numeric `size`; payload, correction, colors, quiet zone and exact dimensions are runtime values, not variant axes. The editable SVG specimens encode `https://example.com/scan` with correction M and four quiet modules. Symbol paper and modules retain fixed white/black colors in both themes. All library/main IDs and verification limits are in [qr-code-contract.json](../../design/qr-code-contract.json). Empty/error UI uses shared tokens and is owned by the same Angular selector.

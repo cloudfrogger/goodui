@@ -117,7 +117,8 @@
     "avatar",
     "empty-state",
     "currency-input",
-    "sidebar-footer"
+    "sidebar-footer",
+    "qr-code"
   ],
   "internalParts": {
     "alert-composition": "alert",
@@ -2506,6 +2507,30 @@
       "state": null,
       "runtimeContract": "design/pdf-preview-contract.json",
       "owner": "goodui.pdf-preview"
+    },
+    {
+      "penpotName": "goodui.qr-code",
+      "penpotId": "0ed5326d-0eac-802a-8009-056f699a6db8",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": null,
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.small",
+      "penpotId": "0ed5326d-0eac-802a-8009-056f697752eb",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "small",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.large",
+      "penpotId": "0ed5326d-0eac-802a-8009-056f69c04152",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "large",
+      "runtimeContract": "design/qr-code-contract.json"
     }
   ],
   "variantManifests": [

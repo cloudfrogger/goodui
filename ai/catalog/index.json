@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.89",
+  "version": "0.0.90",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1191,6 +1191,18 @@
       "usageGuide": "guides/components/typography.md",
       "summary": "GoodUI Typography supplies content structure and spacing without page-specific margin rules. The Penpot source is `12 Typography`; [typography-components.json](../../design/typography-components.json) maps every published component and variant to its Angular selector. The [homepage example](../../homepage/src/app/getting-started/typography.html) shows the system in use.",
       "penpotCount": 1
+    },
+    {
+      "selector": "good-qr-code",
+      "className": "GoodQrCodeComponent",
+      "file": "components/good-qr-code.json",
+      "import": {
+        "package": "@cloudfrogger/goodui",
+        "symbol": "GoodQrCodeComponent"
+      },
+      "usageGuide": "guides/components/qr-code.md",
+      "summary": "`good-qr-code` displays text as a locally generated SVG QR code. Use it to hand a link, pairing value, or other application-owned text to another device. Start with only the content:",
+      "penpotCount": 3
     },
     {
       "selector": "good-radio-group",
