@@ -141,7 +141,8 @@
     "subnav-dropdown": "subnav",
     "subnav-item": "subnav",
     "table-group-header": "table",
-    "table-row": "table"
+    "table-row": "table",
+    "pdf-page": "pdf-preview"
   },
   "pendingPenpotFamilies": [
     "action-bar",
@@ -1114,10 +1115,11 @@
     },
     {
       "penpotName": "goodui.pdf-preview",
-      "penpotId": "bf5e7a26-ff29-80d7-8008-d9c818647115",
+      "penpotId": "bf5e7a26-ff29-80d7-8008-d9c8258c73c1",
       "angularSelector": "good-pdf-preview",
       "kind": "component",
-      "state": null
+      "state": null,
+      "runtimeContract": "design/pdf-preview-contract.json"
     },
     {
       "penpotName": "goodui.prose",
@@ -2471,6 +2473,39 @@
       "kind": "component",
       "state": "fillpadded-heading-mobile",
       "runtimeContract": "design/main-view-layout-contract.json"
+    },
+    {
+      "penpotName": "goodui.pdf-preview.single-page",
+      "penpotId": "0ed5326d-0eac-802a-8009-05619fbbf89a",
+      "angularSelector": "good-pdf-preview",
+      "kind": "component",
+      "state": "single-page",
+      "runtimeContract": "design/pdf-preview-contract.json"
+    },
+    {
+      "penpotName": "goodui.pdf-preview.continuous-frameless",
+      "penpotId": "0ed5326d-0eac-802a-8009-05624a96ce24",
+      "angularSelector": "good-pdf-preview",
+      "kind": "component",
+      "state": "continuous-frameless",
+      "runtimeContract": "design/pdf-preview-contract.json"
+    },
+    {
+      "penpotName": "goodui.pdf-preview.continuous-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-05624b531f9b",
+      "angularSelector": "good-pdf-preview",
+      "kind": "component",
+      "state": "continuous-mobile",
+      "runtimeContract": "design/pdf-preview-contract.json"
+    },
+    {
+      "penpotName": "goodui.pdf-page",
+      "penpotId": "0ed5326d-0eac-802a-8009-056201d4b1ee",
+      "angularSelector": "good-pdf-preview",
+      "kind": "internal-part",
+      "state": null,
+      "runtimeContract": "design/pdf-preview-contract.json",
+      "owner": "goodui.pdf-preview"
     }
   ],
   "variantManifests": [

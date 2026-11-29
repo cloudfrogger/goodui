@@ -1,34 +1,45 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { GoodActionGroupComponent, GoodAlertComponent, GoodBreadcrumbsComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodMainViewComponent, GoodPdfPreviewComponent, GoodSectionComponent, type GoodBreadcrumbItem, GoodHeading1Component, GoodSummaryComponent } from '@cloudfrogger/goodui';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  GoodActionBarComponent, GoodActionBarGroup, GoodActionBarSelection, GoodCodeBlockComponent,
+  GoodMainViewComponent, GoodModalComponent, GoodModalHeaderComponent, GoodPdfPreviewComponent,
+  GoodSelectComponent, GoodSelectOption, GoodSelectValue,
+} from '@cloudfrogger/goodui';
 import { pdfReaderHtml, pdfReaderTs } from './source-code.generated';
 
-interface SamplePdf { name: string; file: string; description: string }
-
-@Component({
-  selector: 'example-pdf-reader-page',
-  standalone: true,
-  imports: [GoodActionGroupComponent, GoodAlertComponent, GoodBreadcrumbsComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodMainViewComponent, GoodPdfPreviewComponent, GoodSectionComponent, GoodHeading1Component, GoodSummaryComponent],
+interface SamplePdf { name: string; file: string; description: string; }
+@Component({ selector: 'example-pdf-reader-page', standalone: true,
+  imports: [GoodActionBarComponent, GoodCodeBlockComponent, GoodMainViewComponent, GoodModalComponent,
+    GoodModalHeaderComponent, GoodPdfPreviewComponent, GoodSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pdf-reader-page.html',
 })
 export class PdfReaderPageComponent {
-  readonly breadcrumbs: readonly GoodBreadcrumbItem[] = [
-    { label: 'Home', route: '/dashboard' }, { label: 'Examples' }, { label: 'PDF reader' },
-  ];
   readonly samples: readonly SamplePdf[] = [
-    { name: 'Welcome guide', file: '/pdf/welcome-guide.pdf', description: 'A two-page introduction' },
-    { name: 'Project report', file: '/pdf/project-report.pdf', description: 'A three-page status report' },
-    { name: 'Sample invoice', file: '/pdf/invoice-sample.pdf', description: 'A one-page invoice' },
+    { name: 'Welcome guide', file: '/pdf/welcome-guide.pdf', description: 'Two pages' },
+    { name: 'Reading guide', file: '/pdf/reading-guide.pdf', description: 'Sixteen pages, including landscape and rotated pages' },
+    { name: 'Project report', file: '/pdf/project-report.pdf', description: 'Three pages' },
+    { name: 'Sample invoice', file: '/pdf/invoice-sample.pdf', description: 'One page' },
   ];
+  readonly options: readonly GoodSelectOption[] = this.samples.map(sample => ({ value: sample.file, label: sample.name, description: sample.description }));
   readonly selected = signal<SamplePdf>(this.samples[0]);
-  readonly pageCount = signal(0);
-  readonly error = signal('');
+  readonly singlePage = signal(false);
+  readonly frame = signal(false);
+  readonly limited = signal(false);
+  readonly sourceOpen = signal(false);
+  readonly commands = computed<readonly GoodActionBarGroup[]>(() => [{ id: 'reader', label: 'PDF reader', commands: [
+    { id: 'source', label: 'View source', priority: 'important', variant: 'outline' },
+    { id: 'frame', label: this.frame() ? 'Hide frame' : 'Show frame', priority: 'overflow' },
+    { id: 'height', label: this.limited() ? 'Use available height' : 'Limit height to 520 px', priority: 'overflow' },
+  ] }]);
+  choose(value: GoodSelectValue): void {
+    const sample = this.samples.find(sample => sample.file === value);
+    if (sample) this.selected.set(sample);
+  }
+  runCommand(event: GoodActionBarSelection): void {
+    if (event.commandId === 'source') this.sourceOpen.set(true);
+    else if (event.commandId === 'frame') this.frame.update(value => !value);
+    else if (event.commandId === 'height') this.limited.update(value => !value);
+  }
   readonly htmlSource = pdfReaderHtml;
   readonly typescriptSource = pdfReaderTs;
-
-  choose(sample: SamplePdf): void {
-    this.selected.set(sample);
-    this.pageCount.set(0);
-    this.error.set('');
-  }
 }

@@ -102,6 +102,7 @@
       "ai/examples/edit-form.html",
       "ai/examples/login.html",
       "ai/examples/main-view-layout.html",
+      "ai/examples/pdf-reader.html",
       "ai/examples/settings.html",
       "ai/examples/table-view.html",
       "ai/examples/table-workspace.html"

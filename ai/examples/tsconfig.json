@@ -29,6 +29,7 @@
     "select-filter.ts",
     "time-input.ts",
     "table-groups.ts",
-    "main-view-layout.ts"
+    "main-view-layout.ts",
+    "pdf-reader.ts"
   ]
 }

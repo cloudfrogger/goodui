@@ -1,29 +1,15 @@
-<good-main-view layout="page">
-  <good-heading-1>PDF reader</good-heading-1>
-  <good-summary>Open several local PDFs with the reusable GoodUI preview.</good-summary>
-  <good-section>
-    <good-breadcrumbs [items]="breadcrumbs" />
-    <good-group title="Choose a document" appearance="plain">
-      <good-action-group orientation="responsive">
-        @for (sample of samples; track sample.file) {
-          <good-button [variant]="selected().file === sample.file ? 'default' : 'outline'"
-            (click)="choose(sample)">{{ sample.name }}</good-button>
-        }
-      </good-action-group>
-      <good-alert tone="neutral" appearance="light" [title]="selected().name"
-        [message]="selected().description + (pageCount() ? ' · ' + pageCount() + (pageCount() === 1 ? ' page ready' : ' pages ready') : '')" />
-    </good-group>
-    <good-group title="Preview" appearance="plain">
-      <good-pdf-preview [source]="selected().file" [title]="selected().name" workerUrl="/pdf.worker.min.mjs"
-        [downloadName]="selected().file.split('/').at(-1) ?? 'document.pdf'"
-        (loaded)="pageCount.set($event)" (loadError)="error.set($event)" />
-      @if (error()) { <good-alert tone="destructive" [message]="error()" /> }
-    </good-group>
-    <good-group title="Use this example" appearance="plain">
-      <good-code-block [code]="htmlSource" language="html" title="pdf-reader-page.html"
-        [collapsible]="true" [collapsedLines]="20" />
-      <good-code-block [code]="typescriptSource" language="typescript" title="pdf-reader-page.ts"
-        [collapsible]="true" [collapsedLines]="20" />
-    </good-group>
-  </good-section>
+<good-main-view layout="fill" padding="none">
+  <good-action-bar goodMainViewToolbar appearance="compact" ariaLabel="PDF reader examples"
+    [groups]="commands()" (commandSelected)="runCommand($event)">
+    <good-select goodActionBarTools label="Document" size="small" [options]="options"
+      [value]="selected().file" (valueChange)="choose($event)" />
+  </good-action-bar>
+  <good-pdf-preview [source]="selected().file" [title]="selected().name" workerUrl="/pdf.worker.min.mjs"
+    [frameAppearance]="frame() ? 'default' : 'none'" [height]="limited() ? '520px' : '100%'"
+    [(singlePage)]="singlePage" [downloadName]="selected().file.split('/').at(-1) ?? 'document.pdf'" />
 </good-main-view>
+<good-modal [(open)]="sourceOpen" size="large" [scrollBody]="true">
+  <good-modal-header title="PDF reader source" />
+  <good-code-block [code]="htmlSource" language="html" title="pdf-reader-page.html" />
+  <good-code-block [code]="typescriptSource" language="typescript" title="pdf-reader-page.ts" />
+</good-modal>

@@ -14,17 +14,18 @@ function document(title, pages) {
   const font = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
   const pageRefs = [];
   for (const page of pages) {
+    const width = page.width ?? 612, height = page.height ?? 792;
     const lines = [
-      '0.12 0.31 0.57 rg', '40 790 532 2 re f',
-      'BT /F1 22 Tf 0.08 0.16 0.28 rg 40 742 Td (' + escape(page.heading) + ') Tj ET',
-      'BT /F1 11 Tf 0.32 0.40 0.49 rg 40 714 Td (' + escape(page.subheading) + ') Tj ET',
+      '0.12 0.31 0.57 rg', `40 ${height - 2} ${width - 80} 2 re f`,
+      'BT /F1 22 Tf 0.08 0.16 0.28 rg 40 ' + (height - 50) + ' Td (' + escape(page.heading) + ') Tj ET',
+      'BT /F1 11 Tf 0.32 0.40 0.49 rg 40 ' + (height - 78) + ' Td (' + escape(page.subheading) + ') Tj ET',
       ...page.lines.map((line, index) =>
-        'BT /F1 12 Tf 0.13 0.19 0.27 rg 40 ' + (650 - index * 27) + ' Td (' + escape(line) + ') Tj ET'),
+        'BT /F1 12 Tf 0.13 0.19 0.27 rg 40 ' + (height - 142 - index * 27) + ' Td (' + escape(line) + ') Tj ET'),
       'BT /F1 9 Tf 0.43 0.48 0.55 rg 40 40 Td (GoodUI sample document  |  Page ' + (pageRefs.length + 1) + ') Tj ET',
     ];
     const content = lines.join('\n');
     const stream = add(`<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`);
-    pageRefs.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${font} 0 R >> >> /Contents ${stream} 0 R >>`));
+    pageRefs.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}]${page.rotate ? ` /Rotate ${page.rotate}` : ''} /Resources << /Font << /F1 ${font} 0 R >> >> /Contents ${stream} 0 R >>`));
   }
   objects[catalog - 1] = `<< /Type /Catalog /Pages ${pageTree} 0 R >>`;
   objects[pageTree - 1] = `<< /Type /Pages /Kids [${pageRefs.map(ref => `${ref} 0 R`).join(' ')}] /Count ${pageRefs.length} >>`;
@@ -43,6 +44,13 @@ function document(title, pages) {
 }
 
 const samples = [
+  ['reading-guide.pdf', 'Reading guide', Array.from({ length: 16 }, (_, i) => ({
+    heading: `Reading guide - page ${i + 1}`,
+    subheading: i === 4 ? 'Landscape page' : i === 8 ? 'Page with intrinsic rotation' : 'Continuous reading example',
+    lines: ['All pages share one scrollable document area.', 'Use the Single page switch to read one page at a time.',
+      'Nearby pages render on demand; distant canvases are released.', 'Page navigation follows the current reading position.'],
+    ...(i === 4 ? { width: 792, height: 612 } : {}), ...(i === 8 ? { rotate: 90 } : {}),
+  }))],
   ['welcome-guide.pdf', 'Welcome guide', [
     { heading: 'Welcome to GoodUI', subheading: 'A short guide for the PDF reader example', lines: ['GoodUI provides reusable controls and application layout.', 'Use the toolbar to move between pages, zoom, rotate, or download.', 'This example is stored locally and does not require a remote service.'] },
     { heading: 'Reading documents', subheading: 'Page 2 of the welcome guide', lines: ['PDF text remains selectable in the preview.', 'The viewer adapts to narrow and wide containers.', 'Applications can also pass a File or PDF bytes.'] },

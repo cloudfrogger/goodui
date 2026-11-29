@@ -59,7 +59,7 @@ File ID: `a552d28a-7556-80e4-8008-d3392c96c899`. Dedicated control pages include
 | `goodui.notifications.unread` | `5fd6a355-e255-80dc-8008-d81d121a0160` (linked bell and destructive Badge with 16 px `notification.count.*` overrides) |
 | `goodui.progress` (`mode` × `appearance` × `size`) | Container `bf5e7a26-ff29-80d7-8008-d9b649158136`; all 18 published IDs and Angular inputs in [progress-variants.json](../../design/progress-variants.json) |
 | `goodui.range-slider` (`mode` × `size` × `status`) | Container `5f52067e-ed89-8049-8008-e07b21d51436` on `33 Range Sliders`; all 12 published IDs and Angular inputs in [range-slider-variants.json](../../design/range-slider-variants.json) |
-| `goodui.pdf-preview` | `bf5e7a26-ff29-80d7-8008-d9c818647115` on `25 PDF Preview`; maps to `good-pdf-preview` (loaded specimen). Toolbar buttons remain linked GoodUI Button instances; page content is illustrative. |
+| `goodui.pdf-preview` | Library `bf5e7a26-ff29-80d7-8008-d9c8258c73c1`, main `bf5e7a26-ff29-80d7-8008-d9c818647115` on `25 PDF Preview`; maps to `good-pdf-preview`, continuous reading by default. |
 | `goodui.error-page` (`status=404/500`) | Container `9ec30947-b9fa-809b-8008-db17cc868a9c` on `26 Error Pages`; both published IDs and Angular inputs are in [error-page-variants.json](../../design/error-page-variants.json). Actions and Lucide icons are linked library instances. |
 | `goodui.alert-composition.progress` | `bf5e7a26-ff29-80d7-8008-d9b857795ba5`; linked Progress instance inside a detached, token-bound Alert frame for composition reference |
 | `goodui.settings.default` / `.open` | `521fe58c-da62-80e2-8008-d33f65a3839a` / `521fe58c-da62-80e2-8008-d340005398c5` |
@@ -360,3 +360,7 @@ All eight original Table variant IDs were confirmed unchanged. Main-instance IDs
 ### MainView height and padding modes
 
 MainView defaults to `layout="fillpadded"`; `fill` uses the entire bounded area without MainView padding, while explicit `page` grows and scrolls. `padding="none"` overrides MainView insets without changing height or child padding. On `02 Shell`, the existing two fill-heading IDs now illustrate flush desktop/mobile workspaces. New `goodui.main-view.fillpadded-heading` (`0ed5326d-0eac-802a-8009-05548dae9dcd`) and `.fillpadded-heading-mobile` (`0ed5326d-0eac-802a-8009-05548de9cb88`) retain the 32 px / 16 px horizontal responsive inset. All four retain linked Heading and Summary and use shared heading spacing tokens. See [main-view-layout-contract.json](../../design/main-view-layout-contract.json) for main-instance IDs, API semantics, and verification. Existing shell and MainView IDs are preserved.
+
+### Continuous PDF reading
+
+The original PDF library/main IDs are preserved; the registry now distinguishes them correctly. `goodui.pdf-preview.single-page`, `.continuous-frameless`, and `.continuous-mobile` map to `singlePage`, `frameAppearance`, and responsive runtime layout. `goodui.pdf-page` is an internal rendered-paper part owned by `good-pdf-preview`, not a new public Angular selector. The viewer owns one scroll track, nearby canvas/text rendering, page navigation, a shared GoodUI mode Switch, and a whole-viewer height cap. Existing Button and Lucide instances remain linked. All IDs and verification limits are in [pdf-preview-contract.json](../../design/pdf-preview-contract.json).

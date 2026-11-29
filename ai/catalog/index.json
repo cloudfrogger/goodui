@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.87",
+  "version": "0.0.88",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1153,8 +1153,8 @@
         "symbol": "GoodPdfPreviewComponent"
       },
       "usageGuide": "guides/components/pdf-preview.md",
-      "summary": "`good-pdf-preview` displays one PDF page at a time inside a responsive GoodUI frame. Its toolbar owns page navigation, zoom (50–300% of fitted width), clockwise rotation, and an optional download action. The document viewport scrolls when a zoomed page exceeds its width. PDF.js renders the page and a selectable text layer; page count updates are announced to assistive technology. `PageUp` and `PageDown` work while the viewport has focus.",
-      "penpotCount": 1
+      "summary": "`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.",
+      "penpotCount": 5
     },
     {
       "selector": "good-pin-input",

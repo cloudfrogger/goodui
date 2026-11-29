@@ -31,10 +31,31 @@
       "name": "height",
       "type": "string",
       "required": false,
-      "default": "min(70vh, 800px)",
+      "default": "100%",
       "allowedValues": null,
       "source": "angular/projects/goodui/src/lib/pdf-preview.ts",
       "kind": "input"
+    },
+    {
+      "name": "frameAppearance",
+      "type": "GoodPdfFrameAppearance",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "none",
+        "default"
+      ],
+      "source": "angular/projects/goodui/src/lib/pdf-preview.ts",
+      "kind": "input"
+    },
+    {
+      "name": "singlePage",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/pdf-preview.ts",
+      "kind": "model"
     },
     {
       "name": "showToolbar",
@@ -93,6 +114,12 @@
   ],
   "outputs": [
     {
+      "name": "singlePageChange",
+      "type": "boolean",
+      "source": "angular/projects/goodui/src/lib/pdf-preview.ts",
+      "implicit": true
+    },
+    {
       "name": "zoomChange",
       "type": "number",
       "source": "angular/projects/goodui/src/lib/pdf-preview.ts",
@@ -120,11 +147,17 @@
       "source": "angular/projects/goodui/src/lib/pdf-preview.ts"
     }
   ],
-  "variants": {},
+  "variants": {
+    "frameAppearance": [
+      "none",
+      "default"
+    ]
+  },
   "composition": {
     "projectedContent": [],
     "relatedSelectors": [
-      "good-button"
+      "good-button",
+      "good-switch"
     ],
     "notes": null
   },
@@ -134,16 +167,46 @@
   },
   "usageGuide": "guides/components/pdf-preview.md",
   "usage": {
-    "summary": "`good-pdf-preview` displays one PDF page at a time inside a responsive GoodUI frame. Its toolbar owns page navigation, zoom (50–300% of fitted width), clockwise rotation, and an optional download action. The document viewport scrolls when a zoomed page exceeds its width. PDF.js renders the page and a selectable text layer; page count updates are announced to assistive technology. `PageUp` and `PageDown` work while the viewport has focus.",
-    "examples": []
+    "summary": "`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.",
+    "examples": [
+      "ai/examples/pdf-reader.html"
+    ]
   },
   "penpot": [
     {
       "penpotName": "goodui.pdf-preview",
-      "penpotId": "bf5e7a26-ff29-80d7-8008-d9c818647115",
+      "penpotId": "bf5e7a26-ff29-80d7-8008-d9c8258c73c1",
       "kind": "component",
       "state": null,
       "owner": null
+    },
+    {
+      "penpotName": "goodui.pdf-preview.single-page",
+      "penpotId": "0ed5326d-0eac-802a-8009-05619fbbf89a",
+      "kind": "component",
+      "state": "single-page",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.pdf-preview.continuous-frameless",
+      "penpotId": "0ed5326d-0eac-802a-8009-05624a96ce24",
+      "kind": "component",
+      "state": "continuous-frameless",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.pdf-preview.continuous-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-05624b531f9b",
+      "kind": "component",
+      "state": "continuous-mobile",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.pdf-page",
+      "penpotId": "0ed5326d-0eac-802a-8009-056201d4b1ee",
+      "kind": "internal-part",
+      "state": null,
+      "owner": "goodui.pdf-preview"
     }
   ],
   "missing": {
