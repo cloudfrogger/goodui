@@ -1,7 +1,7 @@
 name: GoodUI AI release assets
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 permissions:
   contents: write
 jobs:
@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -26,8 +28,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" ai/artifacts/*.zip --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" ai/artifacts/*.zip --title "$GITHUB_REF_NAME" --notes "GoodUI AI support files for $GITHUB_REF_NAME" --verify-tag
-          fi
+          gh release upload "$GITHUB_REF_NAME" ai/artifacts/*.zip --clobber

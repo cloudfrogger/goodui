@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.1",
+  "version": "0.0.84",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {

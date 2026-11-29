@@ -1,6 +1,6 @@
 {
   "name": "@cloudfrogger/goodui",
-  "version": "0.0.1",
+  "version": "0.0.84",
   "license": "MIT",
   "publishConfig": {
     "access": "public",
