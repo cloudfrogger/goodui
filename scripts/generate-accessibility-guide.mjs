@@ -19,7 +19,7 @@ OK means: ${report.statusMeaning.OK}
 
 Not okay means: ${report.statusMeaning['Not okay']}
 
-The table covers all 86 current success criteria, including A, AA, and AAA. Labels are short editorial descriptions; follow the criterion link for the normative wording. The assessment uses source inspection, existing component contracts, the 64-pair dark contrast guard, and representative homepage browser checks. It is not a complete keyboard, assistive-technology, zoom, or application audit. An application has to satisfy all applicable criteria at its claimed level across complete pages and processes; these support labels do not establish that claim.
+The table covers all 86 current success criteria, including A, AA, and AAA. Labels are short editorial descriptions; follow the criterion link for the normative wording. The assessment uses source inspection, existing component contracts, the 48-pair light and 64-pair dark contrast guards, and representative homepage browser checks. It is not a complete keyboard, assistive-technology, zoom, or application audit. An application has to satisfy all applicable criteria at its claimed level across complete pages and processes; these support labels do not establish that claim.
 
 ${report.sources.map(source => `- [${source.label}](${source.url})`).join('\n')}
 

@@ -2,35 +2,35 @@
   "layout": {
     "color": {
       "canvas": {
-        "$value": "#FFFFFF",
+        "$value": "#F5F3EE",
         "$type": "color"
       },
       "surface": {
-        "$value": "#FFFFFF",
+        "$value": "#FBF9F4",
         "$type": "color"
       },
       "text": {
-        "$value": "#09090B",
+        "$value": "#363633",
         "$type": "color"
       },
       "border": {
-        "$value": "#E4E4E7",
+        "$value": "#DDD9D0",
         "$type": "color"
       },
       "accent": {
-        "$value": "#2563EB",
+        "$value": "#2459CE",
         "$type": "color"
       },
       "icon": {
-        "$value": "#69707D",
+        "$value": "#6A675F",
         "$type": "color"
       },
       "muted": {
-        "$value": "#71717A",
+        "$value": "#64625D",
         "$type": "color"
       },
       "selected": {
-        "$value": "#F4F4F5",
+        "$value": "#EEEAE2",
         "$type": "color"
       },
       "overlay": {
@@ -42,7 +42,7 @@
         "$type": "color"
       },
       "error": {
-        "$value": "#DC2626",
+        "$value": "#B82424",
         "$type": "color"
       },
       "warning": {
@@ -54,7 +54,7 @@
         "$type": "color"
       },
       "success": {
-        "$value": "#15803D",
+        "$value": "#136F35",
         "$type": "color"
       },
       "info": {
@@ -421,7 +421,7 @@
           "$type": "color"
         },
         "hover": {
-          "$value": "#E4E4E7",
+          "$value": "#E5E0D6",
           "$type": "color"
         }
       },
@@ -734,7 +734,7 @@
         },
         "outline": {
           "background": {
-            "$value": "#FAFAFA",
+            "$value": "{color.surface}",
             "$type": "color"
           },
           "border": {
@@ -748,7 +748,7 @@
         },
         "light": {
           "background": {
-            "$value": "#F4F4F5",
+            "$value": "{color.selected}",
             "$type": "color"
           },
           "foreground": {
@@ -934,7 +934,7 @@
         },
         "outline": {
           "background": {
-            "$value": "#FAFAFA",
+            "$value": "{color.surface}",
             "$type": "color"
           },
           "border": {
@@ -948,7 +948,7 @@
         },
         "light": {
           "background": {
-            "$value": "#F4F4F5",
+            "$value": "{color.selected}",
             "$type": "color"
           },
           "foreground": {
@@ -1395,7 +1395,7 @@
           "$type": "color"
         },
         "comment": {
-          "$value": "#71717A",
+          "$value": "{color.muted}",
           "$type": "color"
         },
         "function": {
@@ -2953,11 +2953,11 @@
       },
       "marker": {
         "text": {
-          "$value": "{color.text}",
+          "$value": "#09090B",
           "$type": "color"
         },
         "text-on-deep": {
-          "$value": "{color.surface}",
+          "$value": "#FFFFFF",
           "$type": "color"
         }
       },

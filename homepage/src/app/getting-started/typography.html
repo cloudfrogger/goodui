@@ -16,7 +16,7 @@
       <good-section spacing="content">
         <good-prose>
           <good-paragraph>Place the page heading and optional <code>good-summary</code> directly inside <code>good-main-view</code>. MainView owns their layout and responsive inset. Use <code>good-heading-group</code> when the same composition belongs inside other content. The former MainView title, description, eyebrow, and eyebrowAppearance inputs are removed; project the matching components instead.</good-paragraph>
-          <good-paragraph>Import the GoodUI stylesheet once to give native headings the same typography without importing a component. Heading 1 requests weight 1000; Inter provides at most 900 in Penpot, so its design specimen uses the closest available weight. Browsers likewise choose the closest face supported by the active font. Containers own outer spacing; headings have no default margins.</good-paragraph>
+          <good-paragraph>Import the GoodUI stylesheet once to give native headings the same typography without importing a component. All seven heading styles use weight 600. Heading 1 starts at 26 px; each following level steps down by 2 px to 14 px. Containers own outer spacing; headings have no default margins.</good-paragraph>
         </good-prose>
         <good-code-block [code]="pageHeadingCode" language="html" title="Compose a page heading" />
         <div class="showcase-typography-heading-examples">
@@ -41,8 +41,6 @@
         @for (example of headingLevelPreviews; track example.style) {
           <div class="showcase-typography-level-row">
             <span class="showcase-typography-level-label">{{ example.name }} <small>{{ example.size }}</small></span>
-            <good-columns>
-              <good-column><good-paragraph>GoodUI</good-paragraph>
             @switch (example.style) {
               @case (1) { <good-heading-1>{{ example.text }}</good-heading-1> }
               @case (2) { <good-heading-2>{{ example.text }}</good-heading-2> }
@@ -52,23 +50,11 @@
               @case (6) { <good-heading-6>{{ example.text }}</good-heading-6> }
               @case (7) { <good-heading-7>{{ example.text }}</good-heading-7> }
             }
-              </good-column>
-              <good-column><good-paragraph>Native HTML</good-paragraph>
-            @switch (example.style) {
-              @case (1) { <h1>{{ example.text }}</h1> }
-              @case (2) { <h2>{{ example.text }}</h2> }
-              @case (3) { <h3>{{ example.text }}</h3> }
-              @case (4) { <h4>{{ example.text }}</h4> }
-              @case (5) { <h5>{{ example.text }}</h5> }
-              @case (6) { <h6>{{ example.text }}</h6> }
-              @case (7) { <div role="heading" aria-level="7">{{ example.text }}</div> }
-            }
-              </good-column>
-            </good-columns>
-            <code>{{ headingLevelCode(example) }}<br>{{ nativeHeadingCode(example) }}</code>
+            <code>&lt;good-heading-{{ example.style }}&gt;<br>Native: {{ nativeHeadingTag(example) }}</code>
           </div>
         }
       </div>
+      <good-code-block [code]="headingScaleCode" language="html" title="Heading styles · Angular template" />
     </section>
 
     <section class="showcase-section">

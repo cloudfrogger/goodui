@@ -16,7 +16,7 @@ body { margin: 0; }
 .showcase-typography-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--good-typography-flow-section-gap); min-width: 0; }
 .showcase-typography-layout > .showcase-section { min-width: 0; }
 .showcase-typography-heading-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--good-typography-flow-section-gap); }
-.showcase-typography-levels { margin-top: var(--good-typography-flow-section-gap); border-top: 1px solid var(--good-card-border); }
+.showcase-typography-levels { margin-top: var(--good-typography-flow-section-gap); margin-bottom: var(--good-typography-flow-gap); border-top: 1px solid var(--good-card-border); }
 .showcase-typography-level-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(200px, 1.4fr); align-items: center; gap: var(--good-space-3); min-width: 0; padding: var(--good-space-3) 0; border-bottom: 1px solid var(--good-card-border); }
 .showcase-typography-level-label { color: var(--good-muted); font-size: 12px; font-weight: 600; }
 .showcase-typography-level-label small { display: block; font-size: 11px; font-weight: 400; }

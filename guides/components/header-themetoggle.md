@@ -24,8 +24,8 @@ To apply the correct color before Angular and its CSS load, put this script and 
   document.documentElement.setAttribute('data-theme', initialTheme);
 </script>
 <style>
-  html { background-color: #fff; color-scheme: light; }
-  html[data-theme="dark"] { background-color: #09090b; color-scheme: dark; }
+  html { background-color: #f5f3ee; color-scheme: light; }
+  html[data-theme="dark"] { background-color: #18181b; color-scheme: dark; }
   body { background-color: inherit; }
 </style>
 ```

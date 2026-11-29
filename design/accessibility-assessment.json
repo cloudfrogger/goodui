@@ -269,7 +269,7 @@
       "introduced": "2.0",
       "status": "Not okay",
       "basis": "Not verified",
-      "explanation": "The softer dark palette passes 64 defined text/background pairs at 4.5:1 or higher. This is not an all-component, all-state, light-and-dark audit. Application overrides, images, opacity, and uncovered combinations remain to be checked.",
+      "explanation": "The warm light and softer dark palettes pass 48 light and 64 dark defined text/background pairs at 4.5:1 or higher. This is not an all-component, all-state, light-and-dark audit. Application overrides, images, opacity, and uncovered combinations remain to be checked.",
       "evidence": [
         "scripts/check-theme-contrast.mjs"
       ],

@@ -12,7 +12,7 @@ The nested sidebar lets “My Account” expand to “Account Home,” which exp
 
 | Area | Current baseline | GoodUI owner |
 | --- | --- | --- |
-| Sidebar | 280 px wide, fixed at left, white, right border | `Sidebar` owns width, navigation scrolling, brand area, menu spacing, and an optional bottom Footer outside the scroller |
+| Sidebar | 280 px wide, fixed at left, theme-aware surface, right border | `Sidebar` owns width, navigation scrolling, brand area, menu spacing, and an optional bottom Footer outside the scroller |
 | Header | 70 px tall, fixed beside sidebar | `Header` arranges navigation and `HeaderActions` |
 | Header content | 30 px horizontal padding | Header owns padding |
 | Sidebar menu | About 20 px left padding, 4 px between rows | `SidebarMenuContainer` owns heading and item list |
@@ -358,7 +358,7 @@ The Penpot `goodui.breadcrumbs` family on `03 Controls` contains sixteen `style=
 
 Penpot's `goodui.dropdown` has 16 `placement` × `chevron` × `state` variants and linked Button instances. `goodui.dropdown-panel` has four `sections` × `scroll` variants; `goodui.dropdown-item` has twelve `content` × `state` variants. These two are internal to `good-dropdown`. The `goodui.dropdown.submenu-open` composition demonstrates linked panels. `design/dropdown-variants.json` records every library ID. The Penpot panel uses flex layout, token-bound surface, border, radius, padding, gap, and width; items bind their height, padding, radius, text, icon, and badge roles. Penpot can clip a scroll example but does not implement browser scrollbars, hover, focus, or dynamic placement. Angular supplies those behaviors and keeps header and footer outside the scrollable list. The trigger's extra chevron is a linked Lucide instance over a linked Button instance in Penpot because the plugin cannot add children inside a Button copy; Angular renders the chevron inside the Button through its trailing-icon API.
 
-The switch track and thumb dimensions have their own semantic sizing tokens. `switch.on.background` aliases `color.brand` in light mode and is overridden in dark mode. `switch.error.border` aliases `color.error`, which is `#DC2626` in light mode and `#F87171` in dark mode. The same relationships generate the CSS variables. Angular uses a native checkbox with switch semantics, a 44 × 44 px minimum hit area, an accessible label, and optional `ControlValueAccessor` form binding. The visual component contains no product-specific label; consumers supply the label text.
+The switch track and thumb dimensions have their own semantic sizing tokens. `switch.on.background` aliases `color.brand` in light mode and is overridden in dark mode. `switch.error.border` aliases `color.error`, which is `#B82424` in light mode and `#F87171` in dark mode. The same relationships generate the CSS variables. Angular uses a native checkbox with switch semantics, a 44 × 44 px minimum hit area, an accessible label, and optional `ControlValueAccessor` form binding. The visual component contains no product-specific label; consumers supply the label text.
 
 ### Nested header menus
 
@@ -380,17 +380,17 @@ Penpot themes `appearance/light` and `appearance/dark` switch the same semantic 
 
 | Role | Token | Light (`layout`) | Dark (`layout-dark`) |
 | --- | --- | --- | --- |
-| Canvas | `color.canvas` | `#FFFFFF` | `#18181B` |
-| Surface | `color.surface` | `#FFFFFF` | `#1F1F23` |
-| Primary text | `color.text` | `#09090B` | `#D4D4D8` |
-| Secondary text | `color.muted` | `#71717A` | `#A1A1AA` |
-| Border | `color.border` | `#E4E4E7` | `#3F3F46` |
-| Accent | `color.accent` | `#2563EB` | `#60A5FA` |
-| Selected item | `color.selected` | `#F4F4F5` | `#2A2A30` |
-| Icon | `color.icon` | `#69707D` | `#A1A1AA` |
+| Canvas | `color.canvas` | `#F5F3EE` | `#18181B` |
+| Surface | `color.surface` | `#FBF9F4` | `#1F1F23` |
+| Primary text | `color.text` | `#363633` | `#D4D4D8` |
+| Secondary text | `color.muted` | `#64625D` | `#A1A1AA` |
+| Border | `color.border` | `#DDD9D0` | `#3F3F46` |
+| Accent | `color.accent` | `#2459CE` | `#60A5FA` |
+| Selected item | `color.selected` | `#EEEAE2` | `#2A2A30` |
+| Icon | `color.icon` | `#6A675F` | `#A1A1AA` |
 | Overlay | `color.overlay` | `#000000` | `#000000` |
 
-The default dark theme uses anthracite surfaces and soft gray text. Primary text contrasts at 11.99:1 on canvas and 11.11:1 on surface; muted text remains at 6.91:1 and 6.41:1. `npm run check:contrast` guards 64 dark text/background pairs against the WCAG 2.0 AA normal-text minimum of 4.5:1, including neutral hover states and calendar marker labels. This checks those color combinations, not full application conformance. Keep theme colors in the shared semantic tokens; do not restore near-black panels or white body text in component CSS.
+The light theme uses warm ivory canvas, cream surfaces, and graphite body text. Primary and muted text on canvas reach 10.93:1 and 5.49:1; selected and hover surfaces share warm neutrals. Calendar marker labels and filled control labels keep dedicated contrasting ink. The default dark theme uses anthracite surfaces and soft gray text. Primary text contrasts at 11.99:1 on canvas and 11.11:1 on surface; muted text remains at 6.91:1 and 6.41:1. `npm run check:contrast` guards 48 light and 64 dark text/background pairs against the WCAG 2.0 AA normal-text minimum of 4.5:1, including neutral hover states and calendar marker labels. This checks those color combinations, not full application conformance. Keep theme colors in the shared semantic tokens; do not restore near-black panels or white body text in component CSS.
 
 Shared `layout` dimensions: `space.1`, `.2`, `.2_5`, `.3`, `.5`, `.6`, `.7_5`, `.8` = 4, 8, 10, 12, 20, 24, 30, 32 px; `radius.item` = 8 px; `radius.card` = 12 px; `size.sidebar` = 280 px; `size.topbar` = 70 px. Add shared roles for overlay opacity, hover, or focus if several components need them.
 

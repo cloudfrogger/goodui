@@ -1,19 +1,19 @@
 /* Generated from design-tokens/penpot.tokens.json. Run npm run tokens:generate. */
 :root {
-  --good-color-canvas: #FFFFFF;
-  --good-color-surface: #FFFFFF;
-  --good-color-text: #09090B;
-  --good-color-border: #E4E4E7;
-  --good-color-accent: #2563EB;
-  --good-color-icon: #69707D;
-  --good-color-muted: #71717A;
-  --good-color-selected: #F4F4F5;
+  --good-color-canvas: #F5F3EE;
+  --good-color-surface: #FBF9F4;
+  --good-color-text: #363633;
+  --good-color-border: #DDD9D0;
+  --good-color-accent: #2459CE;
+  --good-color-icon: #6A675F;
+  --good-color-muted: #64625D;
+  --good-color-selected: #EEEAE2;
   --good-color-overlay: #000000;
   --good-color-brand: #2563EB;
-  --good-color-error: #DC2626;
+  --good-color-error: #B82424;
   --good-color-warning: #EAB308;
   --good-color-warning-foreground: #713F12;
-  --good-color-success: #15803D;
+  --good-color-success: #136F35;
   --good-color-info: #0369A1;
   --good-color-marker-sky: #1682B8;
   --good-color-marker-blue: #3D70D4;
@@ -99,7 +99,7 @@
   --good-button-default-hover: #1D4ED8;
   --good-button-secondary-background: var(--good-color-selected);
   --good-button-secondary-foreground: var(--good-color-text);
-  --good-button-secondary-hover: #E4E4E7;
+  --good-button-secondary-hover: #E5E0D6;
   --good-button-destructive-background: #DC2626;
   --good-button-destructive-foreground: #FFFFFF;
   --good-button-destructive-hover: #B91C1C;
@@ -160,10 +160,10 @@
   --good-badge-secondary-color: var(--good-button-secondary-hover);
   --good-badge-secondary-solid-background: var(--good-button-secondary-background);
   --good-badge-secondary-solid-foreground: var(--good-button-secondary-foreground);
-  --good-badge-secondary-outline-background: #FAFAFA;
+  --good-badge-secondary-outline-background: var(--good-color-surface);
   --good-badge-secondary-outline-border: var(--good-badge-secondary-color);
   --good-badge-secondary-outline-foreground: var(--good-button-secondary-foreground);
-  --good-badge-secondary-light-background: #F4F4F5;
+  --good-badge-secondary-light-background: var(--good-color-selected);
   --good-badge-secondary-light-foreground: var(--good-button-secondary-foreground);
   --good-badge-destructive-color: var(--good-color-error);
   --good-badge-destructive-solid-background: var(--good-badge-destructive-color);
@@ -200,10 +200,10 @@
   --good-badge-text-color: var(--good-color-text);
   --good-badge-text-solid-background: var(--good-badge-text-color);
   --good-badge-text-solid-foreground: var(--good-color-surface);
-  --good-badge-text-outline-background: #FAFAFA;
+  --good-badge-text-outline-background: var(--good-color-surface);
   --good-badge-text-outline-border: var(--good-badge-text-color);
   --good-badge-text-outline-foreground: var(--good-badge-text-color);
-  --good-badge-text-light-background: #F4F4F5;
+  --good-badge-text-light-background: var(--good-color-selected);
   --good-badge-text-light-foreground: var(--good-badge-text-color);
   --good-badge-size-small-height: 24px;
   --good-badge-size-small-padding-inline: 8px;
@@ -289,7 +289,7 @@
   --good-code-syntax-keyword: #7C3AED;
   --good-code-syntax-string: #15803D;
   --good-code-syntax-number: #B45309;
-  --good-code-syntax-comment: #71717A;
+  --good-code-syntax-comment: var(--good-color-muted);
   --good-code-syntax-function: #1D4ED8;
   --good-code-syntax-type: #0F766E;
   --good-code-radius: var(--good-radius-card);
@@ -623,8 +623,8 @@
   --good-calendar-event-brand-foreground: #1E40AF;
   --good-calendar-event-radius: var(--good-radius-compact);
   --good-calendar-event-gap: var(--good-space-1);
-  --good-calendar-marker-text: var(--good-color-text);
-  --good-calendar-marker-text-on-deep: var(--good-color-surface);
+  --good-calendar-marker-text: #09090B;
+  --good-calendar-marker-text-on-deep: #FFFFFF;
   --good-calendar-radius: var(--good-radius-card);
   --good-calendar-toolbar-gap: var(--good-space-3);
   --good-calendar-cell-padding: var(--good-space-2);
@@ -737,8 +737,6 @@
   --good-switch-on-background: #3B82F6;
   --good-badge-primary-outline-background: #172554;
   --good-badge-primary-light-background: #1E3A8A;
-  --good-badge-secondary-outline-background: var(--good-color-surface);
-  --good-badge-secondary-light-background: var(--good-color-selected);
   --good-badge-destructive-solid-foreground: #09090B;
   --good-badge-destructive-outline-background: #3F171B;
   --good-badge-destructive-light-background: #4A1D21;
@@ -763,6 +761,7 @@
   --good-calendar-event-brand-background: #172554;
   --good-calendar-event-brand-foreground: #BFDBFE;
   --good-calendar-marker-text: var(--good-color-surface);
+  --good-calendar-marker-text-on-deep: var(--good-color-surface);
 }
 
 @theme inline {

@@ -10,21 +10,23 @@ import { GoodCitationComponent, GoodCodeBlockComponent, GoodColumnComponent, Goo
 })
 export class TypographyPageComponent {
   readonly headingLevelPreviews = [
-    { style: 1, name: 'Heading 1 · H1', size: '28 px · 1000', text: 'Page title' },
-    { style: 2, name: 'Heading 2 · H2', size: '26 px · 800', text: 'Section title' },
-    { style: 3, name: 'Heading 3 · H3', size: '24 px · 700', text: 'Subsection title' },
-    { style: 4, name: 'Heading 4 · H4', size: '22 px · 700', text: 'Detail heading' },
-    { style: 5, name: 'Heading 5 · H5', size: '20 px · 600', text: 'Small section' },
-    { style: 6, name: 'Heading 6 · H6', size: '18 px · 600', text: 'Fine detail' },
-    { style: 7, name: 'Heading 7 · ARIA level 7', size: '16 px · 600', text: 'Supporting heading' },
+    { style: 1, name: 'Heading 1 · H1', size: '26 px · 600 · 32 px line height', text: 'Page title' },
+    { style: 2, name: 'Heading 2 · H2', size: '24 px · 600 · 30 px line height', text: 'Section title' },
+    { style: 3, name: 'Heading 3 · H3', size: '22 px · 600 · 28 px line height', text: 'Subsection title' },
+    { style: 4, name: 'Heading 4 · H4', size: '20 px · 600 · 26 px line height', text: 'Detail heading' },
+    { style: 5, name: 'Heading 5 · H5', size: '18 px · 600 · 24 px line height', text: 'Small section' },
+    { style: 6, name: 'Heading 6 · H6', size: '16 px · 600 · 22 px line height', text: 'Fine detail' },
+    { style: 7, name: 'Heading 7 · ARIA level 7', size: '14 px · 600 · 20 px line height', text: 'Supporting heading' },
   ] as const;
 
   headingLevelCode(example: (typeof this.headingLevelPreviews)[number]): string {
     return `<good-heading-${example.style}>${example.text}</good-heading-${example.style}>`;
   }
 
-  nativeHeadingCode(example: (typeof this.headingLevelPreviews)[number]): string {
-    return example.style < 7 ? `<h${example.style}>${example.text}</h${example.style}>` : `<div role="heading" aria-level="7">${example.text}</div>`;
+  readonly headingScaleCode = this.headingLevelPreviews.map(example => this.headingLevelCode(example)).join('\n');
+
+  nativeHeadingTag(example: (typeof this.headingLevelPreviews)[number]): string {
+    return example.style < 7 ? `<h${example.style}>` : 'role="heading" aria-level="7"';
   }
 
   readonly pageHeadingCode = `<good-main-view>

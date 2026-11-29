@@ -4,16 +4,29 @@ GoodUI uses the connected Penpot file's `layout` and `layout-dark` token sets. T
 
 The interactive [Color Scheme page](../../homepage/src/app/getting-started/color-scheme.html) shows the current light and dark values for the 14 core `color.*` roles and 16 `color.marker.*` roles as swatches. Canvas, surface, text, muted, icon, border, selected, and overlay form the neutral layer. Brand and accent are separate roles even when they share a light value; error, warning, success, and info express state. Marker colors represent domain categories and highlights without status or brand meaning. Component tokens such as `button.default.background` alias these roles where appropriate. Overlay opacity is a separate component token.
 
+## Warm light surfaces and graphite text
+
+Light mode uses a warm ivory canvas (`#F5F3EE`), a slightly lighter cream surface (`#FBF9F4`), and graphite primary text (`#363633`). Muted text uses `#64625D`, selected surfaces `#EEEAE2`, borders `#DDD9D0`, and secondary hover surfaces `#E5E0D6`. Neutral Badge backgrounds alias these roles. Accent, error, and success foregrounds are tuned for the warmer neutral backgrounds. Small Calendar labels retain dedicated dark or white ink on saturated marker fills; these label roles do not follow body text. Filled brand and status controls also retain their contrasting label colors.
+
+| Light text role | Canvas | Surface | Selected area |
+| --- | --- | --- | --- |
+| Primary text | 10.93:1 | 11.52:1 | 10.10:1 |
+| Muted text | 5.49:1 | 5.79:1 | 5.08:1 |
+
+Use the shared palette instead of introducing local white panels or black body text. Dark colors and shared dimensions are unchanged.
+
+The current live Penpot catalog and exported snapshot contain 669 shared and 64 dark tokens. Nested desktop and mobile Shell exports reflect the warm surfaces. The renderer can retain cached text-run colors even when live text fills resolve the updated roles; Angular computed colors and browser checks establish the rendered text behavior. Penpot text export parity remains unverified.
+
 ## Softer dark surfaces and text
 
-Dark mode uses an anthracite canvas (`#18181B`), slightly raised surfaces (`#1F1F23`), and soft gray primary text (`#D4D4D8`). Muted text stays `#A1A1AA`. Selected areas use `#2A2A30`, borders `#3F3F46`, and secondary hover surfaces `#323238`. Neutral Badge backgrounds alias those same roles. Light-mode values and shared dimensions are unchanged.
+Dark mode uses an anthracite canvas (`#18181B`), slightly raised surfaces (`#1F1F23`), and soft gray primary text (`#D4D4D8`). Muted text stays `#A1A1AA`. Selected areas use `#2A2A30`, borders `#3F3F46`, and secondary hover surfaces `#323238`. Neutral Badge backgrounds alias those same roles. Shared dimensions are unchanged.
 
 | Dark text role | Canvas | Surface | Selected area |
 | --- | --- | --- | --- |
 | Primary text | 11.99:1 | 11.11:1 | 9.65:1 |
 | Muted text | 6.91:1 | 6.41:1 | 5.57:1 |
 
-[WCAG 2.0 SC 1.4.3](https://www.w3.org/WAI/WCAG20/Understanding/contrast-minimum.html) requires at least 4.5:1 for normal text at level AA, or 3:1 for qualifying large text. GoodUI checks the stricter 4.5:1 threshold for 64 dark text/background pairs: primary, muted, accent, and status text on canvas, surface, selected, and hover backgrounds; neutral Badge labels; and Calendar text on all 16 marker colors. From the GoodUI repository root, `npm run check:contrast` resolves aliases and compares unrounded sRGB luminance ratios. The npm release pipeline runs this check. Computed CSS colors, rather than antialiased screenshot pixels, determine text contrast.
+[WCAG 2.0 SC 1.4.3](https://www.w3.org/WAI/WCAG20/Understanding/contrast-minimum.html) requires at least 4.5:1 for normal text at level AA, or 3:1 for qualifying large text. GoodUI checks the stricter 4.5:1 threshold for 48 light and 64 dark text/background pairs: primary, muted, accent, and status text on canvas, surface, selected, and hover backgrounds; neutral Badge labels; and Calendar text on all 16 marker colors using the label roles rendered in each theme. From the GoodUI repository root, `npm run check:contrast` resolves aliases and compares unrounded sRGB luminance ratios. The npm release pipeline runs this check. Computed CSS colors, rather than antialiased screenshot pixels, determine text contrast.
 
 These checks cover the listed opaque token combinations, not every possible component state or application override and not complete WCAG conformance. Verify actual backgrounds and blended colors in the consuming application. Keep body text, descriptions, controls, and menus bound to semantic roles instead of adding local white text or black surfaces. Status and marker fills retain their separate meaning and contrasting label roles.
 
@@ -175,7 +188,7 @@ Two existing visual differences remain outside the shared-token mapping: Penpot'
 
 Open and responsive shell states remain separate Penpot components. Button is a real variant group with 45 combinations; its former outline component IDs and nested instances are preserved. The [variant ID manifest](https://github.com/cloudfrogger/goodui/blob/master/design/button-variants.json) maps Penpot variants to the `good-button` inputs.
 
-Switch is a real 36-combination variant group. Its width, height, radius, track fill, thumb size/fill, and error border have live Penpot token bindings. The original 18 IDs remain the brand appearance. `switch.mono.on.background` follows `color.text`, while mono off and on thumbs follow `color.text` and `color.surface` respectively. `switch.error.border` aliases `color.error`; the light value is `#DC2626` and the dark override is `#F87171`. The [Switch variant manifest](https://github.com/cloudfrogger/goodui/blob/master/design/switch-variants.json) maps the Penpot axes to `good-switch` inputs.
+Switch is a real 36-combination variant group. Its width, height, radius, track fill, thumb size/fill, and error border have live Penpot token bindings. The original 18 IDs remain the brand appearance. `switch.mono.on.background` follows `color.text`, while mono off and on thumbs follow `color.text` and `color.surface` respectively. `switch.error.border` aliases `color.error`; the light value is `#B82424` and the dark override is `#F87171`. The [Switch variant manifest](https://github.com/cloudfrogger/goodui/blob/master/design/switch-variants.json) maps the Penpot axes to `good-switch` inputs.
 
 Checkbox uses 16/20/24 px token-sized boards and 10/12/16 px token-sized mark wrappers. Checked and indeterminate share a selected surface; their check and dash are editable vector paths bound to the appearance-specific mark-color token. Mono selected surfaces follow `color.text` and their marks follow `color.surface`; brand selected surfaces follow the theme-aware Switch on color. Box corners alias `radius.compact`. Penpot cannot bind the imported SVG group's own dimensions, so the inner vector coordinates are authored for each size; the wrapper board has the supported size-token binding. [Checkbox variant IDs](https://github.com/cloudfrogger/goodui/blob/master/design/checkbox-variants.json) map the 36 states to `good-checkbox`.
 
