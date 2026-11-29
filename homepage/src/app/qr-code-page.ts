@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
   GoodLinkComponent, GoodMainViewComponent, GoodParagraphComponent, GoodQrCodeComponent,
   GoodRangeSliderComponent, GoodSectionComponent, GoodSelectComponent, GoodSelectValue,
-  GoodSummaryComponent, GoodSwitchComponent, type GoodQrAppearance, type GoodQrErrorCorrection, type GoodSelectOption } from '@cloudfrogger/goodui';
+  GoodSummaryComponent, GoodSwitchComponent, type GoodQrAppearance, type GoodQrModuleShape, type GoodQrErrorCorrection, type GoodSelectOption } from '@cloudfrogger/goodui';
+import { qrLargePayload } from './qr-code-large-example.generated';
 
 @Component({ selector: 'showcase-qr-code-page', standalone: true,
   imports: [GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
@@ -14,6 +15,20 @@ export class QrCodePageComponent {
   readonly size = signal(192);
   readonly appearance = signal<GoodQrAppearance>('default');
   readonly showIcon = signal(false);
+  readonly transparent = signal(false);
+  readonly moduleShape = signal<GoodQrModuleShape>('square');
+  readonly shapeOptions: readonly GoodSelectOption[] = ['square', 'circle'].map(value => ({ value, label: value }));
+  setModuleShape(value: GoodSelectValue): void {
+    if (value === 'square' || value === 'circle') this.moduleShape.set(value);
+  }
+  readonly largePayload = qrLargePayload;
+  readonly largePayloadBytes = new TextEncoder().encode(this.largePayload).length;
+  readonly largeCode = `<good-qr-code [value]="largePayload" [size]="960"
+  errorCorrection="M" appearance="auto" [transparent]="true"
+  ariaLabel="Sample inventory manifest" />`;
+  readonly largeSource = `readonly largePayload = JSON.stringify(${JSON.stringify(JSON.parse(this.largePayload), null, 2)});`;
+  readonly transparentCode = `<good-qr-code [value]="shareUrl" appearance="auto"
+  [transparent]="true" moduleShape="circle" />`;
   readonly appearanceOptions: readonly GoodSelectOption[] = ['default', 'inverse', 'auto'].map(value => ({ value, label: value }));
   setAppearance(value: GoodSelectValue): void {
     if (typeof value === 'string' && ['default', 'inverse', 'auto'].includes(value)) this.appearance.set(value as GoodQrAppearance);

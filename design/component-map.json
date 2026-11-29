@@ -2555,6 +2555,46 @@
       "kind": "component",
       "state": "inverse-icon",
       "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.transparent",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c271820d",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "transparent",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.inverse-transparent",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c2faae46",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "inverse-transparent",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.circle",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c390626d",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "circle",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.transparent-circle",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c420a84e",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "transparent-circle",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.dense",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c7b92082",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "dense",
+      "runtimeContract": "design/qr-code-contract.json"
     }
   ],
   "variantManifests": [

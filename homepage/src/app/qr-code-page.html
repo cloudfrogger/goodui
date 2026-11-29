@@ -14,9 +14,25 @@
       <good-range-slider label="QR size in pixels" [showLabel]="true" [min]="128" [max]="384" [step]="16" [(value)]="size" />
       <good-select label="Error correction" [showLabel]="true" [options]="correctionOptions" [value]="showIcon() ? 'H' : correction()" [disabled]="showIcon()" (valueChange)="setCorrection($event)" />
       <good-select label="Appearance" [showLabel]="true" [options]="appearanceOptions" [value]="appearance()" (valueChange)="setAppearance($event)" />
+      <good-select label="Module shape" [showLabel]="true" [options]="shapeOptions" [value]="moduleShape()" (valueChange)="setModuleShape($event)" />
+      <good-switch label="Transparent background" [showLabel]="true" [(checked)]="transparent" />
       <good-switch label="Center SVG icon" [showLabel]="true" [(checked)]="showIcon" />
-      <good-qr-code [value]="value()" [size]="size()" [errorCorrection]="correction()" [appearance]="appearance()" [iconSrc]="showIcon() ? '/icons/qr-mark.svg' : ''" ariaLabel="QR preview for the entered content" />
+      <good-qr-code [value]="value()" [size]="size()" [errorCorrection]="correction()" [appearance]="appearance()" [transparent]="transparent()" [moduleShape]="moduleShape()" [iconSrc]="showIcon() ? '/icons/qr-mark.svg' : ''" ariaLabel="QR preview for the entered content" />
       <good-paragraph>Content stays on this device. Empty content shows an empty state; oversized content shows a local error. Higher correction can need more space. Keep pairing values out of image labels and surrounding source examples.</good-paragraph>
+    </good-group>
+    <good-group title="Transparent background and circular data points" appearance="contrast">
+      <good-qr-code value="https://example.com/scan" appearance="auto" [transparent]="true" moduleShape="circle" [size]="256" ariaLabel="Scan the circular-point example" />
+      <good-paragraph>Transparent removes the painted background, including the quiet zone, so the app surface shows through. Keep that surface plain and contrasting. Auto appearance uses dark modules in Light Mode and light modules in Dark Mode.</good-paragraph>
+      <good-paragraph>Circle changes data modules into round points while keeping every function pattern square. The overall symbol and its four-module quiet zone remain square; this does not generate a proprietary app-specific circular code.</good-paragraph>
+      <good-code-block [code]="transparentCode" language="html" />
+    </good-group>
+    <good-group title="Large, information-dense QR code" appearance="plain">
+      <good-paragraph>This example contains {{ largePayloadBytes }} UTF-8 bytes of self-contained JSON for twelve fictional inventory items. Its preferred size is 960 px; the responsive preview shrinks to the available width. Use a large display or print size for dense payloads and verify the final rendered size with the target reader.</good-paragraph>
+      <good-paragraph>On a narrow screen this dense symbol is a layout preview. For reading, saving, or printing, open the complete SVG at its full resolution.</good-paragraph>
+      <good-link href="/qr/large-manifest.svg" target="_blank">Open the full-size 960 px SVG</good-link>
+      <good-qr-code [value]="largePayload" [size]="960" errorCorrection="M" appearance="auto" [transparent]="true" ariaLabel="Sample inventory manifest with twelve items" />
+      <good-code-block [code]="largeCode" language="html" />
+      <good-code-block [code]="largeSource" language="typescript" title="Complete sample payload" [collapsible]="true" [collapsedLines]="4" />
     </good-group>
     <good-group title="Inverse appearance and a custom SVG icon" appearance="plain">
       <good-qr-code value="https://example.com/scan" appearance="auto" iconSrc="/icons/qr-mark.svg" [size]="256" ariaLabel="Scan to open the example resource" />
@@ -34,7 +50,7 @@
     <good-group title="Choose the right place" appearance="plain">
       <good-paragraph>Use a Card, Group, Modal, or detail view near the resource being shared. Keep a normal link alternative for public URLs. Applications own URL, Wi-Fi, contact, payment, and pairing payloads; this component displays their exact text and does not scan or navigate.</good-paragraph>
       <good-paragraph>Size defaults to 192 and accepts 64–4096 px; margin defaults to four and accepts 4–32 modules. Error correction accepts L, M, Q, or H, with an automatic version and mask. ariaLabel names the SVG; encodingError reports invalid content or colors, and errorMessage() exposes the current error. The symbol shrinks to its parent width and keeps a square shape.</good-paragraph>
-      <good-paragraph>Keep the quiet zone clear and increase size for dense content. Use appearance and iconSrc for supported inverse and icon layouts; keep the quiet zone clear. Test target readers and printed output, especially for inverted or branded codes. Correction H does not guarantee that every overlay will scan.</good-paragraph>
+      <good-paragraph>Keep the quiet zone clear and increase size for dense content. Use the appearance, transparent, moduleShape and iconSrc inputs for supported visual options. Test target readers and printed output, especially for inverted or branded codes. Correction H does not guarantee that every overlay will scan.</good-paragraph>
       <good-paragraph>The uqr encoder is the only runtime dependency and has no dependencies of its own. GoodUI renders its matrix as a single SVG path, supports server rendering, and never uploads the value. An icon URL is loaded by the browser as an image; use a bundled asset or image data URL to keep it local.</good-paragraph>
     </good-group>
   </good-section>

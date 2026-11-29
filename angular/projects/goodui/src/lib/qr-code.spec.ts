@@ -21,6 +21,15 @@ function decode(host: HTMLElement): string | undefined {
       const i = (py * width + px) * 4; pixels[i] = pixels[i + 1] = pixels[i + 2] = 0;
     }
   }
+  for (const dot of path.matchAll(/M([\d.]+) ([\d.]+)a\.45 \.45/g)) {
+    const cx = Number(dot[1]) + 0.45, cy = Number(dot[2]);
+    for (let py = Math.floor((cy - 0.45) * scale); py < Math.ceil((cy + 0.45) * scale); py++) {
+      for (let px = Math.floor((cx - 0.45) * scale); px < Math.ceil((cx + 0.45) * scale); px++) {
+        if (((px + 0.5) / scale - cx) ** 2 + ((py + 0.5) / scale - cy) ** 2 > 0.45 ** 2) continue;
+        const i = (py * width + px) * 4; pixels[i] = pixels[i + 1] = pixels[i + 2] = 0;
+      }
+    }
+  }
   return jsQR(pixels, width, width, { inversionAttempts: 'dontInvert' })?.data;
 }
 describe('GoodQrCodeComponent', () => {
@@ -118,5 +127,34 @@ describe('QR appearance and center icons', () => {
     fixture.componentRef.setInput('iconSrc', '/replacement.svg'); fixture.detectChanges();
     expect(host.querySelector('image')!.getAttribute('href')).toBe('/replacement.svg');expect(fixture.componentInstance.effectiveErrorCorrection()).toBe('H');
     expect(host.querySelector('[role="status"]')).toBeNull();
+  });
+});
+
+describe('Transparent and circular QR modules', () => {
+  it('omits the paper without changing the quiet zone, data, or default palette', () => {
+    const { fixture, host } = mount();const normal = host.querySelector('.good-qr-code-modules')!.getAttribute('d');
+    fixture.componentRef.setInput('transparent', '');fixture.detectChanges();
+    expect(fixture.componentInstance.transparent()).toBe(true);expect(host.querySelector('rect')).toBeNull();
+    expect(fixture.componentInstance.quietZone()).toBe(4);expect(host.querySelector('.good-qr-code-modules')!.getAttribute('d')).toBe(normal);
+    expect(decode(host)).toBe('https://example.com/scan');
+    fixture.componentRef.setInput('transparent', 'false');fixture.detectChanges();expect(host.querySelector('rect')).not.toBeNull();
+  });
+  it.each([20, 160, 400])('independently decodes circular data modules for %i bytes and retains square function patterns', length => {
+    const value = 'x'.repeat(length);const {fixture, host} = mount(value);
+    fixture.componentRef.setInput('moduleShape', 'circle');fixture.componentRef.setInput('transparent', true);fixture.detectChanges();
+    expect(host.querySelector('svg')!.getAttribute('shape-rendering')).toBe('geometricPrecision');
+    expect(host.querySelector('.good-qr-code-modules')!.getAttribute('d')).toContain('a.45 .45');
+    expect(decode(host)).toBe(value);
+    const qr = encode(value,{ecc:'M',border:0});const squares=new Set<string>();
+    for(const run of host.querySelector('.good-qr-code-modules')!.getAttribute('d')!.matchAll(/M(\d+) (\d+)h(\d+)v1h-\d+z/g)) {
+      for(let x=Number(run[1]);x<Number(run[1])+Number(run[3]);x++)squares.add(`${x-4},${Number(run[2])-4}`);
+    }
+    for(let y=0;y<qr.size;y++)for(let x=0;x<qr.size;x++)expect(squares.has(`${x},${y}`)).toBe(qr.types[y][x]!==QrCodeDataType.Data&&qr.data[y][x]);
+  });
+  it('combines circle modules with icon reservation and restores the square default', () => {
+    const {fixture,host}=mount('Circle icon');fixture.componentRef.setInput('moduleShape','circle');fixture.componentRef.setInput('iconSrc','/icons/mark.svg');fixture.detectChanges();
+    expect(decode(host)).toBe('Circle icon');expect(fixture.componentInstance.effectiveErrorCorrection()).toBe('H');
+    fixture.componentRef.setInput('iconSrc','');fixture.componentRef.setInput('moduleShape','square');fixture.detectChanges();
+    expect(host.querySelector('.good-qr-code-modules')!.getAttribute('d')).not.toContain('a.45');expect(decode(host)).toBe('Circle icon');
   });
 });

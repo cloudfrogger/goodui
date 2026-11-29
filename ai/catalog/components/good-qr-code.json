@@ -55,6 +55,27 @@
       "kind": "input"
     },
     {
+      "name": "transparent",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "moduleShape",
+      "type": "GoodQrModuleShape",
+      "required": false,
+      "default": "square",
+      "allowedValues": [
+        "square",
+        "circle"
+      ],
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
       "name": "iconSrc",
       "type": "string",
       "required": false,
@@ -132,6 +153,10 @@
       "auto",
       "default",
       "inverse"
+    ],
+    "moduleShape": [
+      "square",
+      "circle"
     ]
   },
   "composition": {
@@ -191,6 +216,41 @@
       "penpotId": "0ed5326d-0eac-802a-8009-058dde4f3226",
       "kind": "component",
       "state": "inverse-icon",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.transparent",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c271820d",
+      "kind": "component",
+      "state": "transparent",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.inverse-transparent",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c2faae46",
+      "kind": "component",
+      "state": "inverse-transparent",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.circle",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c390626d",
+      "kind": "component",
+      "state": "circle",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.transparent-circle",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c420a84e",
+      "kind": "component",
+      "state": "transparent-circle",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.dense",
+      "penpotId": "0ed5326d-0eac-802a-8009-0593c7b92082",
+      "kind": "component",
+      "state": "dense",
       "owner": null
     }
   ],

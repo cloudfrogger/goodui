@@ -13,6 +13,29 @@ import { GoodQrCodeComponent } from '@cloudfrogger/goodui';
 
 Defaults are 192 px, error correction M, a four-module quiet zone, and opaque black modules on white. With the default appearance, symbol colors stay the same in Light and Dark Mode. The frame is the symbol itself, with no additional decorative border or rounded modules. Its width shrinks to fit a narrow parent and its aspect ratio stays square.
 
+## Transparent app surfaces and circular data modules
+
+```html
+<good-qr-code [value]="shareUrl" appearance="auto"
+  [transparent]="true" moduleShape="circle" />
+```
+
+`transparent` removes the SVG paper rectangle. Empty cells and the four-module quiet zone have real transparency, allowing the underlying app surface to show through; no opaque tile is added. Normal appearance still uses the dark base foreground, inverse uses the light base background for modules, and `auto` follows GoodUI Dark Mode. The base palette is validated as before, but the component cannot validate the surface behind a transparent SVG. Use a plain, contrasting surface and keep content out of the quiet zone. [DENSO describes the required clear margin](https://www.qrcode.com/en/howto/code.html/index.html).
+
+`moduleShape="circle"` draws circular data points at 90% of a module's width, with smooth SVG curves. All function patterns retain their square geometry, including finder, separator, timing, alignment, format and version patterns. It composes with transparency, inverse/auto appearance and the center icon. The default remains `square`. This changes module artwork; it does not crop the symbol into an outer circle or generate an app-specific proprietary code.
+
+## Large symbols with extensive content
+
+The homepage includes a **960 px** preferred-size symbol containing **2,183 UTF-8 bytes** of JSON: a self-contained example inventory manifest with twelve fictional items. It uses correction M, automatic theme polarity and transparency. Its complete payload and template are shown through CodeBlock. A local link opens the full-resolution 960 px SVG, which has a white paper background for standalone use. The transparent inline preview remains integrated with the app surface. The encoder selects version 39 (173 modules per side), plus the four-module quiet zone; no remote lookup is required to recover the example data.
+
+```html
+<good-qr-code [value]="largePayload" [size]="960" errorCorrection="M"
+  appearance="auto" [transparent]="true"
+  ariaLabel="Sample inventory manifest" />
+```
+
+The preferred size still shrinks to the available width. At 960 px this example has about 5.3 CSS pixels per module including its margin; a narrow mobile preview is much denser and may not decode. Treat that thumbnail as a layout preview and use the full-size SVG or a large display for reading. Display or print dense content large enough for the actual reader, and verify the final size. Correction M provides more payload capacity than H. Keep structured payload construction in application code. For maximum geometric clarity the dense example uses square modules; try circle styling separately with the intended readers.
+
 ## Inverse appearance and automatic Dark Mode
 
 Use `appearance="inverse"` for light modules on a dark background, or `appearance="auto"` to select that treatment only in GoodUI Dark Mode. Both swap the normal `foreground` and `background`; supply those base colors as dark-on-light even for inverse output. `auto` follows GoodUI's `data-theme="dark"` ancestor and remains normal without that theme state. The default `appearance="default"` is unchanged. The SVG quiet zone changes with the paper color; no CSS filter is applied to the icon.
@@ -54,6 +77,8 @@ Inverse codes depend on reader support. Logos consume part of the correction bud
 | `size` | `192` | Preferred square size in CSS pixels, normalized to an integer between 64 and 4096; nonfinite values use 192. |
 | `errorCorrection` | `M` | `L`, `M`, `Q`, or `H`; icons force H. Higher correction reduces payload capacity and can produce a denser symbol. Version and mask are selected automatically. |
 | `appearance` | `default` | `default`, `inverse`, or `auto` (inverse only in GoodUI Dark Mode). |
+| `transparent` | `false` | Omit the paper rectangle; quiet-zone geometry remains. Use a plain contrasting app surface. |
+| `moduleShape` | `square` | `square` or `circle`; only data modules become circular. Function patterns stay square. |
 | `iconSrc` | `''` | Optional SVG/image asset URL or image data URL; not raw SVG markup. |
 | `iconScale` | `0.18` | Fraction of the data width reserved for the icon, normalized to 0.08–0.20 and aligned to modules. |
 | `margin` | `4` | Quiet zone in modules, normalized to an integer between 4 and 32; nonfinite values use 4. |
@@ -71,6 +96,8 @@ Keep the quiet zone unobstructed. Use the appearance and icon inputs for inverse
 
 ## Implementation and dependencies
 
-GoodUI imports the matrix encoder from [uqr](https://github.com/unjs/uqr), MIT-licensed and based on Project Nayuki's encoder. The exact runtime dependency is `uqr@0.1.3`, which has no transitive runtime dependencies. Angular renders the matrix as a single SVG path with row runs and an opaque background; no Angular QR wrapper, image service, canvas, unsafe HTML, or scanner dependency is shipped. Matrix encoding is synchronous and does not require browser globals, supporting server rendering. Payload, requested correction, icon enablement and icon load fallback can re-encode the matrix; palette, appearance, size, quiet zone and icon scale reuse it. The optional image loads in the browser. The separate decoder used in development tests is not a runtime dependency.
+GoodUI imports the matrix encoder from [uqr](https://github.com/unjs/uqr), MIT-licensed and based on Project Nayuki's encoder. The exact runtime dependency is `uqr@0.1.3`, which has no transitive runtime dependencies. Angular renders the matrix as a single SVG path with row runs and an opaque background; no Angular QR wrapper, image service, canvas, unsafe HTML, or scanner dependency is shipped. Matrix encoding is synchronous and does not require browser globals, supporting server rendering. Payload, requested correction, icon enablement and icon load fallback can re-encode the matrix; palette, appearance, transparency, module shape, size, quiet zone and icon scale reuse it. The optional image loads in the browser. The separate decoder used in development tests is not a runtime dependency.
 
 The homepage [QR code page](../../homepage/src/app/qr-code-page.html) contains an editable preview, default/custom specimens, and code. The compiled [agent example](../../ai/examples/qr-code.ts) and [template](../../ai/examples/qr-code.html) demonstrate a public link handoff. The Penpot library and runtime mapping are recorded in [qr-code-contract.json](../../design/qr-code-contract.json). Payload-specific rules remain in applications.
+
+The dense fixture is generated from [one application-owned source](../../homepage/scripts/generate-qr-examples.mjs) into the [payload module](../../homepage/src/app/qr-code-large-example.generated.ts) and [full-size SVG](../../homepage/public/qr/large-manifest.svg). Run `npm --prefix homepage run qr-examples:generate`; `qr-examples:check` detects stale artifacts. No fixture data or inventory behavior is included in the library component.

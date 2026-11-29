@@ -11,7 +11,9 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-056f697a159b",
       "size": 192,
       "appearance": "default",
-      "icon": false
+      "icon": false,
+      "transparent": false,
+      "moduleShape": "square"
     },
     {
       "name": "goodui.qr-code.small",
@@ -19,7 +21,9 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-056f69536226",
       "size": 128,
       "appearance": "default",
-      "icon": false
+      "icon": false,
+      "transparent": false,
+      "moduleShape": "square"
     },
     {
       "name": "goodui.qr-code.large",
@@ -27,7 +31,9 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-056f69a0642e",
       "size": 256,
       "appearance": "default",
-      "icon": false
+      "icon": false,
+      "transparent": false,
+      "moduleShape": "square"
     },
     {
       "name": "goodui.qr-code.inverse",
@@ -35,7 +41,9 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-058dddd6219c",
       "size": 192,
       "appearance": "inverse",
-      "icon": false
+      "icon": false,
+      "transparent": false,
+      "moduleShape": "square"
     },
     {
       "name": "goodui.qr-code.icon",
@@ -43,7 +51,9 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-058dde0f012f",
       "size": 192,
       "appearance": "default",
-      "icon": true
+      "icon": true,
+      "transparent": false,
+      "moduleShape": "square"
     },
     {
       "name": "goodui.qr-code.inverse-icon",
@@ -51,7 +61,62 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-058dde39cdd7",
       "size": 192,
       "appearance": "inverse",
-      "icon": true
+      "icon": true,
+      "transparent": false,
+      "moduleShape": "square"
+    },
+    {
+      "name": "goodui.qr-code.transparent",
+      "id": "0ed5326d-0eac-802a-8009-0593c271820d",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0593c250393a",
+      "size": 256,
+      "transparent": true,
+      "moduleShape": "square",
+      "appearance": "default",
+      "icon": false
+    },
+    {
+      "name": "goodui.qr-code.inverse-transparent",
+      "id": "0ed5326d-0eac-802a-8009-0593c2faae46",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0593c2e65f73",
+      "size": 256,
+      "transparent": true,
+      "moduleShape": "square",
+      "appearance": "inverse",
+      "icon": false
+    },
+    {
+      "name": "goodui.qr-code.circle",
+      "id": "0ed5326d-0eac-802a-8009-0593c390626d",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0593c3763a85",
+      "size": 256,
+      "transparent": false,
+      "moduleShape": "circle",
+      "appearance": "default",
+      "icon": false
+    },
+    {
+      "name": "goodui.qr-code.transparent-circle",
+      "id": "0ed5326d-0eac-802a-8009-0593c420a84e",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0593c4092130",
+      "size": 256,
+      "transparent": true,
+      "moduleShape": "circle",
+      "appearance": "default",
+      "icon": false
+    },
+    {
+      "name": "goodui.qr-code.dense",
+      "id": "0ed5326d-0eac-802a-8009-0593c7b92082",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0593c73557b8",
+      "size": 960,
+      "transparent": true,
+      "moduleShape": "square",
+      "appearance": "default",
+      "version": 39,
+      "modules": 173,
+      "bytes": 2183,
+      "icon": false
     }
   ],
   "defaults": {
@@ -64,9 +129,11 @@
     "ariaLabel": "QR code",
     "appearance": "default",
     "iconSrc": "",
-    "iconScale": 0.18
+    "iconScale": 0.18,
+    "transparent": false,
+    "moduleShape": "square"
   },
-  "runtime": "Payload, colors, correction, margin and exact size are runtime values. Numeric size maps to the original 128/192/256 px specimens. appearance=auto chooses the normal or inverse presentation according to GoodUI data-theme, without a separate library variant. Empty/error states and icon loading are runtime states.",
+  "runtime": "Payload, colors, correction, margin and exact size are runtime values. Published sizes are examples, not a closed enum; the dense composition uses 960 px. appearance=auto chooses normal/inverse from GoodUI data-theme. Empty/error and icon loading are runtime states.",
   "rendering": "Normal appearance retains fixed black-on-white defaults. inverse swaps the base foreground/background; auto swaps only in Dark Mode. CSS changes polarity without re-encoding or filtering the image. Four quiet modules remain outside the symbol. Empty/error UI uses shared semantic tokens.",
   "dependency": {
     "package": "uqr",
@@ -78,11 +145,11 @@
   "accessibility": "SVG role=img with purpose-specific ariaLabel; no automatic payload disclosure. Applications provide nearby descriptions and a Link alternative for public URLs.",
   "errors": "Invalid content, correction or opaque hex colors replace the symbol with a local alert and emit encodingError. errorMessage exposes current status; empty content is not an error.",
   "verification": {
-    "status": "verified-with-dark-export-limitation",
+    "status": "verified-with-native-export-limitation",
     "date": "2026-11-29",
-    "live": "All six component/main IDs and dimensions checked. Original three preserved; inverse/icon compositions have explicit fixed opaque paper/module colors. Penpot restored to appearance/light, 02 Shell.",
-    "exports": "Native inverse-icon PNG inspected in Light Mode. Targeted dark native PNG export timed out; dark native exported visual parity remains unverified.",
-    "runtime": "19 automated cases passed. Actual SVG rasterization with independent decoding, visible icon pixels, Unicode, default/inverse/auto, live theme changes, responsive 1440/390/320 px layouts, icon removal and a real missing-asset fallback passed in Light/Dark browser contexts.",
+    "live": "Original six IDs preserved and all eleven library/main IDs checked. New transparent roots have no paper, square function patterns and circle data artwork are preserved. Dark fill states inspected; Penpot left on 02 Shell, appearance/light.",
+    "exports": "Native transparent-circle PNG export timed out. Generated SVG inspected on a white surface; its corner alpha is zero. Native dark exported parity remains unverified.",
+    "runtime": "24 automated cases passed. Actual browser opacity, circle/transparent/icon/auto/Unicode combinations and bounded layouts passed at 1440/390/320 px in both themes. Desktop 960 px preview and standalone 960 px SVG recovered all 2183 bytes. Narrow dense previews were not reliably decodable and are labeled accordingly.",
     "deviceLimit": "Physical cameras and printed output have not been tested."
   },
   "centerIcon": {
@@ -92,5 +159,17 @@
     "functionPatterns": "Only Data modules are reserved. A clipPath also excludes all function modules, including central alignment patterns, from image painting.",
     "failure": "On image load error the full unbranded symbol returns at the requested correction level, a status message appears and iconError emits. Changing iconSrc retries.",
     "scanLimit": "Inverse reader support and overlaid content need real target-device/print checks. H is a codeword recovery level, not an area guarantee."
+  },
+  "transparency": "transparent=true omits the paper rectangle, including paint behind empty cells and the reserved four-module quiet zone. The app must supply a plain contrasting surface. Polarity still comes from appearance and the base palette. No claim is made about contrast against an unknown underlying surface.",
+  "moduleShape": "square remains the default; circle draws Data modules at 90% width with smooth SVG curves. All function modules keep square geometry. The full symbol remains square and is not cropped into a circle.",
+  "denseExample": {
+    "size": 960,
+    "utf8Bytes": 2183,
+    "version": 39,
+    "modules": 173,
+    "correction": "M",
+    "content": "Application-owned fictional JSON inventory manifest, twelve items. Complete source is shown on the homepage.",
+    "responsive": "Preferred size shrinks to available width; final display/print size must remain sufficient for the reader.",
+    "standalone": "A generated 960 px SVG with white paper is available from a local link, from the same canonical generator as the payload module. Narrow inline previews are not reliably decodable."
   }
 }

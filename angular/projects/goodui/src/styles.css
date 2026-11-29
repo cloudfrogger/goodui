@@ -1238,7 +1238,7 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 
 .good-input-email:not([data-valid="true"]) .good-input-field[data-status="error"] .good-input-addon[data-side="end"] { color: var(--good-color-error); }
 
-.good-qr-code { display: inline-flex; flex-direction: column; gap: var(--good-space-2); vertical-align: middle; width: var(--good-qr-size, 192px); max-width: 100%; min-width: 0; }
+.good-qr-code { display: inline-flex; flex-direction: column; gap: var(--good-space-2); vertical-align: middle; width: min(100%, var(--good-qr-size, 192px)); max-width: 100%; min-width: 0; }
 .good-qr-code-image { forced-color-adjust: none; display: block; width: 100%; height: auto; aspect-ratio: 1; flex: none; }
 .good-qr-code-message { width: 100%; padding: var(--good-space-3); border: 1px solid var(--good-color-border); border-radius: var(--good-radius-item); color: var(--good-color-muted); font-family: var(--good-typography-font-family), ui-sans-serif, system-ui, sans-serif; font-size: var(--good-typography-label-font-size); }
 .good-qr-code-message[role="alert"] { color: var(--good-color-error); }

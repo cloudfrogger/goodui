@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.92",
+  "version": "0.0.93",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1202,7 +1202,7 @@
       },
       "usageGuide": "guides/components/qr-code.md",
       "summary": "`good-qr-code` displays text as a locally generated SVG QR code. Use it to hand a link, pairing value, or other application-owned text to another device. Start with only the content:",
-      "penpotCount": 6
+      "penpotCount": 11
     },
     {
       "selector": "good-radio-group",
