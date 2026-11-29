@@ -2531,6 +2531,30 @@
       "kind": "component",
       "state": "large",
       "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.inverse",
+      "penpotId": "0ed5326d-0eac-802a-8009-058dddfac9c2",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "inverse",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.icon",
+      "penpotId": "0ed5326d-0eac-802a-8009-058dde27d189",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "icon",
+      "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.qr-code.inverse-icon",
+      "penpotId": "0ed5326d-0eac-802a-8009-058dde4f3226",
+      "angularSelector": "good-qr-code",
+      "kind": "component",
+      "state": "inverse-icon",
+      "runtimeContract": "design/qr-code-contract.json"
     }
   ],
   "variantManifests": [

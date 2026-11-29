@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import jsQR from 'jsqr';
+import { encode, QrCodeDataType } from 'uqr';
 import { GoodQrCodeComponent } from './qr-code';
 
 function mount(value = 'https://example.com/scan') {
@@ -67,5 +68,55 @@ describe('GoodQrCodeComponent', () => {
     const { fixture, host } = mount('not-public');fixture.componentRef.setInput('errorCorrection', 'invalid');fixture.detectChanges();
     expect(host.querySelector('svg')).toBeNull();expect(host.textContent).not.toContain('not-public');
     expect(host.textContent).toContain('Choose QR error correction');
+  });
+});
+
+describe('QR appearance and center icons', () => {
+  it('exposes explicit inverse/auto appearance without changing the default palette or encoded payload', () => {
+    const { fixture, host } = mount();
+    const original = host.querySelector('.good-qr-code-modules')!.getAttribute('d');
+    for (const appearance of ['inverse', 'auto', 'default']) {
+      fixture.componentRef.setInput('appearance', appearance); fixture.detectChanges();
+      expect(host.getAttribute('data-appearance')).toBe(appearance);
+      expect(host.querySelector('.good-qr-code-modules')!.getAttribute('d')).toBe(original);
+      expect(fixture.componentInstance.errorMessage()).toBe('');
+    }
+  });
+  it.each([20, 80, 160, 400])('preserves all function modules and decodes with the center reserved for %i text bytes', length => {
+    const text = 'x'.repeat(length); const { fixture, host } = mount(text);
+    fixture.componentRef.setInput('iconSrc', '/icons/custom.svg'); fixture.componentRef.setInput('errorCorrection', 'L'); fixture.detectChanges();
+    expect(fixture.componentInstance.effectiveErrorCorrection()).toBe('H');
+    const qr = encode(text, { ecc: 'H', minVersion: 3, border: 0, boostEcc: false });
+    const occupied = new Set<string>();
+    for (const run of host.querySelector('.good-qr-code-modules')!.getAttribute('d')!.matchAll(/M(\d+) (\d+)h(\d+)v1h-\d+z/g)) {
+      for (let x = Number(run[1]); x < Number(run[1]) + Number(run[3]); x++) occupied.add(`${x - 4},${Number(run[2]) - 4}`);
+    }
+    for (let y = 0; y < qr.size; y++) for (let x = 0; x < qr.size; x++) {
+      if (qr.types[y][x] !== QrCodeDataType.Data) expect(occupied.has(`${x},${y}`)).toBe(qr.data[y][x]);
+    }
+    expect(host.querySelector('image')!.getAttribute('clip-path')).toBe(`url(#${fixture.componentInstance.iconClipId})`);
+    expect(decode(host)).toBe(text);
+  });
+  it('normalizes icon scale, keeps clip IDs separate, and retains exact text on removal', () => {
+    const first = mount(), second = mount();
+    expect(first.fixture.componentInstance.iconClipId).not.toBe(second.fixture.componentInstance.iconClipId);
+    first.fixture.componentRef.setInput('iconSrc', '/icon.svg'); first.fixture.componentRef.setInput('iconScale', 9); first.fixture.detectChanges();
+    expect(decode(first.host)).toBe('https://example.com/scan');
+    first.fixture.componentRef.setInput('iconScale', NaN); first.fixture.detectChanges();
+    expect(decode(first.host)).toBe('https://example.com/scan');
+    first.fixture.componentRef.setInput('iconSrc', ''); first.fixture.detectChanges();
+    expect(first.fixture.componentInstance.effectiveErrorCorrection()).toBe('M');expect(first.host.querySelector('image')).toBeNull();
+    expect(decode(first.host)).toBe('https://example.com/scan');
+  });
+  it('falls back to the complete unbranded QR on image errors and retries a replacement source', () => {
+    const { fixture, host } = mount(); const errors: string[] = [];
+    fixture.componentInstance.iconError.subscribe(message => errors.push(message));
+    fixture.componentRef.setInput('iconSrc', '/missing.svg'); fixture.detectChanges();
+    host.querySelector('image')!.dispatchEvent(new Event('error')); fixture.detectChanges();
+    expect(host.querySelector('image')).toBeNull();expect(host.querySelector('[role="status"]')!.textContent).toContain('without an icon');
+    expect(fixture.componentInstance.effectiveErrorCorrection()).toBe('M');expect(decode(host)).toBe('https://example.com/scan');expect(errors).toHaveLength(1);
+    fixture.componentRef.setInput('iconSrc', '/replacement.svg'); fixture.detectChanges();
+    expect(host.querySelector('image')!.getAttribute('href')).toBe('/replacement.svg');expect(fixture.componentInstance.effectiveErrorCorrection()).toBe('H');
+    expect(host.querySelector('[role="status"]')).toBeNull();
   });
 });

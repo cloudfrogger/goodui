@@ -2,16 +2,25 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
   GoodLinkComponent, GoodMainViewComponent, GoodParagraphComponent, GoodQrCodeComponent,
   GoodRangeSliderComponent, GoodSectionComponent, GoodSelectComponent, GoodSelectValue,
-  GoodSummaryComponent, type GoodQrErrorCorrection, type GoodSelectOption } from '@cloudfrogger/goodui';
+  GoodSummaryComponent, GoodSwitchComponent, type GoodQrAppearance, type GoodQrErrorCorrection, type GoodSelectOption } from '@cloudfrogger/goodui';
 
 @Component({ selector: 'showcase-qr-code-page', standalone: true,
   imports: [GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
     GoodLinkComponent, GoodMainViewComponent, GoodParagraphComponent, GoodQrCodeComponent,
-    GoodRangeSliderComponent, GoodSectionComponent, GoodSelectComponent, GoodSummaryComponent],
+    GoodRangeSliderComponent, GoodSectionComponent, GoodSelectComponent, GoodSummaryComponent, GoodSwitchComponent],
   changeDetection: ChangeDetectionStrategy.OnPush, templateUrl: './qr-code-page.html' })
 export class QrCodePageComponent {
   readonly value = signal('https://example.com/scan');
   readonly size = signal(192);
+  readonly appearance = signal<GoodQrAppearance>('default');
+  readonly showIcon = signal(false);
+  readonly appearanceOptions: readonly GoodSelectOption[] = ['default', 'inverse', 'auto'].map(value => ({ value, label: value }));
+  setAppearance(value: GoodSelectValue): void {
+    if (typeof value === 'string' && ['default', 'inverse', 'auto'].includes(value)) this.appearance.set(value as GoodQrAppearance);
+  }
+  readonly appearanceCode = `<good-qr-code [value]="shareUrl" appearance="auto" />
+<good-qr-code [value]="shareUrl" appearance="inverse"
+  iconSrc="/assets/mark.svg" [iconScale]="0.18" />`;
   readonly correction = signal<GoodQrErrorCorrection>('M');
   readonly correctionOptions: readonly GoodSelectOption[] = ['L', 'M', 'Q', 'H'].map(value => ({ value, label: value }));
   setCorrection(value: GoodSelectValue): void {

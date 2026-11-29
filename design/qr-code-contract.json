@@ -9,19 +9,49 @@
       "name": "goodui.qr-code",
       "id": "0ed5326d-0eac-802a-8009-056f699a6db8",
       "mainInstanceId": "0ed5326d-0eac-802a-8009-056f697a159b",
-      "size": 192
+      "size": 192,
+      "appearance": "default",
+      "icon": false
     },
     {
       "name": "goodui.qr-code.small",
       "id": "0ed5326d-0eac-802a-8009-056f697752eb",
       "mainInstanceId": "0ed5326d-0eac-802a-8009-056f69536226",
-      "size": 128
+      "size": 128,
+      "appearance": "default",
+      "icon": false
     },
     {
       "name": "goodui.qr-code.large",
       "id": "0ed5326d-0eac-802a-8009-056f69c04152",
       "mainInstanceId": "0ed5326d-0eac-802a-8009-056f69a0642e",
-      "size": 256
+      "size": 256,
+      "appearance": "default",
+      "icon": false
+    },
+    {
+      "name": "goodui.qr-code.inverse",
+      "id": "0ed5326d-0eac-802a-8009-058dddfac9c2",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-058dddd6219c",
+      "size": 192,
+      "appearance": "inverse",
+      "icon": false
+    },
+    {
+      "name": "goodui.qr-code.icon",
+      "id": "0ed5326d-0eac-802a-8009-058dde27d189",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-058dde0f012f",
+      "size": 192,
+      "appearance": "default",
+      "icon": true
+    },
+    {
+      "name": "goodui.qr-code.inverse-icon",
+      "id": "0ed5326d-0eac-802a-8009-058dde4f3226",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-058dde39cdd7",
+      "size": 192,
+      "appearance": "inverse",
+      "icon": true
     }
   ],
   "defaults": {
@@ -31,10 +61,13 @@
     "margin": 4,
     "foreground": "#000000",
     "background": "#ffffff",
-    "ariaLabel": "QR code"
+    "ariaLabel": "QR code",
+    "appearance": "default",
+    "iconSrc": "",
+    "iconScale": 0.18
   },
-  "runtime": "Payload, colors, correction, margin and exact size are application-supplied runtime values. Published 128/192/256 px compositions map to the numeric size input; they are not a closed size enum. Empty/error states are runtime states.",
-  "rendering": "One SVG module path and an opaque background. Four-module minimum quiet zone. Fixed printable dark-on-light colors remain stable across UI themes; they are encoded content, not themed UI surfaces. Empty/error text uses shared semantic UI tokens.",
+  "runtime": "Payload, colors, correction, margin and exact size are runtime values. Numeric size maps to the original 128/192/256 px specimens. appearance=auto chooses the normal or inverse presentation according to GoodUI data-theme, without a separate library variant. Empty/error states and icon loading are runtime states.",
+  "rendering": "Normal appearance retains fixed black-on-white defaults. inverse swaps the base foreground/background; auto swaps only in Dark Mode. CSS changes polarity without re-encoding or filtering the image. Four quiet modules remain outside the symbol. Empty/error UI uses shared semantic tokens.",
   "dependency": {
     "package": "uqr",
     "version": "0.1.3",
@@ -45,12 +78,19 @@
   "accessibility": "SVG role=img with purpose-specific ariaLabel; no automatic payload disclosure. Applications provide nearby descriptions and a Link alternative for public URLs.",
   "errors": "Invalid content, correction or opaque hex colors replace the symbol with a local alert and emit encodingError. errorMessage exposes current status; empty content is not an error.",
   "verification": {
-    "date": "2026-11-29",
     "status": "verified-with-dark-export-limitation",
-    "live": "All three published component/main IDs and actual 128/192/256 px vector geometry inspected. Paper/modules remain #ffffff/#000000 in dark appearance. Penpot restored to appearance/light, 02 Shell.",
-    "exports": "Default light native PNG inspected. Two targeted dark native PNG exports timed out; dark exported visual parity remains unverified.",
-    "runtime": "Twelve automated cases include independent QR decoding, Unicode, correction levels, dimension/margin normalization, invalid content/colors and recovery. Real desktop/mobile SVG raster decoding and interactions verified separately.",
-    "bundle": "uqr encode-only esbuild browser bundle measures 10,185 bytes minified / 3,868 bytes gzip locally; measurement is encoder-only, not the complete Angular component.",
-    "deviceLimit": "No physical phone camera or printed output test was performed."
+    "date": "2026-11-29",
+    "live": "All six component/main IDs and dimensions checked. Original three preserved; inverse/icon compositions have explicit fixed opaque paper/module colors. Penpot restored to appearance/light, 02 Shell.",
+    "exports": "Native inverse-icon PNG inspected in Light Mode. Targeted dark native PNG export timed out; dark native exported visual parity remains unverified.",
+    "runtime": "19 automated cases passed. Actual SVG rasterization with independent decoding, visible icon pixels, Unicode, default/inverse/auto, live theme changes, responsive 1440/390/320 px layouts, icon removal and a real missing-asset fallback passed in Light/Dark browser contexts.",
+    "deviceLimit": "Physical cameras and printed output have not been tested."
+  },
+  "centerIcon": {
+    "source": "Native SVG image from an application asset URL or image data URL; no raw SVG/HTML injection or sanitization bypass.",
+    "correction": "H and minimum version 3 while an icon is active; effectiveErrorCorrection exposes the resolved level.",
+    "size": "iconScale defaults to 0.18 and is clamped to 0.08\u20130.20 before odd-module rounding; the image has a half-module inset.",
+    "functionPatterns": "Only Data modules are reserved. A clipPath also excludes all function modules, including central alignment patterns, from image painting.",
+    "failure": "On image load error the full unbranded symbol returns at the requested correction level, a status message appears and iconError emits. Changing iconSrc retries.",
+    "scanLimit": "Inverse reader support and overlaid content need real target-device/print checks. H is a codeword recovery level, not an area guarantee."
   }
 }

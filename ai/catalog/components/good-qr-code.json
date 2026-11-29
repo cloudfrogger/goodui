@@ -42,6 +42,37 @@
       "kind": "input"
     },
     {
+      "name": "appearance",
+      "type": "GoodQrAppearance",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "auto",
+        "default",
+        "inverse"
+      ],
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "iconSrc",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
+      "name": "iconScale",
+      "type": "number",
+      "required": false,
+      "default": "0.18",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/qr-code.ts",
+      "kind": "input"
+    },
+    {
       "name": "margin",
       "type": "number",
       "required": false,
@@ -83,6 +114,11 @@
       "name": "encodingError",
       "type": "string",
       "source": "angular/projects/goodui/src/lib/qr-code.ts"
+    },
+    {
+      "name": "iconError",
+      "type": "string",
+      "source": "angular/projects/goodui/src/lib/qr-code.ts"
     }
   ],
   "variants": {
@@ -91,6 +127,11 @@
       "M",
       "Q",
       "H"
+    ],
+    "appearance": [
+      "auto",
+      "default",
+      "inverse"
     ]
   },
   "composition": {
@@ -129,6 +170,27 @@
       "penpotId": "0ed5326d-0eac-802a-8009-056f69c04152",
       "kind": "component",
       "state": "large",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.inverse",
+      "penpotId": "0ed5326d-0eac-802a-8009-058dddfac9c2",
+      "kind": "component",
+      "state": "inverse",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.icon",
+      "penpotId": "0ed5326d-0eac-802a-8009-058dde27d189",
+      "kind": "component",
+      "state": "icon",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.qr-code.inverse-icon",
+      "penpotId": "0ed5326d-0eac-802a-8009-058dde4f3226",
+      "kind": "component",
+      "state": "inverse-icon",
       "owner": null
     }
   ],
