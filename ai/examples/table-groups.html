@@ -1,0 +1,5 @@
+<good-table label="Grouped records" [data]="rows" [columns]="columns" [getRowId]="rowId"
+  [groupBy]="group" [mutedRow]="mute" [emphasizeRow]="emphasize" selectable [(selectedRowId)]="selected"
+  [searchable]="true" [pagination]="{mode: 'client', pageSize: 10}">
+  <ng-template goodTableCell="title" let-row>{{ row.title }} @if (row.important) { <good-badge label="important" /> }</ng-template>
+</good-table>

@@ -1,0 +1,24 @@
+{
+  "family": "goodui.table",
+  "selector": "good-table",
+  "owner": "goodui.table",
+  "runtime": {
+    "groupBy": "Application callback returning id, label, optional finite order; consistent per ID. Default null.",
+    "mutedRow": "Application predicate; default false. Muted text is independent of emphasis and selection.",
+    "pipeline": "Filter and sort, group in stable order, then paginate client rows. Manual page/cursor modes use supplied data only.",
+    "semantics": "One labeled native tbody per visible group, th scope=rowgroup and visible leaf column colspan. No empty group headings. Keyboard skips separator rows.",
+    "palette": [
+      "table.muted",
+      "table.text",
+      "table.header.background",
+      "table.border",
+      "table.compact.padding-block",
+      "table.cell.padding-inline",
+      "typography.label.font-size"
+    ]
+  },
+  "penpotVerification": {
+    "status": "pending-plugin-connection",
+    "reason": "MCP reports no connected plugin; live inspection and linked Table group/muted specimens are pending. Existing published IDs are preserved."
+  }
+}

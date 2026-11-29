@@ -77,6 +77,12 @@ class TableDeleteCellComponent {
   <good-heading-1>Tables</good-heading-1>
   <good-summary>Searchable records, rich cells, and client or server pagination</good-summary>
       <good-section>
+        <good-heading-2>Row groups and muted text</good-heading-2>
+        <good-paragraph>Use an application-owned <code>groupBy</code> callback returning an ID, label, and optional order. Table keeps groups together while sorting within them, and paginates data rows after grouping. Headers only appear for groups on the current page. <code>mutedRow</code> changes text color independently of selection and <code>emphasizeRow</code>; cell templates retain their controls and semantic colors.</good-paragraph>
+        <good-paragraph>In supplied-page and cursor modes, only the supplied records are grouped. A heading does not imply anything about unloaded records. Group separators span the currently visible columns, and keyboard navigation skips them.</good-paragraph>
+        <good-link route="/examples/patient-appointments">Open the patient appointments example and its source</good-link>
+      </good-section>
+      <good-section>
         <good-heading-2>Fill the available height</good-heading-2>
         <good-paragraph>Use <code>[fillHeight]="true"</code> inside MainView's fill layout. Only the row area scrolls; header controls and pagination stay fixed, and grouped column headings remain visible.</good-paragraph>
         <good-link route="/examples/table-workspace">Open the Table workspace example</good-link>

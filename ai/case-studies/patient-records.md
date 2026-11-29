@@ -20,3 +20,7 @@ Immediate results are reflected in the changed record and a small last-updated s
 ## Verification
 
 Check desktop and narrow layouts in light and dark, draft cancellation, saving both telephone numbers, entry creation and filtering, tab keyboard navigation, document selection/download/removal, directory navigation with retained state, and current source blocks. Check real downstream builds before adopting the extension in another application.
+
+## Grouped appointment history
+
+The related [patient appointments screen](../../homepage/src/app/examples/patient-appointments/patient-appointments-page.html) uses generic Table `groupBy`, `mutedRow`, `emphasizeRow`, selection, and an existing Badge in a cell template. The example alone defines “Anstehend”/“Vergangen”, compares dates to its clock, and identifies the next upcoming appointment. Its mock API demonstrates client and supplied page/cursor modes without letting Table infer unloaded group data. The full template and TypeScript are available through View source; no application CSS is used.

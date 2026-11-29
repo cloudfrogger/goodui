@@ -162,7 +162,9 @@
   "usageGuide": "guides/components/badge.md",
   "usage": {
     "summary": "`good-badge` displays compact status or metadata text. It owns its spacing, icon alignment, colors, and rounded shape, so a page only needs to place the component.",
-    "examples": []
+    "examples": [
+      "ai/examples/table-groups.html"
+    ]
   },
   "penpot": [
     {

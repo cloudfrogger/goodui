@@ -27,3 +27,5 @@ For text entry that only filters a Select, set `[filterable]="true"` on `good-se
 A Calendar sidebar date picker updates `date` without forcing `view` to day. Preserve week/month/list selection; use an explicit day drill-down only for that action. Hover feedback belongs to Calendar and needs no application overlay CSS.
 
 For dedicated clock entry, use `good-input-time` / `GoodInputTimeComponent`: 24-hour default, optional AM/PM and seconds, browser-local display with UTC ISO values, and mobile spinner wheels. Supply the associated local `date`; read `guides/components/input-time.md` and the compiled `ai/examples/time-input.ts` / `.html`.
+
+For labeled row sections and quiet records, use Table `groupBy` and `mutedRow`, independently of `emphasizeRow` and selection. A group callback supplies `{ id, label, order? }`; Table owns semantic separators and client grouping before pagination. Server modes group supplied rows only. Keep appointment dates, status rules, and `next` Badge logic in application templates; see `guides/components/table.md#row-groups-and-muted-records` and `ai/examples/table-groups.ts` / `.html`.

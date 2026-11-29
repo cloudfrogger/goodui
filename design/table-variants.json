@@ -143,5 +143,10 @@
       "dark": "Surfaces update but native exports retain the known stale text rendering. Full dark Penpot parity is unverified; Angular light/dark checks pass.",
       "runtime": "Grouped native column headings, scrolling, loading and custom-empty transitions, search and pagination verified in browser."
     }
-  }
+  },
+  "rowGroupsContract": "design/table-row-groups-contract.json",
+  "rowGroupsRuntimeInputs": [
+    "groupBy",
+    "mutedRow"
+  ]
 }

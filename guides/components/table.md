@@ -269,6 +269,8 @@ For cursor mode, pass the backend's opaque `nextCursor` and `hasNextPage` with e
 | `selectable` | `false` | Enables single-row selection from the table body. |
 | `selectedRowId` / `selectedRowIdChange` | `null` | Controlled selected ID; use `[(selectedRowId)]` for two-way binding. |
 | `rowSelected` | — | Complete selected record from a user action. |
+| `groupBy` | `null` | Callback returning `GoodTableRowGroup` (`id`, `label`, optional `order`) for each loaded record; renders one labeled row group per nonempty visible section. |
+| `mutedRow` | always false | Predicate that uses the shared muted text token; selection and emphasis remain independent. |
 | `emphasizeRow` | always false | Predicate that renders a row's text bold from application data. |
 | `emphasisLabel` | empty | Optional screen reader state text in the first cell of emphasized rows. |
 | `sortingChange`, `searchChange` | — | Current table interaction state. |
@@ -367,3 +369,35 @@ With zero rows, the built-in loading or empty message uses the remaining row are
 The complete [Table workspace example](../../homepage/src/app/examples/table-workspace/table-workspace-page.html) and its [TypeScript](../../homepage/src/app/examples/table-workspace/table-workspace-page.ts) demonstrate 120 local records, grouped column headings, pagination, search, responsive commands, and explicit loading/default/custom-empty previews. Use View source in its More menu to inspect both files.
 
 When the page heading already names one table, omit its visible `title` and retain `label` for accessibility. Search and compact actions share the table toolbar with 16 px inner padding. MainView owns the page inset (32 px, reduced to 16 px horizontally at viewport widths of 640 px and below) and 24 px title-block-to-table gap; the Table does not add another page gutter.
+
+## Row groups and muted records
+
+Supply `groupBy` to divide loaded records into labeled sections. The callback returns a `GoodTableRowGroup` with a nonempty string `id`, nonempty string `label`, and optional finite `order`. Each ID must use a consistent label and order. Groups sort by `order` (default 0); ties retain first appearance in the supplied data, independently of column sorting. Return `null` for the entire `groupBy` input to restore the original flat table. The callback itself classifies every supplied record.
+
+```ts
+import { GoodTableRowGroup } from '@cloudfrogger/goodui';
+interface Record { id: string; title: string; archived: boolean; important: boolean; }
+readonly groupRecord = (row: Record): GoodTableRowGroup => row.archived
+  ? { id: 'archived', label: 'Archived', order: 1 }
+  : { id: 'active', label: 'Active', order: 0 };
+readonly muteRecord = (row: Record) => row.archived;
+readonly emphasizeRecord = (row: Record) => row.important;
+```
+
+```html
+<good-table label="Records" [data]="records()" [columns]="columns"
+  [groupBy]="groupRecord" [mutedRow]="muteRecord" [emphasizeRow]="emphasizeRecord"
+  [getRowId]="rowId" selectable [(selectedRowId)]="selectedId" />
+```
+
+Client filtering removes unmatched data rows. Sorting preserves group order and sorts records **within each group**. Grouping is applied before client pagination; page size and totals count records, never separator rows. A group crossing a page boundary repeats its heading on the next page. A page or filter with no records has no group heading and uses the existing empty/loading contract.
+
+In manual sorting/filtering and server page/cursor modes, the application owns data retrieval. Only the supplied records are grouped; a heading conveys no global group count, completeness, or facts about unloaded pages. Manual modes retain the supplied order within each group. Use explicit group `order` values when group order should be consistent across server responses with different first records.
+
+Each visible section is a native `tbody` labeled by its leading `th scope="rowgroup"`; the separator's `colspan` follows the current visible leaf columns, including responsive visibility and reordering. Group headings do not select records or become keyboard tab stops. Arrow/Home/End navigation follows the rendered data rows and skips headings, including across groups. Existing cell templates receive the original record, not a synthetic grouping record.
+
+`mutedRow` changes inherited row text to `table.muted`. It never changes row opacity, disables interaction, or changes selection or emphasis. An emphasized muted row remains bold; a selected muted row keeps its selected surface and accent marker. Links, Badges, and other explicitly colored cell components retain their semantic colors. The shared muted token remains readable on normal, striped, hover, and selected surfaces in both themes. Group separators reuse existing Table header, border, spacing, and typography tokens; no theme-specific application CSS is needed.
+
+The [patient appointment example](../../homepage/src/app/examples/patient-appointments/patient-appointments-page.html) labels groups “Anstehend” and “Vergangen” as requested by that application. Its clock comparison, next-appointment calculation, `next` Badge cell template, and mock server belong entirely to the example. Its More menu switches grouping, muted history, selected-row emphasis, and client/page/cursor modes; View source shows the complete HTML and TypeScript.
+
+The runtime contract and Penpot verification status are recorded in [table row groups](../../design/table-row-groups-contract.json). Existing Table library IDs remain stable.

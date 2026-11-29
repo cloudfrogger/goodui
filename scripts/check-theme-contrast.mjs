@@ -44,6 +44,11 @@ export function checkThemeContrast(theme) {
       pairs.push([foreground, background]);
     }
   }
+  // Muted Table records remain readable on every interactive row surface.
+  for (const background of ['table.surface', 'table.row.hover', 'table.row.striped', 'color.selected']) {
+    pairs.push(['table.muted', background]);
+  }
+  pairs.push(['table.text', 'table.header.background']);
   // Light events use white labels only on the four deep marker fills.
   // Dark events resolve both label roles to the same dark surface ink.
   for (const marker of Object.keys(snapshot.layout.color.marker)) {

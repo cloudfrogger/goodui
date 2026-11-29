@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, effect, inject, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { LucideArrowDown, LucideArrowDownUp, LucideArrowUp, LucideChevronLeft, LucideChevronRight, LucideGripVertical, LucideSearch, LucideSearchX } from '@lucide/angular';
-import { FlexRender, ColumnDef, Column, RowData, SortingState, PaginationState, injectTable, tableFeatures,
+import { FlexRender, ColumnDef, Column, Row, RowData, SortingState, PaginationState, injectTable, tableFeatures,
   rowSortingFeature, createSortedRowModel, sortFn_alphanumeric, sortFn_text, sortFn_datetime,
   columnFilteringFeature, globalFilteringFeature, createFilteredRowModel, filterFn_includesString,
   rowPaginationFeature, createPaginatedRowModel, columnOrderingFeature, columnVisibilityFeature } from '@tanstack/angular-table';
@@ -22,6 +22,11 @@ const goodTableFeatures = tableFeatures({
   columnVisibilityFeature,
   columnMeta: {} as GoodTableColumnMeta,
 });
+
+/** Application-defined identity and label; order defaults to 0, with first-seen ties. */
+export interface GoodTableRowGroup { id: string; label: string; order?: number; }
+
+let nextTableId = 0;
 
 export type GoodTableStyle = 'default' | 'bordered' | 'striped' | 'compact';
 export type GoodTableColumnBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -149,11 +154,19 @@ export interface GoodTableRequest {
               </tr>
             }
           </thead>
-          <tbody>
-            @for (row of table.getRowModel().rows; track row.id) {
+          @for (section of rowSections(); track section.id) {
+          <tbody [attr.data-group-id]="section.group?.id ?? null"
+            [attr.aria-labelledby]="section.group ? groupHeadingId(section.group.id) : null">
+            @if (section.group; as group) {
+              <tr class="good-table-group-row"><th scope="rowgroup" [id]="groupHeadingId(group.id)"
+                [attr.colspan]="table.getVisibleLeafColumns().length || 1">{{ group.label }}</th></tr>
+            }
+            @for (row of section.rows; track row.id; let rowIndex = $index) {
               <tr [attr.data-row-id]="selectable() ? row.id : null"
                 [attr.data-selected]="selectable() && row.id === selectedRowId() ? 'true' : null"
                 [attr.data-emphasized]="emphasizeRow()(row.original) ? 'true' : null"
+                [attr.data-muted]="mutedRow()(row.original) ? 'true' : null"
+                [attr.data-stripe]="section.group && rowIndex % 2 === 1 ? 'true' : null"
                 [attr.aria-selected]="selectable() ? row.id === selectedRowId() : null"
                 [attr.tabindex]="selectable() ? (row.id === activeRowId() ? 0 : -1) : null"
                 (click)="onRowClick($event, row.id, row.original)"
@@ -184,6 +197,7 @@ export interface GoodTableRequest {
               }
             }
           </tbody>
+          }
         </table>
         @if (fillHeight() && !table.getRowModel().rows.length) {
           <div class="good-table-empty good-table-fill-state" role="status"><ng-container [ngTemplateOutlet]="builtInEmptyState" /></div>
@@ -261,6 +275,11 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   readonly selectedRowId = model<string | null>(null);
   /** Visual emphasis for rows selected by application data, independent of row selection. */
   readonly emphasizeRow = input<(row: TData) => boolean>(() => false);
+  /** Application grouping of loaded records; null keeps the original table behavior. */
+  readonly groupBy = input<((row: TData) => GoodTableRowGroup) | null>(null);
+  /** Muted text is independent of row selection and emphasis; controls retain their semantic colors. */
+  readonly mutedRow = input<(row: TData) => boolean>(() => false);
+  private readonly groupIdPrefix = `good-table-${++nextTableId}-group-`;
   /** Optional screen reader text for emphasized rows, such as a record state. */
   readonly emphasisLabel = input('');
   /** Emits the selected record only when a user chooses a different row. */
@@ -329,9 +348,61 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
     };
   });
 
+  private readonly grouping = computed(() => {
+    const groupBy = this.groupBy();
+    if (!groupBy) return null;
+    const groups = new Map<string, { group: GoodTableRowGroup; first: number }>();
+    const byRecord = new Map<TData, string>();
+    for (const [index, record] of this.data().entries()) {
+      const group = groupBy(record);
+      if (!group || typeof group.id !== 'string' || !group.id.trim() || typeof group.label !== 'string' || !group.label.trim()
+        || (group.order !== undefined && !Number.isFinite(group.order))) {
+        throw new RangeError('Table groups need nonempty string IDs and labels and a finite order.');
+      }
+      const existing = groups.get(group.id);
+      if (existing && (existing.group.label !== group.label || (existing.group.order ?? 0) !== (group.order ?? 0))) {
+        throw new RangeError('Table group labels and order must be consistent for each group ID.');
+      }
+      if (!existing) groups.set(group.id, { group, first: index });
+      byRecord.set(record, group.id);
+    }
+    return { byRecord, groups: [...groups.values()].sort((a, b) => (a.group.order ?? 0) - (b.group.order ?? 0) || a.first - b.first) };
+  });
+
+  /** Visible data rows only: client groups precede pagination; server groups use only supplied rows. */
+  readonly renderedRows = computed(() => {
+    const grouping = this.grouping();
+    if (!grouping) return this.table.getRowModel().rows;
+    const groups = new Map<string, Row<typeof goodTableFeatures, TData>[]>();
+    for (const row of this.table.getPrePaginatedRowModel().rows) {
+      const id = grouping.byRecord.get(row.original)!;
+      const rows = groups.get(id);
+      if (rows) rows.push(row); else groups.set(id, [row]);
+    }
+    const rows = grouping.groups.flatMap(({ group }) => groups.get(group.id) ?? []);
+    if (this.pagination()?.mode !== 'client') return rows;
+    const { pageIndex, pageSize } = this.pageState();
+    return rows.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
+  });
+  readonly rowSections = computed(() => {
+    const rows = this.renderedRows(), grouping = this.grouping();
+    if (!grouping || !rows.length) return [{ id: null, group: null, rows }];
+    const members = new Map<string, typeof rows>();
+    for (const row of rows) {
+      const id = grouping.byRecord.get(row.original)!;
+      const section = members.get(id);
+      if (section) section.push(row); else members.set(id, [row]);
+    }
+    return grouping.groups.flatMap(({ group }) => {
+      const section = members.get(group.id);
+      return section?.length ? [{ id: group.id, group, rows: section }] : [];
+    });
+  });
+  groupHeadingId(id: string): string { return this.groupIdPrefix + encodeURIComponent(id); }
+
   /** One tab stop for the table body; arrow keys move focus between visible rows. */
   readonly activeRowId = computed(() => {
-    const rows = this.table.getRowModel().rows;
+    const rows = this.renderedRows();
     const focused = this.focusedRowId();
     if (focused && rows.some(row => row.id === focused)) return focused;
     const selected = this.selectedRowId();
@@ -491,14 +562,16 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
       this.chooseRow(id, record);
       return;
     }
-    const rows = this.table.getRowModel().rows;
+    const rows = this.renderedRows();
     const index = rows.findIndex(row => row.id === id);
     const next = event.key === 'ArrowDown' ? index + 1 : event.key === 'ArrowUp' ? index - 1
       : event.key === 'Home' ? 0 : event.key === 'End' ? rows.length - 1 : -1;
     if (next < 0 || next >= rows.length || next === index) return;
     event.preventDefault();
-    const target = (event.currentTarget as HTMLTableRowElement).parentElement?.children.item(next);
-    if (target instanceof HTMLElement) target.focus();
+    const table = (event.currentTarget as HTMLTableRowElement).closest('table');
+    const target = [...(table?.querySelectorAll<HTMLTableRowElement>(':scope > tbody > tr[data-row-id]') ?? [])]
+      .find(row => row.dataset['rowId'] === rows[next].id);
+    target?.focus();
   }
   private chooseRow(id: string, record: TData): void {
     this.focusedRowId.set(id);

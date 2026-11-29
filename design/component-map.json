@@ -1144,7 +1144,8 @@
       "penpotId": "c0c3286f-e4bf-804c-8008-d7049380955e",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": null
+      "state": null,
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.search",
@@ -2221,14 +2222,16 @@
       "penpotId": "489901a3-7f15-8049-8008-fc89ece41d55",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": "embedded-default"
+      "state": "embedded-default",
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.table.embedded-compact",
       "penpotId": "489901a3-7f15-8049-8008-fc89ed012d9b",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": "embedded-compact"
+      "state": "embedded-compact",
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.form-row.3-actions",
@@ -2249,14 +2252,16 @@
       "penpotId": "ffd8177e-90f6-8061-8008-fdd463adb483",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": "with-actions"
+      "state": "with-actions",
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.table.with-actions-mobile",
       "penpotId": "ffd8177e-90f6-8061-8008-fdd49b30fa52",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": "with-actions-mobile"
+      "state": "with-actions-mobile",
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.avatar.small-square",
@@ -2389,14 +2394,16 @@
       "penpotId": "60948412-f1d8-8070-8009-03f2e3a273dd",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": "fill"
+      "state": "fill",
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.table.fill-mobile",
       "penpotId": "60948412-f1d8-8070-8009-03f2e5021321",
       "angularSelector": "good-table",
       "kind": "component",
-      "state": "fill-mobile"
+      "state": "fill-mobile",
+      "runtimeContract": "design/table-row-groups-contract.json"
     },
     {
       "penpotName": "goodui.input-email",

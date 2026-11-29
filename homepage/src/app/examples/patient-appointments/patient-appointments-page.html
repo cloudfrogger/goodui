@@ -1,0 +1,25 @@
+<good-main-view layout="fill">
+  <good-heading-1>Patient appointments</good-heading-1>
+  <good-summary>{{ description() }}</good-summary>
+  <good-table label="Patient appointments" [data]="rows()" [columns]="columns" [fillHeight]="true"
+    [groupBy]="grouped() ? groupRow : null" [mutedRow]="muteRow" [emphasizeRow]="emphasizeRow"
+    emphasisLabel="Highlighted appointment" [getRowId]="rowId" selectable [(selectedRowId)]="selectedId"
+    [searchable]="true" [pagination]="pagination()" (request)="onRequest($event)" [reorderable]="false">
+    <good-action-bar goodTableActions appearance="compact" ariaLabel="Appointment list actions"
+      [groups]="commands()" (commandSelected)="runCommand($event)" />
+    <ng-template goodTableCell="when" let-row>
+      <time [dateTime]="row.startsAt">{{ formatDate(row.startsAt) }}</time>
+    </ng-template>
+    <ng-template goodTableCell="service" let-row>
+      <good-action-group spacing="small">
+        <span>{{ row.service }}</span>
+        @if (row.id === nextId()) { <good-badge label="next" size="small" color="info" variant="light" /> }
+      </good-action-group>
+    </ng-template>
+  </good-table>
+</good-main-view>
+<good-modal [(open)]="sourceOpen" size="large" [scrollBody]="true">
+  <good-modal-header title="Patient appointments source" />
+  <good-code-block [code]="htmlSource" language="html" title="patient-appointments-page.html" />
+  <good-code-block [code]="typescriptSource" language="typescript" title="patient-appointments-page.ts" />
+</good-modal>

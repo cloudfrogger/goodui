@@ -350,3 +350,7 @@ Email Input is published as `goodui.input-email` on `48 Email Inputs`; its 15 si
 ### Time input (pending)
 
 `goodui.input-time` maps to `good-input-time`. Live creation and verification are pending because the MCP plugin was disconnected on November 29, 2026. The contract is recorded in `design/input-time-contract.json`; no library IDs are assigned. The spinner is an internal part owned by this selector.
+
+### Table row groups and muted records
+
+The runtime `groupBy` and `mutedRow` inputs are specified in [table-row-groups-contract.json](../../design/table-row-groups-contract.json). Existing Table IDs and eight style/state variants are preserved. The group separator and muted-row Penpot specimens and their live mapping verification are pending because MCP has no connected plugin. No additional library IDs are claimed. Angular uses the existing Table color and spacing tokens; desktop/mobile light/dark behavior is verified independently of the pending design work.
