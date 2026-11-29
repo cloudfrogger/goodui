@@ -29,7 +29,7 @@ export class QrCodePageComponent {
   errorCorrection="M" appearance="auto" [transparent]="true"
   ariaLabel="Sample inventory manifest" />`;
   readonly largeSource = `readonly largePayload = JSON.stringify(${JSON.stringify(JSON.parse(this.largePayload), null, 2)});`;
-  readonly transparentCode = `<good-qr-code [value]="shareUrl" foreground="#008577"
+  readonly transparentCode = `<good-qr-code [value]="shareUrl" foreground="#33bbaa"
   [transparent]="true" moduleShape="circle" />`;
   readonly appearanceOptions: readonly GoodSelectOption[] = ['default', 'inverse', 'auto'].map(value => ({ value, label: value }));
   setAppearance(value: GoodSelectValue): void {

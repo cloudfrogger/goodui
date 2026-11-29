@@ -39,7 +39,7 @@ The preferred size still shrinks to the available width. At 960 px this example 
 ## Brand colors
 
 ```html
-<good-qr-code [value]="shareUrl" foreground="#008577"
+<good-qr-code [value]="shareUrl" foreground="#33bbaa"
   [transparent]="true" moduleShape="circle" />
 ```
 
