@@ -409,6 +409,34 @@
       "kind": "component",
       "state": "fill-mobile",
       "owner": null
+    },
+    {
+      "penpotName": "goodui.table-group-header",
+      "penpotId": "0ed5326d-0eac-802a-8009-052fc902d2c5",
+      "kind": "internal-part",
+      "state": null,
+      "owner": "goodui.table"
+    },
+    {
+      "penpotName": "goodui.table-row.muted",
+      "penpotId": "0ed5326d-0eac-802a-8009-052ff23ffa3c",
+      "kind": "internal-part",
+      "state": "muted",
+      "owner": "goodui.table"
+    },
+    {
+      "penpotName": "goodui.table.grouped",
+      "penpotId": "0ed5326d-0eac-802a-8009-05302fd9701c",
+      "kind": "component",
+      "state": "grouped",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.table.grouped-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-05303d2b0276",
+      "kind": "component",
+      "state": "grouped-mobile",
+      "owner": null
     }
   ],
   "missing": {

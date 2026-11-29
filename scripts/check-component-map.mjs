@@ -643,3 +643,11 @@ for (const entry of settingsLayout.components) {
     throw new Error(`Settings layout mapping differs from its published component: ${entry.penpotName}`);
   }
 }
+
+const tableGroups = JSON.parse(readFileSync(resolve(root, 'design/table-row-groups-contract.json'), 'utf8'));
+for (const entry of tableGroups.components) {
+  const mapped = map.componentMappings.find(item => item.penpotName === entry.name);
+  if (!/^[0-9a-f-]{36}$/.test(entry.mainInstanceId) || mapped?.penpotId !== entry.id || mapped.angularSelector !== 'good-table' || mapped.kind !== entry.kind || mapped.state !== entry.state || (entry.kind === 'internal-part' && mapped.owner !== 'goodui.table')) {
+    throw new Error(`Table row group component mapping mismatch: ${entry.name}`);
+  }
+}

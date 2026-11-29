@@ -1,5 +1,5 @@
 {
-  "penpotFileId": "a552d28a-7556-80e4-8008-d3392c96c899",
+  "penpotFileId": "0f428ff0-c8e2-8078-8008-fb55d9570459",
   "page": "16 Tables",
   "family": "goodui.table",
   "selector": "good-table",
@@ -148,5 +148,27 @@
   "rowGroupsRuntimeInputs": [
     "groupBy",
     "mutedRow"
+  ],
+  "rowGroupsComponents": [
+    {
+      "name": "goodui.table-group-header",
+      "id": "0ed5326d-0eac-802a-8009-052fc902d2c5",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-052fc8755ca4"
+    },
+    {
+      "name": "goodui.table-row.muted",
+      "id": "0ed5326d-0eac-802a-8009-052ff23ffa3c",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-052fd3269d1f"
+    },
+    {
+      "name": "goodui.table.grouped",
+      "id": "0ed5326d-0eac-802a-8009-05302fd9701c",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-05302e9d6df7"
+    },
+    {
+      "name": "goodui.table.grouped-mobile",
+      "id": "0ed5326d-0eac-802a-8009-05303d2b0276",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-05303b7ae0c7"
+    }
   ]
 }

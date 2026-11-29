@@ -139,7 +139,9 @@
     "select-option": "select",
     "select-panel": "select",
     "subnav-dropdown": "subnav",
-    "subnav-item": "subnav"
+    "subnav-item": "subnav",
+    "table-group-header": "table",
+    "table-row": "table"
   },
   "pendingPenpotFamilies": [
     "action-bar",
@@ -151,7 +153,7 @@
     "pin-input": "design/pin-input-contract.json",
     "input-time": "design/input-time-contract.json"
   },
-  "penpotFileId": "a552d28a-7556-80e4-8008-d3392c96c899",
+  "penpotFileId": "0f428ff0-c8e2-8078-8008-fb55d9570459",
   "componentMappings": [
     {
       "penpotName": "goodui.action-group",
@@ -2411,6 +2413,40 @@
       "angularSelector": "good-input-email",
       "kind": "component",
       "state": null
+    },
+    {
+      "penpotName": "goodui.table-group-header",
+      "penpotId": "0ed5326d-0eac-802a-8009-052fc902d2c5",
+      "angularSelector": "good-table",
+      "kind": "internal-part",
+      "state": null,
+      "runtimeContract": "design/table-row-groups-contract.json",
+      "owner": "goodui.table"
+    },
+    {
+      "penpotName": "goodui.table-row.muted",
+      "penpotId": "0ed5326d-0eac-802a-8009-052ff23ffa3c",
+      "angularSelector": "good-table",
+      "kind": "internal-part",
+      "state": "muted",
+      "runtimeContract": "design/table-row-groups-contract.json",
+      "owner": "goodui.table"
+    },
+    {
+      "penpotName": "goodui.table.grouped",
+      "penpotId": "0ed5326d-0eac-802a-8009-05302fd9701c",
+      "angularSelector": "good-table",
+      "kind": "component",
+      "state": "grouped",
+      "runtimeContract": "design/table-row-groups-contract.json"
+    },
+    {
+      "penpotName": "goodui.table.grouped-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-05303d2b0276",
+      "angularSelector": "good-table",
+      "kind": "component",
+      "state": "grouped-mobile",
+      "runtimeContract": "design/table-row-groups-contract.json"
     }
   ],
   "variantManifests": [

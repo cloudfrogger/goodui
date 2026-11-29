@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.85",
+  "version": "0.0.86",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1514,7 +1514,7 @@
       },
       "usageGuide": "guides/components/table.md",
       "summary": "`good-table` presents records in a native table with a consistent GoodUI frame, header, rows, optional search, and optional pagination. It uses TanStack Table for its row models and column definitions. Without `[pagination]`, all supplied rows remain in the row model. By default the table grows vertically; `[fillHeight]=\"true\"` fills a bounded parent and scrolls only the row area beneath sticky column headings. Narrow screens scroll the table horizontally inside its frame. For responsive table header actions beside search, project `good-action-bar goodTableActions appearance=\"compact\"`: visible Buttons collapse into More according to available container width. The application supplies commands and handles their events.",
-      "penpotCount": 7
+      "penpotCount": 11
     },
     {
       "selector": "good-tabs",
