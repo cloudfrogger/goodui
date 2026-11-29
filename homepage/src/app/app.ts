@@ -250,7 +250,7 @@ export class App {
     { id: 'currency-inputs', label: 'Currency inputs', description: 'Localized monetary amounts with formatting on blur and exact minor units', route: '/components/currency-inputs' },
     { id: 'range-sliders', label: 'Range sliders', description: 'Single values, intervals, ticks, and step buttons', route: '/components/range-sliders' },
     { id: 'signature-pads', label: 'Signature pads', description: 'Timed pen strokes and SVG output', route: '/components/signature-pads' },
-    { id: 'timelines', label: 'Timelines', description: 'Responsive process steps and milestone histories', route: '/components/timelines' },
+    { id: 'timelines', label: 'Timelines', description: 'Step sequences, workflow progress, and long-form sections', route: '/components/timelines' },
     { id: 'sidebar', label: 'Sidebar', description: 'Declarative good-sidebar and nested good-sidebar-item navigation', route: '/getting-started/layout/sidebar' },
     { id: 'default-shell', label: 'Layout · Default shell', description: 'Foundation · scrolling pages and forms', route: '/getting-started/layout/default-shell' },
     { id: 'layout-fill', label: 'Layout · Fill option', description: 'Default shell variant · remaining inner height with responsive page insets', route: '/getting-started/layout/default-shell' },

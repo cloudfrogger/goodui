@@ -213,7 +213,7 @@
   },
   "usageGuide": "guides/components/timeline.md",
   "usage": {
-    "summary": "Use `appearance=\"sections\"` when the timeline structures a page or form. Import `GoodTimelineComponent` and `GoodTimelineSectionComponent` from `@cloudfrogger/goodui`. Each section accepts arbitrary projected GoodUI content; the parent supplies the vertical dashed rail. This mode stays vertical at every width and leaves existing step timelines unchanged.",
+    "summary": "`good-timeline` displays ordered step sequences and workflow progress, including multi-step form progress, and structures long forms into content sections with state markers.",
     "examples": []
   },
   "penpot": [

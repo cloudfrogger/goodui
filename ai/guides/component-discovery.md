@@ -6,6 +6,7 @@ Start with `ai/catalog/index.json`. Each entry gives a selector, Angular import 
 | --- | --- |
 | Application frame, sidebar, navigation, page spacing | `good-app-shell`, `good-main-view`, `good-subnav`, `good-breadcrumbs`; `ai/guides/layout.md` |
 | Form, validation, fields, choices, date, phone, file | `form[goodForm]`, `good-group`, `good-form-row`, `good-form-field`; input, select, checkbox, radio, date, and upload families |
+| Form step sequences, wizard progress, workflow milestones, long-form sections | `good-timeline` + `good-timeline-step` for progress; `appearance="sections"` + `good-timeline-section` for form content; `guides/components/form.md#step-sequences-and-form-sections` and `guides/components/timeline.md` |
 | Records, filters, ordering, pagination, row actions | `good-table`, `good-input`, `good-select`, `good-action-menu`; `guides/components/table.md` |
 | Use entire workspace / full-height Table / fill available height; fixed controls and sticky column headings | `good-main-view layout="fillpadded"` → `good-table [fillHeight]="true"`; `guides/components/table.md#fill-the-workspace-height`; compiled `ai/examples/table-workspace.ts` and `.html`; check the installed Table catalog for `fillHeight` before declaring support missing |
 | Table header actions beside search; narrow-container overflow menu | `good-table` + `good-action-bar goodTableActions appearance="compact"`; `guides/components/table.md#responsive-header-commands`; compiled `ai/examples/table-view.ts` and `.html` |

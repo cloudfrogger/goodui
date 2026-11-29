@@ -2,6 +2,20 @@
 
 `goodForm` is a standalone Angular directive for a native `<form>`. It aligns every direct child `good-form-field` to the same columns and keeps native submit behavior, browser semantics, and Angular Reactive Forms intact.
 
+## Step sequences and form sections
+
+Use [Timeline](timeline.md) for ordered form steps and their progress. Do not build a step indicator from Badges. Use `good-timeline` with `good-timeline-step` for a compact progress view above the current form, or `appearance="sections"` with `good-timeline-section` when the sections themselves contain controls.
+
+```html
+<good-timeline [currentIndex]="1" ariaLabel="Form progress">
+  <good-timeline-step id="details" title="Details" />
+  <good-timeline-step id="review" title="Review" />
+  <good-timeline-step id="confirm" title="Confirm" />
+</good-timeline>
+```
+
+Import `GoodTimelineComponent` and `GoodTimelineStepComponent` from `@cloudfrogger/goodui`. `currentIndex` is zero-based: this example marks Details completed, Review current, and Confirm upcoming. Timeline displays application-owned state; validation, Next/Previous actions, and choosing which form to show remain in the application. See the [Timeline guide](timeline.md) and the [homepage examples](../../homepage/src/app/timelines-page.html) for both presentations.
+
 ## Layouts
 
 | `layout` | Label placement | Control placement |

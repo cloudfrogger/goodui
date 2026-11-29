@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { GoodActionGroupComponent, GoodButtonComponent, GoodCheckboxComponent, GoodCodeBlockComponent, GoodFieldLabelComponent, GoodFormDirective, GoodFormFieldComponent, GoodHintComponent, GoodInputComponent, GoodMainViewComponent, GoodRadioGroupComponent, type GoodRadioOption, GoodHeading1Component, GoodSummaryComponent } from '@cloudfrogger/goodui';
+import { GoodActionGroupComponent, GoodButtonComponent, GoodCheckboxComponent, GoodCodeBlockComponent, GoodFieldLabelComponent, GoodFormDirective, GoodFormFieldComponent, GoodHintComponent, GoodInputComponent, GoodMainViewComponent, GoodParagraphComponent, GoodLinkComponent, GoodRadioGroupComponent, type GoodRadioOption, GoodHeading1Component, GoodSummaryComponent } from '@cloudfrogger/goodui';
 
 type FormLayout = 'vertical' | 'left' | 'right';
 const createExampleForm = () => new FormGroup({ name: new FormControl(''), email: new FormControl(''), team: new FormControl('') });
@@ -8,12 +8,13 @@ const createExampleForm = () => new FormGroup({ name: new FormControl(''), email
 @Component({
   selector: 'app-labels-page',
   standalone: true,
-  imports: [ReactiveFormsModule, GoodMainViewComponent, GoodFormDirective, GoodFormFieldComponent, GoodFieldLabelComponent, GoodInputComponent, GoodCheckboxComponent, GoodRadioGroupComponent, GoodHintComponent, GoodButtonComponent, GoodActionGroupComponent, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
+  imports: [ReactiveFormsModule, GoodMainViewComponent, GoodParagraphComponent, GoodLinkComponent, GoodFormDirective, GoodFormFieldComponent, GoodFieldLabelComponent, GoodInputComponent, GoodCheckboxComponent, GoodRadioGroupComponent, GoodHintComponent, GoodButtonComponent, GoodActionGroupComponent, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <good-main-view layout="page">
   <good-heading-1>Forms and labels</good-heading-1>
   <good-summary>Choose one alignment for a form. GoodUI keeps its labels, controls, help text, and actions on a shared grid.</good-summary>
+      <good-paragraph>For ordered form steps and progress, use <good-link route="/components/timelines">Timeline</good-link> instead of assembling a step indicator from Badges. Timeline also groups long forms into sections with state markers. Validation and Next/Previous actions stay in the application.</good-paragraph>
       @for (example of layouts; track example.layout) {
         <section class="showcase-section" [attr.aria-labelledby]="example.layout + '-title'">
           <div class="showcase-section-heading">

@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.90",
+  "version": "0.0.91",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1561,7 +1561,7 @@
         "symbol": "GoodTimelineComponent"
       },
       "usageGuide": "guides/components/timeline.md",
-      "summary": "Use `appearance=\"sections\"` when the timeline structures a page or form. Import `GoodTimelineComponent` and `GoodTimelineSectionComponent` from `@cloudfrogger/goodui`. Each section accepts arbitrary projected GoodUI content; the parent supplies the vertical dashed rail. This mode stays vertical at every width and leaves existing step timelines unchanged.",
+      "summary": "`good-timeline` displays ordered step sequences and workflow progress, including multi-step form progress, and structures long forms into content sections with state markers.",
       "penpotCount": 11
     },
     {
