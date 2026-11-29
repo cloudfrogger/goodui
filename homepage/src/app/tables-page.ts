@@ -181,7 +181,7 @@ class TableDeleteCellComponent {
         <good-code-block [code]="responsiveColumnsCode" language="typescript" title="Show a column from md" />
       </section>
       <section class="showcase-section">
-        <div class="showcase-section-heading"><h2>Client pages</h2><p>A page size keeps this table short. Remove the pagination input to let it grow with its records.</p></div>
+        <div class="showcase-section-heading"><h2>Client pages</h2><p>A page size keeps this table short. The compact footer aligns with the title, using 8 px vertical padding around full-size controls. Remove the pagination input to let it grow with its records.</p></div>
         <good-table label="Client paginated records" [data]="rows()" [columns]="simpleColumns" [getRowId]="rowId"
           [pagination]="clientPagination" />
       </section>

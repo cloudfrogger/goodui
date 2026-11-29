@@ -170,5 +170,22 @@
       "id": "0ed5326d-0eac-802a-8009-05303d2b0276",
       "mainInstanceId": "0ed5326d-0eac-802a-8009-05303b7ae0c7"
     }
-  ]
+  ],
+  "paginationSpacing": {
+    "paddingBlock": "space.2 (8 px)",
+    "paddingInline": "table.footer.padding (16 px)",
+    "rowGap": "space.2 (8 px)",
+    "columnGap": "table.footer.gap (12 px)",
+    "controls": "Existing 32 px small buttons and page-size select retain their size.",
+    "desktopHeight": "48 px plus the runtime divider",
+    "mobileHeight": "Content-driven; two-row cursor specimen is 72 px plus the runtime divider.",
+    "filledLayout": "Space recovered from pagination is allocated to the scrolling row region.",
+    "penpot": "Original pagination example and filled desktop/mobile composition IDs preserved.",
+    "verification": {
+      "date": "2026-11-29",
+      "live": "Existing example and filled desktop/mobile IDs, 48/72 px footer frames, 8 px padding token bindings, bounded row allocation and light/dark surfaces checked through MCP.",
+      "exports": "Native PNG export timed out; generated SVG retains stale layout/text and is not proof of visual parity.",
+      "runtime": "Desktop and 390/320 px browser checks in both themes cover footer sizing, wrapping, paging, page-size selection and filled scrolling rows."
+    }
+  }
 }
