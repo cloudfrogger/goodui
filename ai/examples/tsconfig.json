@@ -28,6 +28,7 @@
     "email-input.ts",
     "select-filter.ts",
     "time-input.ts",
-    "table-groups.ts"
+    "table-groups.ts",
+    "main-view-layout.ts"
   ]
 }

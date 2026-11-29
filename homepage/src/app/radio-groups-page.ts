@@ -8,7 +8,7 @@ import { GoodMainViewComponent, GoodRadioAppearance, GoodRadioGroupComponent, Go
   imports: [GoodMainViewComponent, GoodRadioGroupComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Radio groups</good-heading-1>
   <good-summary>Single selection with brand and mono appearances</good-summary>
       @for (appearance of appearances; track appearance) {

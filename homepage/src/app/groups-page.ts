@@ -7,7 +7,7 @@ import { GoodCodeBlockComponent, GoodFieldLabelComponent, GoodFormFieldComponent
   imports: [GoodCodeBlockComponent, GoodFieldLabelComponent, GoodFormFieldComponent, GoodFormRowComponent, GoodGroupComponent, GoodInputComponent, GoodMainViewComponent, GoodParagraphComponent, GoodProseComponent, GoodSectionComponent, GoodHeading1Component, GoodSummaryComponent, GoodEyebrowComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-eyebrow>COMPONENTS</good-eyebrow>
   <good-heading-1>Groups</good-heading-1>
   <good-summary>Lightweight structure for related content and responsive form rows.</good-summary>

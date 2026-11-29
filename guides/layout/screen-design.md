@@ -22,7 +22,7 @@ Without a reference, inspect the closest complete GoodUI example and its matchin
 
 These are starting points, not a requirement to turn every workflow into one of these pages. Inspect only the relevant example. For a named case study, start with `ai/case-studies/index.md` and open that study's relevant screen.
 
-MainView owns the page inset, heading, and page actions. Choose its page or fill layout deliberately. Direct Sections align a centered content page; a fill workspace reserves the remaining height for a primary child that owns scrolling. Read [MainView](../components/main-view.md) and [layout rules](layout-rules.md) for the actual behavior rather than recreating it with app-specific padding or offsets.
+MainView owns the page inset, heading, and page actions. Choose `page` for growing content, `fillpadded` (default) for a workspace with the responsive inset, or `fill` for the entire area without MainView padding. Direct Sections align a centered content page; a fill workspace reserves the remaining height for a primary child that owns scrolling. Read [MainView](../components/main-view.md) and [layout rules](layout-rules.md) for the actual behavior rather than recreating it with app-specific padding or offsets.
 
 ## Give each visual treatment a purpose
 

@@ -3,7 +3,7 @@
 Replace MainView's removed text inputs with projected content:
 
 ```html
-<good-main-view>
+<good-main-view layout="page">
   <good-eyebrow appearance="mono">Workspace</good-eyebrow>
   <good-heading-1>{{ title() }}</good-heading-1>
   <good-summary>{{ description() }}</good-summary>

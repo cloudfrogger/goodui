@@ -11,7 +11,7 @@ const createExampleForm = () => new FormGroup({ name: new FormControl(''), email
   imports: [ReactiveFormsModule, GoodMainViewComponent, GoodFormDirective, GoodFormFieldComponent, GoodFieldLabelComponent, GoodInputComponent, GoodCheckboxComponent, GoodRadioGroupComponent, GoodHintComponent, GoodButtonComponent, GoodActionGroupComponent, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Forms and labels</good-heading-1>
   <good-summary>Choose one alignment for a form. GoodUI keeps its labels, controls, help text, and actions on a shared grid.</good-summary>
       @for (example of layouts; track example.layout) {

@@ -33,9 +33,9 @@
       "required": false,
       "default": "auto",
       "allowedValues": [
+        "auto",
         "vertical",
-        "horizontal",
-        "auto"
+        "horizontal"
       ],
       "source": "angular/projects/goodui/src/lib/timeline.ts",
       "kind": "input"
@@ -153,9 +153,9 @@
   "outputs": [],
   "variants": {
     "orientation": [
+      "auto",
       "vertical",
-      "horizontal",
-      "auto"
+      "horizontal"
     ],
     "appearance": [
       "simple",

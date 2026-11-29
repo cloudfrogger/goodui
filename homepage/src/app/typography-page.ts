@@ -29,7 +29,7 @@ export class TypographyPageComponent {
     return example.style < 7 ? `<h${example.style}>` : 'role="heading" aria-level="7"';
   }
 
-  readonly pageHeadingCode = `<good-main-view>
+  readonly pageHeadingCode = `<good-main-view layout="page">
   <good-heading-1>Reports</good-heading-1>
   <good-summary>A concise page summary.</good-summary>
   <good-section spacing="content">
@@ -202,7 +202,7 @@ import {
 })
 export class PageComponent {}`;
 
-  readonly exampleCode = `<good-main-view>
+  readonly exampleCode = `<good-main-view layout="page">
   <good-eyebrow>WORKSPACE</good-eyebrow>
   <good-heading-1>Project notes</good-heading-1>
   <good-summary>A short page summary</good-summary>

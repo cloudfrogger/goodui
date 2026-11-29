@@ -7,7 +7,7 @@ import { GoodAlertAppearance, GoodAlertComponent, GoodAlertSize, GoodAlertTone, 
   imports: [GoodMainViewComponent, GoodSectionComponent, GoodGroupComponent, GoodAlertComponent, GoodButtonComponent, GoodLinkComponent, GoodCodeBlockComponent, GoodProgressComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Alerts</good-heading-1>
   <good-summary>Reusable messages with six tones, four appearances, three sizes, actions, and dismissal.</good-summary>
       <good-section>

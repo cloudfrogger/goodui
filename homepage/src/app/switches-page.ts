@@ -10,7 +10,7 @@ type SwitchRow = { label: string; status: 'default' | 'disabled' | 'error'; init
   imports: [GoodMainViewComponent, GoodSwitchComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Switches</good-heading-1>
   <good-summary>Theme-aware on/off controls in three sizes, with disabled and error states.</good-summary>
       <section class="showcase-section" aria-labelledby="switch-matrix-title">

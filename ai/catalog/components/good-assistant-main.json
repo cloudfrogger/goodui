@@ -15,8 +15,8 @@
       "required": false,
       "default": "default",
       "allowedValues": [
-        "default",
-        "none"
+        "none",
+        "default"
       ],
       "source": "angular/projects/goodui/src/lib/assistant-panel.ts",
       "kind": "input"
@@ -25,8 +25,8 @@
   "outputs": [],
   "variants": {
     "padding": [
-      "default",
-      "none"
+      "none",
+      "default"
     ]
   },
   "composition": {
@@ -42,7 +42,7 @@
   },
   "usageGuide": "guides/components/assistant-panel.md",
   "usage": {
-    "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+    "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
     "examples": []
   },
   "penpot": [

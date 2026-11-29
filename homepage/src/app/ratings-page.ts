@@ -8,7 +8,7 @@ import { GoodMainViewComponent, GoodRatingComponent, GoodRatingIcon, GoodRatingS
   imports: [GoodMainViewComponent, GoodRatingComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Ratings</good-heading-1>
   <good-summary>Selectable or display-only scores with Lucide symbols</good-summary>
       <section class="showcase-section">

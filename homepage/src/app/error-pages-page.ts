@@ -9,7 +9,7 @@ import { inject } from '@angular/core';
   imports: [GoodActionGroupComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodMainViewComponent, GoodSectionComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Error pages</good-heading-1>
   <good-summary>Friendly recovery paths for missing pages and temporary server failures.</good-summary>
       <good-section>

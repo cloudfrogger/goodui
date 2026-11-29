@@ -7,7 +7,7 @@ import { GoodCodeBlockComponent, GoodMainViewComponent, GoodSectionComponent, Go
   imports: [GoodMainViewComponent, GoodSectionComponent, GoodStatusIconComponent, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>StatusIcon</good-heading-1>
   <good-summary>Compact, theme-aware state indicators with seven focused appearances.</good-summary>
       <good-section>

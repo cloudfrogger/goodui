@@ -7,7 +7,7 @@ import { GOOD_MARKER_COLORS, GoodActionGroupComponent, GoodAlertComponent, GoodB
   imports: [GoodMainViewComponent, GoodSectionComponent, GoodGroupComponent, GoodProgressComponent, GoodAlertComponent, GoodActionGroupComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Progress</good-heading-1>
   <good-summary>Track known progress, show ongoing work, or run a timed cycle with GoodUI colors and optional segmented bars.</good-summary>
       <good-section>

@@ -75,12 +75,12 @@
     },
     {
       "name": "frameAppearance",
-      "type": "\"default\" | \"none\"",
+      "type": "\"none\" | \"default\"",
       "required": false,
       "default": "default",
       "allowedValues": [
-        "default",
-        "none"
+        "none",
+        "default"
       ],
       "source": "angular/projects/goodui/src/lib/table.ts",
       "kind": "input"
@@ -320,8 +320,8 @@
       "striped"
     ],
     "frameAppearance": [
-      "default",
-      "none"
+      "none",
+      "default"
     ],
     "density": [
       "default",

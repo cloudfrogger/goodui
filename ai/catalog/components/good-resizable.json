@@ -24,9 +24,9 @@
       "required": false,
       "default": "auto",
       "allowedValues": [
+        "auto",
         "vertical",
-        "horizontal",
-        "auto"
+        "horizontal"
       ],
       "source": "angular/projects/goodui/src/lib/resizable.ts",
       "kind": "input"
@@ -106,9 +106,9 @@
   ],
   "variants": {
     "orientation": [
+      "auto",
       "vertical",
-      "horizontal",
-      "auto"
+      "horizontal"
     ],
     "handle": [
       "dots",

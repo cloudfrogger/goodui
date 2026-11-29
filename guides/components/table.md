@@ -4,10 +4,10 @@
 
 ## Use all available workspace height
 
-Yes: Table has a public boolean input, **`fillHeight`**, defaulting to `false`. Set **both** `layout="fill"` on MainView and `[fillHeight]="true"` on Table:
+Yes: Table has a public boolean input, **`fillHeight`**, defaulting to `false`. Set **both** `layout="fillpadded"` on MainView and `[fillHeight]="true"` on Table:
 
 ```html
-<good-main-view layout="fill">
+<good-main-view layout="fillpadded">
   <good-heading-1>Records</good-heading-1>
   <good-table [fillHeight]="true" label="Records" [data]="records" [columns]="columns" />
 </good-main-view>
@@ -350,7 +350,7 @@ Import `GoodActionBarComponent` alongside Table. The application owns operations
 ## Fill the workspace height
 
 ```html
-<good-main-view layout="fill">
+<good-main-view layout="fillpadded">
   <good-heading-1>Records</good-heading-1>
   <good-table [fillHeight]="true" frameAppearance="none" label="Workspace records"
     [data]="records()" [columns]="columns" [searchable]="true" [pagination]="pagination">

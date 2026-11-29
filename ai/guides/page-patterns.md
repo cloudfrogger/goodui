@@ -6,7 +6,7 @@ Pick the page width before composing controls:
 
 ```html
 <!-- Centered content: heading and sections share one width. -->
-<good-main-view>
+<good-main-view layout="page">
   <good-heading-1>Settings</good-heading-1>
   <good-summary>Manage your preferences</good-summary>
   <good-section>
@@ -15,19 +15,19 @@ Pick the page width before composing controls:
 </good-main-view>
 
 <!-- Free content: heading and content both start at the page edge. -->
-<good-main-view>
+<good-main-view layout="page">
   <good-heading-1>Schedule</good-heading-1>
   <good-summary>Upcoming work</good-summary>
   <good-calendar />
 </good-main-view>
 
 <!-- Fill the remaining shell area; the calendar scrolls inside its frame. -->
-<good-main-view layout="fill">
+<good-main-view layout="fillpadded">
   <good-calendar [fillHeight]="true" />
 </good-main-view>
 ```
 
-Keep one pattern per page. In the centered pattern, put each top-level content block inside a direct `good-section`; do not insert a free sibling between sections. MainView centers both its heading and content area automatically. The first two patterns use the default `layout="page"` and let the page scroll. The fill pattern reserves the remaining height for one primary child, which owns its scrollbars.
+Keep one pattern per page. In the centered pattern, put each top-level content block inside a direct `good-section`; do not insert a free sibling between sections. MainView centers both its heading and content area automatically. The first two patterns use explicit `layout="page"` and let the page scroll. The fill pattern reserves the remaining height for one primary child, which owns its scrollbars.
 
 | Need | GoodUI composition | Example |
 | --- | --- | --- |
@@ -52,6 +52,6 @@ For commands owned by a Table, set its optional `title` and project a direct `go
 
 For named-record details, use MainView's `goodMainViewLeading` slot with a decorative Avatar beside the visible name, plus page actions in `good-main-view-actions`. Use a contrast Card and `good-detail-list layout="grid"` for label-over-value metadata; reserve the default DetailList rows for breakdowns. Put local edits in CardHeader's `goodCardActions`. An `ng-template goodTableEmpty` can render an EmptyState with application-owned create or clear-filter actions outside the data scroller. See the [patient records case study](../case-studies/patient-records.md) and its complete working source; do not recreate its layout in application CSS or add patient behavior to library components.
 
-For a table that fills the available workspace, use `good-main-view layout="fill"` with a direct `<good-table [fillHeight]="true" ... />`. AppShell/MainView provide the bounded height; Table owns its row scroller, sticky grouped column headings, fixed title/search/actions and pagination, and filled loading/empty states. Do not add app-specific viewport-height calculations, split header/body tables, or sticky page-level toolbars. Default Tables keep their natural height. See `guides/components/table.md#fill-the-workspace-height` and the complete `homepage/src/app/examples/table-workspace/table-workspace-page.ts` / `.html` pair.
+For a table that fills the available workspace, use `good-main-view layout="fillpadded"` with a direct `<good-table [fillHeight]="true" ... />`. AppShell/MainView provide the bounded height; Table owns its row scroller, sticky grouped column headings, fixed title/search/actions and pagination, and filled loading/empty states. Do not add app-specific viewport-height calculations, split header/body tables, or sticky page-level toolbars. Default Tables keep their natural height. See `guides/components/table.md#fill-the-workspace-height` and the complete `homepage/src/app/examples/table-workspace/table-workspace-page.ts` / `.html` pair.
 
-Use the global page rhythm: MainView has 32 px padding in both page and fill layouts, reduced to 16 px horizontally at viewport widths of 640 px and below. H1 is 26 px / 600 / 32 px; Summary is muted 14 px / 400 / 21 px supporting text, 8 px below the title. Leave 24 px after the full heading block before content. For a single table named by the page heading, omit Table's visible `title` and retain its accessible `label`; integrated search and compact actions share one toolbar with 16 px inner padding. Do not add compensating application CSS or negative offsets. See `guides/migrations/main-view-spacing.md` and the Table workspace example.
+Use the global page rhythm: MainView has 32 px padding in `page` and default `fillpadded`, reduced to 16 px horizontally at viewport widths of 640 px and below. H1 is 26 px / 600 / 32 px; Summary is muted 14 px / 400 / 21 px supporting text, 8 px below the title. Leave 24 px after the full heading block before content. For a single table named by the page heading, omit Table's visible `title` and retain its accessible `label`; integrated search and compact actions share one toolbar with 16 px inner padding. Do not add compensating application CSS or negative offsets. See `guides/migrations/main-view-spacing.md` and the Table workspace example.

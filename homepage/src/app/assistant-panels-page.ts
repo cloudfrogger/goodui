@@ -7,7 +7,7 @@ import { GoodAssistantPanelComponent, GoodAssistantMainComponent, GoodAssistantH
   imports: [GoodAssistantPanelComponent, GoodAssistantMainComponent, GoodAssistantHeaderComponent, GoodAssistantBodyComponent, GoodAssistantFooterComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodInlineImageComponent, GoodMainViewComponent, GoodParagraphComponent, GoodSectionComponent, GoodHeading1Component, GoodHeading2Component, GoodHeading3Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view layout="fill">
+    <good-main-view layout="fillpadded">
   <good-heading-1>Assistant panel</good-heading-1>
   <good-summary>A contextual companion beside a full-height workspace.</good-summary>
       <good-assistant-panel label="Document details" [appearance]="softSurface() ? 'soft' : 'default'" [hideOnMobile]="hideMobile()" [(open)]="panelOpen">
@@ -57,7 +57,7 @@ export class AssistantPanelsPageComponent {
   readonly softSurface = signal(false);
   toggleMobile(): void { this.hideMobile.update(value => !value); this.panelOpen.set(false); }
   readonly selected = signal('Project brief');
-  readonly drawerCode = `<good-main-view layout="fill">
+  readonly drawerCode = `<good-main-view layout="fillpadded">
   <good-assistant-panel label="Document details">
     <good-assistant-main>Primary workspace</good-assistant-main>
     <good-assistant-header>Document details</good-assistant-header>

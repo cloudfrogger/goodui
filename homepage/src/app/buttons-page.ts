@@ -7,7 +7,7 @@ import { GoodButtonComponent, GoodButtonSize, GoodButtonVariant, GoodMainViewCom
   imports: [GoodMainViewComponent, GoodButtonComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Buttons</good-heading-1>
   <good-summary>Five reusable variants, three sizes, and optional Lucide icons.</good-summary>
       <section class="showcase-section" aria-labelledby="button-matrix-title">

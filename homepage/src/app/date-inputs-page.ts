@@ -15,7 +15,7 @@ const year = today.getFullYear();
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`.date-showcase-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:24px; } .date-showcase-grid > * { min-width:0; } .date-showcase-grid p { margin:8px 0 0; color:var(--good-muted); font-size:12px; }`],
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Date inputs</good-heading-1>
   <good-summary>Localized dates, constrained calendars, date ranges, and time in the shared Input style.</good-summary>
       <section class="showcase-section" aria-labelledby="date-core-title">

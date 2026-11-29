@@ -65,7 +65,7 @@ readContent(): void {
   [showAssistant]="true" [(assistantOpen)]="assistantOpen">
   <div goodRichTextAssistant><!-- Your application content --></div>
 </good-rich-text-editor>`;
-  readonly workspaceCode = `<good-main-view layout="fill">
+  readonly workspaceCode = `<good-main-view layout="fillpadded">
   <good-rich-text-editor label="Message" [fillHeight]="true" [(value)]="body">
     <form goodForm goodRichTextHeader layout="left" [fullWidth]="true">
       <!-- GoodUI form fields -->

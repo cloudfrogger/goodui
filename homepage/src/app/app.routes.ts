@@ -114,6 +114,7 @@ export const routes: Routes = [
   { path: 'examples/pdf-reader', loadComponent: () => import('./examples/pdf-reader/pdf-reader-page').then(module => module.PdfReaderPageComponent) },
   { path: 'examples/patient-appointments', loadComponent: () => import('./examples/patient-appointments/patient-appointments-page').then(module => module.PatientAppointmentsPageComponent) },
   { path: 'examples/table-workspace', loadComponent: () => import('./examples/table-workspace/table-workspace-page').then(module => module.TableWorkspacePageComponent) },
+  { path: 'examples/main-view-layout', loadComponent: () => import('./examples/main-view-layout/main-view-layout-page').then(module => module.MainViewLayoutPageComponent) },
   { path: 'examples/calendar-workspace', loadComponent: () => import('./examples/calendar-workspace/calendar-workspace-page').then(module => module.CalendarWorkspacePageComponent) },
   { path: 'examples/case-studies/webmailer', loadComponent: () => import('./examples/case-studies/webmailer/webmailer-page').then(module => module.WebmailerCaseStudyPageComponent) },
   { path: 'examples/case-studies/vpshoster', loadComponent: () => import('./examples/case-studies/vpshoster/overview-page').then(module => module.VpsCaseStudyOverviewPageComponent) },

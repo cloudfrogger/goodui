@@ -7,7 +7,7 @@ import { GoodCodeBlockComponent, GoodGroupComponent, GoodLinkComponent, GoodMain
   imports: [GoodCodeBlockComponent, GoodGroupComponent, GoodLinkComponent, GoodMainViewComponent, GoodPdfPreviewComponent, GoodSectionComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>PDF preview</good-heading-1>
   <good-summary>Render PDF files directly in an application with page, zoom, rotation, and download controls.</good-summary>
       <good-section>

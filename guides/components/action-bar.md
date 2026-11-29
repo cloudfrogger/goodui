@@ -17,7 +17,7 @@ readonly groups: readonly GoodActionBarGroup[] = [
 ```
 
 ```html
-<good-main-view layout="fill">
+<good-main-view layout="fillpadded">
   <good-action-bar goodMainViewToolbar [groups]="groups"
     (commandSelected)="runCommand($event)">
     <div goodActionBarTools>

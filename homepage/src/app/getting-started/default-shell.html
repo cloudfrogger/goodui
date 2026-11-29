@@ -1,13 +1,26 @@
-<good-main-view>
+<good-main-view layout="page">
   <good-section>
     <good-prose>
       <good-heading-group>
         <good-eyebrow>Foundation · Layout</good-eyebrow>
         <good-heading-1>Default shell</good-heading-1>
-        <good-summary>Use the standard page layout, or let a workspace fill the entire client content area.</good-summary>
+        <good-summary>Choose a scrolling page, a padded workspace, or a workspace that uses the entire client area.</good-summary>
       </good-heading-group>
-      <good-paragraph>Use this shell for forms, documents, tables, and other content that should scroll normally.</good-paragraph>
+      <good-paragraph>AppShell keeps navigation and the topbar in place. MainView determines the available content area, its padding, and which component owns scrolling.</good-paragraph>
     </good-prose>
+  </good-section>
+
+  <good-section id="main-view-layouts">
+    <good-heading-2>Choose a MainView layout</good-heading-2>
+    <good-prose>
+      <good-paragraph><code>fillpadded</code> is the default: one workspace fills the remaining height inside the responsive page inset. Choose <code>fill</code> for the entire content area without MainView padding, or <code>page</code> for content that grows and scrolls normally. These options use the same shell and projected content.</good-paragraph>
+    </good-prose>
+    <good-table label="MainView layouts" [data]="layoutRows" [columns]="layoutColumns" />
+    <good-prose>
+      <good-paragraph><code>padding="auto"</code> follows the selected layout. Set <code>padding="none"</code> to remove MainView's inset explicitly, including with <code>fillpadded</code> or <code>page</code>. It preserves the selected height and scrolling behavior; padding inside Calendar, Table, and other children remains owned by those components.</good-paragraph>
+      <good-paragraph>Compare all three layouts and the padding override in the <good-link route="/examples/main-view-layout">interactive MainView layout example</good-link>. Its View source action shows the working template and TypeScript.</good-paragraph>
+    </good-prose>
+    <good-code-block [code]="defaultWorkspaceCode" language="html" title="Default: padded workspace" />
   </good-section>
 
   <good-section>
@@ -38,7 +51,7 @@
   <good-section>
     <good-heading-2>2. Render a scrolling page</good-heading-2>
     <good-prose>
-      <good-paragraph><code>layout="page"</code> is the default. MainView adds a shared inset of 32 px on every side, reduced to 16 px horizontally at 640 px and below, and lets the content scroll. Put every top-level content block in a direct <code>good-section</code> to align the heading and content to one centered reading width.</good-paragraph>
+      <good-paragraph>Set <code>layout="page"</code> explicitly for a scrolling page. MainView adds a shared inset of 32 px on every side, reduced to 16 px horizontally at 640 px and below, and lets the content scroll. Put every top-level content block in a direct <code>good-section</code> to align the heading and content to one centered reading width.</good-paragraph>
     </good-prose>
     <good-code-block [code]="pageCode" language="html" title="src/app/overview-page.html" />
   </good-section>
@@ -46,7 +59,7 @@
   <good-section>
     <good-heading-2>Use the available width</good-heading-2>
     <good-prose>
-      <good-paragraph>Direct Sections make a centered reading page, as shown above. For a scrolling page that uses the available width, put the content directly inside MainView. Its heading and content then start at the same left edge. The <code>layout="page"</code> value can be omitted because it is the default.</good-paragraph>
+      <good-paragraph>Direct Sections make a centered reading page, as shown above. For a scrolling page that uses the available width, put the content directly inside MainView. Its heading and content then start at the same left edge. Keep <code>layout="page"</code> explicit; omitting it selects the bounded <code>fillpadded</code> workspace.</good-paragraph>
     </good-prose>
     <good-code-block [code]="freePageCode" language="html" title="Full-width scrolling page" />
     <good-prose>
@@ -55,27 +68,35 @@
   </good-section>
 
   <good-section id="fill-layout">
-    <good-heading-2>Fill option: use the remaining inner height</good-heading-2>
+    <good-heading-2>Fill: use the entire content area</good-heading-2>
     <good-prose>
-      <good-paragraph>Fill is a variant of the same layout. Set <code>layout="fill"</code> on MainView to give one workspace the remaining inner height. Page and fill layouts share the same responsive inset, so headings and workspace containers align. The sidebar and topbar stay in place; the workspace owns its scrolling.</good-paragraph>
+      <good-paragraph>Set <code>layout="fill"</code> for a workspace flush with MainView's edges. It removes MainView padding on desktop and mobile and gives one primary child the remaining height. The explicit <code>padding="none"</code> below also documents that choice. No application CSS or negative margins are needed.</good-paragraph>
     </good-prose>
-    <good-inline-image src="/foundation/layout-fill-annotated.png" style="--good-typography-image-max-width: 100%"
-      alt="Calendar workspace filling MainView inside a consistent 32 px page inset, with the sidebar and topbar remaining fixed"
-      caption="Fill keeps the responsive page inset (32 px, with 16 px horizontally at 640 px and below) and allocates the remaining inner height to the calendar."
-      [previewable]="true" />
-    <good-code-block [code]="fillPageCode" language="html" title="Fill variant · src/app/calendar-page.html" />
+    <good-code-block [code]="fillPageCode" language="html" title="Calendar using the entire content area" />
     <good-prose>
-      <good-paragraph>Place one primary workspace directly inside MainView. Its content scrolls internally, while the application frame stays fixed. For Calendar, <code>[fillHeight]="true"</code> makes the calendar fill MainView and keeps its time grid, month view, and list scrolling within the component.</good-paragraph>
-      <good-paragraph>Put the workspace directly in MainView without a redundant Section or Card. An optional Heading 1 and Summary form a compact title block above it, followed by a 24 px content gap. Omitting the heading retains the same responsive inset.</good-paragraph>
+      <good-paragraph>For Calendar, <code>[fillHeight]="true"</code> keeps its time grid, month view, and list inside the component. The <good-link route="/examples/calendar-workspace">calendar workspace example</good-link> uses this layout on desktop and mobile. Place the workspace directly in MainView; extra layout wrappers must otherwise provide their own bounded height.</good-paragraph>
     </good-prose>
     <good-code-block [code]="fillComponentCode" language="typescript" title="src/app/calendar-page.ts" />
+  </good-section>
+
+  <good-section id="fillpadded-layout">
+    <good-heading-2>Fill padded: retain page spacing</good-heading-2>
     <good-prose>
-      <good-heading-2>Optional fixed toolbar</good-heading-2>
-      <good-paragraph>Add <code>goodMainViewToolbar</code> to a command strip that should stay above the workspace. MainView gives the remaining height to the content. Use <code>good-action-bar</code> for grouped commands and tools; the panes beneath it scroll independently.</good-paragraph>
+      <good-paragraph><code>layout="fillpadded"</code> gives one workspace the remaining inner height with 32 px padding, reduced to 16 px horizontally at viewport widths of 640 px and below. This is the default when <code>layout</code> is omitted. It preserves the inset previously provided by <code>layout="fill"</code>.</good-paragraph>
     </good-prose>
-    <good-code-block [code]="fillToolbarCode" language="html" title="Fixed toolbar above a filled workspace" />
+    <good-inline-image src="/foundation/layout-fill-annotated.png" style="--good-typography-image-max-width: 100%"
+      alt="Padded calendar workspace inside MainView, with the sidebar and topbar remaining fixed"
+      caption="Fill padded keeps the responsive page inset and allocates the remaining inner height to the workspace."
+      [previewable]="true" />
+    <good-code-block [code]="fillPaddedPageCode" language="html" title="Explicit padded workspace" />
     <good-prose>
-      <good-paragraph>Try the <good-link route="/examples/calendar-workspace">calendar workspace example</good-link> on desktop or mobile. Its “View source” action shows the complete working Angular page. The <good-link route="/examples/mail-workspace">mail workspace example</good-link> demonstrates a fixed ActionBar and a resizable three-pane workspace with search and filters.</good-paragraph>
+      <good-paragraph>Optional Heading 1 and Summary content stays above the workspace, with a 24 px gap after the heading block. MainView aligns the header and content at its selected inset. Child surfaces keep their own internal padding in every layout.</good-paragraph>
+      <good-paragraph>Add <code>goodMainViewToolbar</code> to a strip that should stay above the workspace. Both fill layouts reserve its height and let the primary child scroll internally. The <good-link route="/examples/mail-workspace">mail workspace example</good-link> demonstrates this with ActionBar and resizable panes.</good-paragraph>
+    </good-prose>
+    <good-code-block [code]="fillToolbarCode" language="html" title="Fixed toolbar above a padded workspace" />
+    <good-prose>
+      <good-heading-2>Updating existing pages</good-heading-2>
+      <good-paragraph>Change an existing padded <code>layout="fill"</code> to <code>layout="fillpadded"</code> to retain its spacing. Add <code>layout="page"</code> to scrolling documents and forms that previously relied on the omitted default. A filled child such as Table still needs its own <code>[fillHeight]="true"</code> input.</good-paragraph>
     </good-prose>
   </good-section>
 </good-main-view>

@@ -104,9 +104,9 @@
       "required": false,
       "default": "none",
       "allowedValues": [
+        "none",
         "first",
         "last",
-        "none",
         "mean",
         "sum",
         "min",
@@ -148,9 +148,9 @@
       "year"
     ],
     "aggregate": [
+      "none",
       "first",
       "last",
-      "none",
       "mean",
       "sum",
       "min",

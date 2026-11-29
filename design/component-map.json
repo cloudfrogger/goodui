@@ -991,42 +991,48 @@
       "penpotId": "521fe58c-da62-80e2-8008-d34655a672c2",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "account"
+      "state": "account",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.main-view.account-mobile",
       "penpotId": "521fe58c-da62-80e2-8008-d40ced977d68",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "account-mobile"
+      "state": "account-mobile",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.main-view.default",
       "penpotId": "521fe58c-da62-80e2-8008-d33f7aa54b2b",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "default"
+      "state": "default",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.main-view.mobile",
       "penpotId": "521fe58c-da62-80e2-8008-d33fc4dcceec",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "mobile"
+      "state": "mobile",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.main-view.fill-heading",
       "penpotId": "1b6260d7-e591-805d-8008-e28200da7174",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "fill-heading"
+      "state": "fill-heading",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.main-view.fill-heading-mobile",
       "penpotId": "1b6260d7-e591-805d-8008-e282014cb32c",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "fill-heading-mobile"
+      "state": "fill-heading-mobile",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.month-calendar.day",
@@ -2354,14 +2360,16 @@
       "penpotId": "ffd8177e-90f6-8061-8008-fded963d104a",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "identity"
+      "state": "identity",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.main-view.identity-mobile",
       "penpotId": "ffd8177e-90f6-8061-8008-fded992deef9",
       "angularSelector": "good-main-view",
       "kind": "component",
-      "state": "identity-mobile"
+      "state": "identity-mobile",
+      "runtimeContract": "design/main-view-layout-contract.json"
     },
     {
       "penpotName": "goodui.currency-input",
@@ -2447,6 +2455,22 @@
       "kind": "component",
       "state": "grouped-mobile",
       "runtimeContract": "design/table-row-groups-contract.json"
+    },
+    {
+      "penpotName": "goodui.main-view.fillpadded-heading",
+      "penpotId": "0ed5326d-0eac-802a-8009-05548dae9dcd",
+      "angularSelector": "good-main-view",
+      "kind": "component",
+      "state": "fillpadded-heading",
+      "runtimeContract": "design/main-view-layout-contract.json"
+    },
+    {
+      "penpotName": "goodui.main-view.fillpadded-heading-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-05548de9cb88",
+      "angularSelector": "good-main-view",
+      "kind": "component",
+      "state": "fillpadded-heading-mobile",
+      "runtimeContract": "design/main-view-layout-contract.json"
     }
   ],
   "variantManifests": [

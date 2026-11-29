@@ -7,7 +7,7 @@ import { GoodDropdownComponent, GoodDropdownFooterDirective, GoodDropdownHeaderD
   imports: [GoodMainViewComponent, GoodDropdownComponent, GoodDropdownHeaderDirective, GoodDropdownFooterDirective, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Dropdowns</good-heading-1>
   <good-summary>Button-based menus with reusable sections, placement, and nested actions.</good-summary>
       <section class="showcase-section" aria-labelledby="dropdown-composition-title">

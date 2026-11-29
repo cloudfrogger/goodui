@@ -11,12 +11,12 @@
   "inputs": [
     {
       "name": "padding",
-      "type": "\"default\" | \"none\"",
+      "type": "\"none\" | \"default\"",
       "required": false,
       "default": "default",
       "allowedValues": [
-        "default",
-        "none"
+        "none",
+        "default"
       ],
       "source": "angular/projects/goodui/src/lib/resizable.ts",
       "kind": "input"
@@ -25,8 +25,8 @@
   "outputs": [],
   "variants": {
     "padding": [
-      "default",
-      "none"
+      "none",
+      "default"
     ]
   },
   "composition": {

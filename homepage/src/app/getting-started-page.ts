@@ -101,7 +101,7 @@ import {
       <good-app-header>
         <good-header-menu mobileMode="popup"><good-header-menu-item label="Home" route="/" /></good-header-menu>
       </good-app-header>
-      <good-main-view>
+      <good-main-view layout="page">
         <good-heading-1>Hello, GoodUI!</good-heading-1>
         <p>Your first page is ready.</p>
       </good-main-view>

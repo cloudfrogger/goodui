@@ -10,7 +10,7 @@ const flagUrl = (svg: string): string => `data:image/svg+xml;charset=utf-8,${enc
   imports: [GoodMainViewComponent, GoodListboxComponent, GoodListboxItemDirective, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Listboxes</good-heading-1>
   <good-summary>Visible lists with keyboard selection, optional checkboxes and search, and clear grouping</good-summary>
       <section class="showcase-section">

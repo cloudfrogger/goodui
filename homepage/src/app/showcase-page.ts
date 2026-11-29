@@ -8,7 +8,7 @@ import { GoodIconComponent, GoodIconName, GoodMainViewComponent, GoodSubnavActio
   imports: [GoodMainViewComponent, GoodIconComponent, RouterLink, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view [subnavItems]="isAccount ? subnavItems : []" [subnavActions]="isAccount ? subnavActions : []" [subnavLabel]="'Account sections'">
+    <good-main-view layout="page" [subnavItems]="isAccount ? subnavItems : []" [subnavActions]="isAccount ? subnavActions : []" [subnavLabel]="'Account sections'">
   <good-heading-1>{{ title }}</good-heading-1>
   <good-summary>{{ description }}</good-summary>
       @if (landing) {

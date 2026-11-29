@@ -7,7 +7,7 @@ import { GoodLinkAppearance, GoodLinkComponent, GoodLinkDecoration, GoodLinkUnde
   imports: [GoodMainViewComponent, GoodLinkComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Links</good-heading-1>
   <good-summary>Theme-aware navigation links with optional underline styles</good-summary>
       @for (appearance of appearances; track appearance) {

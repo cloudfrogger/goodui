@@ -10,7 +10,7 @@ type CheckboxRow = { label: string; value: boolean | null; disabled: boolean };
   imports: [GoodMainViewComponent, GoodCheckboxComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Checkboxes</good-heading-1>
   <good-summary>Three states, two color styles, and three sizes</good-summary>
       @for (appearance of appearances; track appearance) {

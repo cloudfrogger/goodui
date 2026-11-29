@@ -7,7 +7,7 @@ import { GoodActionGroupComponent, GoodActionGroupSpacing, GoodButtonComponent, 
   imports: [GoodMainViewComponent, GoodActionGroupComponent, GoodButtonComponent, GoodDropdownComponent, GoodLinkComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Action groups</good-heading-1>
   <good-summary>Consistent spacing and alignment for related controls, in rows or columns.</good-summary>
       <section class="showcase-section" aria-labelledby="action-group-mixed-title">

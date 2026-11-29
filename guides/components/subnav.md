@@ -18,7 +18,7 @@ readonly accountSections: readonly GoodSubnavItem[] = [
 ```
 
 ```html
-<good-main-view [subnavItems]="accountSections" subnavLabel="Account sections">
+<good-main-view layout="page" [subnavItems]="accountSections" subnavLabel="Account sections">
   <good-heading-1>Billing</good-heading-1>
   <app-billing-content />
 </good-main-view>
@@ -43,7 +43,7 @@ readonly subnavActions: readonly GoodSubnavAction[] = [
 ```
 
 ```html
-<good-main-view [subnavItems]="accountSections" [subnavActions]="subnavActions" subnavLabel="Account sections">
+<good-main-view layout="page" [subnavItems]="accountSections" [subnavActions]="subnavActions" subnavLabel="Account sections">
   <app-account-content />
 </good-main-view>
 ```

@@ -13,7 +13,7 @@ import { GoodCodeBlockComponent, GoodImageInputComponent, GoodInlineImageCompone
     @media (max-width: 600px) { .showcase-image-input-grid { gap: 24px; } }
   `],
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Image inputs</good-heading-1>
   <good-summary>Choose, preview, replace, and remove images with one reusable control.</good-summary>
       <section class="showcase-section" aria-labelledby="image-input-shapes">

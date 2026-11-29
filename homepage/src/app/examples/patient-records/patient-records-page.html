@@ -1,5 +1,5 @@
 @if (detail()) {
-  <good-main-view>
+  <good-main-view layout="page">
     <good-avatar goodMainViewLeading [name]="store.patient().name" size="large" [decorative]="true" />
     <good-heading-1>{{ store.patient().name }}</good-heading-1>
     <good-summary>Patient DEMO-001 · Patient record</good-summary>
@@ -60,7 +60,7 @@
     </good-group>
   </good-main-view>
 } @else {
-  <good-main-view>
+  <good-main-view layout="page">
     <good-heading-1>Patients</good-heading-1><good-summary>Open a patient to read their details and activity.</good-summary>
     <good-group appearance="plain">
       <good-table title="Patient directory" label="Patient directory" [data]="patientRows()" [columns]="patientColumns" [searchTerm]="query()" [reorderable]="false">

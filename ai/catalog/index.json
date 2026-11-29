@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.86",
+  "version": "0.0.87",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -157,7 +157,7 @@
         "symbol": "GoodAssistantBodyComponent"
       },
       "usageGuide": "guides/components/assistant-panel.md",
-      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
       "penpotCount": 1
     },
     {
@@ -169,7 +169,7 @@
         "symbol": "GoodAssistantFooterComponent"
       },
       "usageGuide": "guides/components/assistant-panel.md",
-      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
       "penpotCount": 1
     },
     {
@@ -181,7 +181,7 @@
         "symbol": "GoodAssistantHeaderComponent"
       },
       "usageGuide": "guides/components/assistant-panel.md",
-      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
       "penpotCount": 1
     },
     {
@@ -193,7 +193,7 @@
         "symbol": "GoodAssistantMainComponent"
       },
       "usageGuide": "guides/components/assistant-panel.md",
-      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
       "penpotCount": 1
     },
     {
@@ -205,7 +205,7 @@
         "symbol": "GoodAssistantMobileComponent"
       },
       "usageGuide": "guides/components/assistant-panel.md",
-      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
       "penpotCount": 1
     },
     {
@@ -217,7 +217,7 @@
         "symbol": "GoodAssistantPanelComponent"
       },
       "usageGuide": "guides/components/assistant-panel.md",
-      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fill\"`.",
+      "summary": "`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout=\"fillpadded\"`.",
       "penpotCount": 4
     },
     {
@@ -1033,8 +1033,8 @@
         "symbol": "GoodMainViewComponent"
       },
       "usageGuide": "guides/components/main-view.md",
-      "summary": "`good-main-view` provides the page container below the topbar. It applies a shared inset in both page and fill layouts: 32 px on every side, with 16 px horizontal padding at viewport widths of 640 px and below. Use `layout=\"fill\"` to allocate the remaining height to one workspace; the default `layout=\"page\"` grows with content. For a Table workspace, also set `[fillHeight]=\"true\"` on Table. It owns scrolling, the optional subnav, and the layout of projected heading components, actions, toolbar, and page content.",
-      "penpotCount": 8
+      "summary": "`good-main-view` provides the page container below the topbar. Its default `layout=\"fillpadded\"` gives one workspace the remaining height with a responsive inset. `layout=\"fill\"` uses the entire content area without MainView padding. Choose `layout=\"page\"` explicitly for scrolling documents, forms, and content that grows naturally.",
+      "penpotCount": 10
     },
     {
       "selector": "good-map-color-scale",

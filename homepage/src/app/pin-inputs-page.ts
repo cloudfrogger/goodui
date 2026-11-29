@@ -8,7 +8,7 @@ import { GoodCodeBlockComponent, GoodMainViewComponent, GoodPinInputComponent, G
   imports: [GoodMainViewComponent, GoodPinInputComponent, GoodCodeBlockComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>PIN inputs</good-heading-1>
   <good-summary>Large code slots with paste, one-time-code autofill, and configurable character sets</good-summary>
       <section class="showcase-section">

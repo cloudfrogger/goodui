@@ -8,7 +8,7 @@ import { GoodCodeBlockComponent, GoodMainViewComponent, GoodSelectComponent, Goo
   imports: [GoodCodeBlockComponent, GoodMainViewComponent, GoodSelectComponent, GoodSelectCountryComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Selects</good-heading-1>
   <good-summary>Single and multiple choices with search, rich options, and country flags</good-summary>
       <section class="showcase-section">

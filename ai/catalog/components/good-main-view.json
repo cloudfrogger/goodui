@@ -13,10 +13,23 @@
       "name": "layout",
       "type": "GoodMainViewLayout",
       "required": false,
-      "default": "page",
+      "default": "fillpadded",
       "allowedValues": [
         "page",
-        "fill"
+        "fill",
+        "fillpadded"
+      ],
+      "source": "angular/projects/goodui/src/lib/main-view.ts",
+      "kind": "input"
+    },
+    {
+      "name": "padding",
+      "type": "GoodMainViewPadding",
+      "required": false,
+      "default": "auto",
+      "allowedValues": [
+        "auto",
+        "none"
       ],
       "source": "angular/projects/goodui/src/lib/main-view.ts",
       "kind": "input"
@@ -53,7 +66,12 @@
   "variants": {
     "layout": [
       "page",
-      "fill"
+      "fill",
+      "fillpadded"
+    ],
+    "padding": [
+      "auto",
+      "none"
     ]
   },
   "composition": {
@@ -78,11 +96,12 @@
   },
   "usageGuide": "guides/components/main-view.md",
   "usage": {
-    "summary": "`good-main-view` provides the page container below the topbar. It applies a shared inset in both page and fill layouts: 32 px on every side, with 16 px horizontal padding at viewport widths of 640 px and below. Use `layout=\"fill\"` to allocate the remaining height to one workspace; the default `layout=\"page\"` grows with content. For a Table workspace, also set `[fillHeight]=\"true\"` on Table. It owns scrolling, the optional subnav, and the layout of projected heading components, actions, toolbar, and page content.",
+    "summary": "`good-main-view` provides the page container below the topbar. Its default `layout=\"fillpadded\"` gives one workspace the remaining height with a responsive inset. `layout=\"fill\"` uses the entire content area without MainView padding. Choose `layout=\"page\"` explicitly for scrolling documents, forms, and content that grows naturally.",
     "examples": [
       "ai/examples/currency.html",
       "ai/examples/edit-form.html",
       "ai/examples/login.html",
+      "ai/examples/main-view-layout.html",
       "ai/examples/settings.html",
       "ai/examples/table-view.html",
       "ai/examples/table-workspace.html"
@@ -143,6 +162,20 @@
       "penpotId": "ffd8177e-90f6-8061-8008-fded992deef9",
       "kind": "component",
       "state": "identity-mobile",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.main-view.fillpadded-heading",
+      "penpotId": "0ed5326d-0eac-802a-8009-05548dae9dcd",
+      "kind": "component",
+      "state": "fillpadded-heading",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.main-view.fillpadded-heading-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-05548de9cb88",
+      "kind": "component",
+      "state": "fillpadded-heading-mobile",
       "owner": null
     }
   ],

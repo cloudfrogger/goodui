@@ -1,4 +1,4 @@
-<good-main-view>
+<good-main-view layout="page">
   <good-heading-1>Rich text editor</good-heading-1>
   <good-summary>Compose formatted HTML with GoodUI controls and a command-based undo history.</good-summary>
   <good-section>
@@ -38,7 +38,7 @@
     <good-group title="Forms and assistant" appearance="plain">
       <p>The editor is an Angular form control. Set <code>showAssistant</code> to reserve an optional side pane; on mobile it opens over the editor. Project your own content into that pane.</p>
       <good-code-block [code]="formsCode" language="html" title="Form control with optional assistant" />
-      <p>For a page-sized writing workspace, pair <code>layout="fill"</code> on MainView with <code>fillHeight</code> on the editor. Optional header and footer slots keep fields and actions in place while the writing area scrolls.</p>
+      <p>For a page-sized writing workspace, pair <code>layout="fillpadded"</code> on MainView with <code>fillHeight</code> on the editor. Optional header and footer slots keep fields and actions in place while the writing area scrolls.</p>
       <good-code-block [code]="workspaceCode" language="html" title="Fill the application workspace" />
       <p>See <a href="/examples/mail-compose">Compose mail</a> for a complete page.</p>
     </good-group>

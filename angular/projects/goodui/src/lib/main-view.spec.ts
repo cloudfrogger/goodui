@@ -1,13 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { GoodMainViewComponent } from './main-view';
+import { GoodMainViewComponent, GoodMainViewLayout, GoodMainViewPadding } from './main-view';
 import { GoodHeading1Component, GoodHeading2Component, GoodHeading3Component, GoodHeading4Component, GoodHeading5Component, GoodHeading6Component, GoodHeading7Component, GoodHeadingGroupComponent, GoodSummaryComponent, GoodSectionComponent } from './typography';
 
 @Component({
   standalone: true,
   imports: [GoodMainViewComponent, GoodHeading1Component, GoodHeading2Component, GoodSummaryComponent, GoodSectionComponent],
-  template: `<good-main-view layout="fill">
+  template: `<good-main-view [layout]="layout()" [padding]="padding()">
     @if (showHeading()) { <good-heading-1>{{ title() }}</good-heading-1> }
     @if (showHeading()) { <good-summary>Page description</good-summary> }
     <button good-main-view-actions>Page action</button>
@@ -17,6 +17,8 @@ import { GoodHeading1Component, GoodHeading2Component, GoodHeading3Component, Go
   </good-main-view>`,
 })
 class ProjectedPage {
+  readonly layout = signal<GoodMainViewLayout>('fillpadded');
+  readonly padding = signal<GoodMainViewPadding>('auto');
   readonly title = signal('Initial title');
   readonly showHeading = signal(true);
 }
@@ -44,6 +46,29 @@ describe('MainView projected headings', () => {
     fixture.componentInstance.showHeading.set(false); fixture.detectChanges();
     expect(root.querySelector('.good-main-view-heading')).toBeNull();
     expect(root.querySelector('.good-main-view-content h2')?.textContent).toBe('Direct section');
+  });
+
+  it('defaults to a padded workspace and follows the public padding override', () => {
+    const fixture = TestBed.createComponent(GoodMainViewComponent); fixture.detectChanges();
+    expect(fixture.nativeElement.getAttribute('data-layout')).toBe('fillpadded');
+    expect(fixture.nativeElement.getAttribute('data-padding')).toBe('auto');
+    fixture.componentRef.setInput('padding', 'none'); fixture.detectChanges();
+    expect(fixture.nativeElement.getAttribute('data-padding')).toBe('none');
+  });
+
+  it('retains projected content and toolbar when switching height and padding modes', () => {
+    const fixture = TestBed.createComponent(ProjectedPage); fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const content = root.querySelector('.good-main-view-content > good-section');
+    const toolbar = root.querySelector('[goodMainViewToolbar]');
+    for (const mode of ['fill', 'page', 'fillpadded'] as const) {
+      fixture.componentInstance.layout.set(mode); fixture.componentInstance.padding.set('none'); fixture.detectChanges();
+      expect(root.querySelector('good-main-view')?.getAttribute('data-layout')).toBe(mode);
+      expect(root.querySelector('.good-main-view-content > good-section')).toBe(content);
+      expect(root.querySelector('[goodMainViewToolbar]')).toBe(toolbar);
+      expect(root.querySelectorAll('.good-main-view-heading h1').length).toBe(1);
+      expect(root.querySelector('.good-main-view-content [goodMainViewToolbar]')).toBeNull();
+    }
   });
 
   it('accepts an explicitly composed HeadingGroup without duplicating its content', () => {

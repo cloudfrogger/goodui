@@ -7,7 +7,7 @@ import { GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, Goo
   imports: [GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, GoodParagraphComponent, GoodTabComponent, GoodTabsComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Tabs</good-heading-1>
   <good-summary>Switch between related panels without leaving the page</good-summary>
       <section class="showcase-section">

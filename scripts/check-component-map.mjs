@@ -651,3 +651,9 @@ for (const entry of tableGroups.components) {
     throw new Error(`Table row group component mapping mismatch: ${entry.name}`);
   }
 }
+
+const mainViewLayouts = JSON.parse(readFileSync(resolve(root, 'design/main-view-layout-contract.json'), 'utf8'));
+for (const entry of mainViewLayouts.components) {
+  const mapping = map.componentMappings.find(item => item.penpotName === entry.name);
+  if (mapping?.penpotId !== entry.id || mapping.angularSelector !== 'good-main-view' || !/^[0-9a-f-]{36}$/.test(entry.mainInstanceId)) throw new Error(`MainView layout mapping mismatch: ${entry.name}`);
+}

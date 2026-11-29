@@ -7,7 +7,7 @@ import { GoodActionMenuComponent, GoodButtonComponent, GoodCardActionsDirective,
   imports: [GoodMainViewComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardFooterComponent, GoodCardActionsDirective, GoodButtonComponent, GoodActionMenuComponent, GoodLinkComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Cards</good-heading-1>
   <good-summary>Bordered content with optional headers, actions, images, and footers</good-summary>
       <div class="showcase-card-showcase-grid">

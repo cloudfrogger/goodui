@@ -11,7 +11,7 @@ const dayKey = (day: number): string => `${monthKey}-${String(day).padStart(2, '
   imports: [GoodCodeBlockComponent, GoodGroupComponent, GoodMainViewComponent, GoodMonthCalendarComponent, GoodParagraphComponent, GoodProseComponent, GoodSectionComponent, GoodHeading1Component, GoodSummaryComponent, GoodEyebrowComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-eyebrow>COMPONENTS</good-eyebrow>
   <good-heading-1>Month calendar</good-heading-1>
   <good-summary>A compact month picker for a day or an entire week, with optional colored day markers.</good-summary>

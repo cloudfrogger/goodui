@@ -7,7 +7,7 @@ import { GoodActionGroupComponent, GoodButtonComponent, GoodMainViewComponent, G
   imports: [GoodMainViewComponent, GoodActionGroupComponent, GoodButtonComponent, GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Modals</good-heading-1>
   <good-summary>Focused dialogs with reusable headers, scrollable bodies, optional actions, and a managed dialog stack</good-summary>
       <div class="showcase-code-showcase">

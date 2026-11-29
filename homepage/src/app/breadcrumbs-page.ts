@@ -7,7 +7,7 @@ import { GoodBreadcrumbItem, GoodBreadcrumbsComponent, GoodButtonComponent, Good
   imports: [GoodMainViewComponent, GoodBreadcrumbsComponent, GoodButtonComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Breadcrumbs</good-heading-1>
   <good-summary>Wayfinding for nested pages</good-summary>
       <section class="showcase-section">

@@ -1,0 +1,11 @@
+<good-main-view [layout]="layout()" [padding]="padding()">
+  <good-action-bar goodMainViewToolbar ariaLabel="MainView layout preview" [groups]="actions" (commandSelected)="sourceOpen.set(true)">
+    <good-select goodActionBarTools label="MainView layout" [options]="options" [value]="choice()" (valueChange)="choose($event)" />
+  </good-action-bar>
+  <good-table label="Layout preview records" [data]="rows" [columns]="columns" [fillHeight]="layout() !== 'page'" [reorderable]="false" />
+</good-main-view>
+<good-modal [(open)]="sourceOpen" size="large" [scrollBody]="true">
+  <good-modal-header title="MainView layout source" />
+  <good-code-block [code]="htmlSource" language="html" title="main-view-layout-page.html" />
+  <good-code-block [code]="typescriptSource" language="typescript" title="main-view-layout-page.ts" />
+</good-modal>

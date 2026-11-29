@@ -47,13 +47,13 @@
     },
     {
       "name": "inputMode",
-      "type": "\"search\" | \"text\" | \"none\" | \"email\" | \"tel\" | \"url\" | \"decimal\" | \"numeric\"",
+      "type": "\"search\" | \"none\" | \"text\" | \"email\" | \"tel\" | \"url\" | \"decimal\" | \"numeric\"",
       "required": false,
       "default": null,
       "allowedValues": [
         "search",
-        "text",
         "none",
+        "text",
         "email",
         "tel",
         "url",
@@ -302,8 +302,8 @@
     ],
     "inputMode": [
       "search",
-      "text",
       "none",
+      "text",
       "email",
       "tel",
       "url",

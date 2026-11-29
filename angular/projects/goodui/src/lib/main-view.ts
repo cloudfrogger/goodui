@@ -3,7 +3,8 @@ import { GoodSubnavComponent } from './subnav';
 import { GoodEyebrowComponent, GoodHeading1Component, GoodHeadingGroupComponent, GoodSummaryComponent } from './typography';
 import { GoodSubnavAction, GoodSubnavItem } from './models';
 
-export type GoodMainViewLayout = 'page' | 'fill';
+export type GoodMainViewLayout = 'page' | 'fill' | 'fillpadded';
+export type GoodMainViewPadding = 'auto' | 'none';
 
 @Component({
   selector: 'good-main-view',
@@ -35,10 +36,13 @@ export type GoodMainViewLayout = 'page' | 'fill';
     <ng-content select="[goodMainViewToolbar]" />
     <div class="good-main-view-content"><ng-content /></div>
   `,
-  host: { class: 'good-main-view', '[attr.data-layout]': 'layout()' },
+  host: { class: 'good-main-view', '[attr.data-layout]': 'layout()', '[attr.data-padding]': 'padding()' },
 })
 export class GoodMainViewComponent {
-  readonly layout = input<GoodMainViewLayout>('page');
+  /** Bounded workspace with responsive page insets by default; fill removes those insets. */
+  readonly layout = input<GoodMainViewLayout>('fillpadded');
+  /** auto follows the layout; none explicitly removes MainView's padding in any layout. */
+  readonly padding = input<GoodMainViewPadding>('auto');
   readonly subnavItems = input<readonly GoodSubnavItem[]>([]);
   readonly subnavActions = input<readonly GoodSubnavAction[]>([]);
   readonly subnavLabel = input('Subnav');

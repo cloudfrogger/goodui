@@ -37,7 +37,7 @@ The scale uses explicit line-height tokens and progressively quieter tracking: -
 Summary is supporting copy: 14 px, weight 400, normal tracking, 21 px line height, and the theme-aware muted text color. HeadingGroup owns an 8 px title-to-summary gap. MainView owns a separate 24 px heading-block-to-content gap.
 
 ```html
-<good-main-view>
+<good-main-view layout="page">
   <good-heading-1>Reports</good-heading-1>
   <good-summary>A concise page summary.</good-summary>
   <good-section spacing="content">
@@ -66,7 +66,7 @@ HeadingGroup owns its inner rhythm. All heading levels use the shared 8 px title
 Use `good-section` for a content section beneath a page heading or beside other page content. It renders a native `section`, grows up to 1024 px, centers itself in wider containers such as `good-main-view`, and spaces its heading from its body. It fills narrower containers without horizontal overflow. Adjacent sections receive the shared section gap. Give each section a descriptive fixed heading, such as `good-heading-2` for H2 or `good-heading-3` for H3. `good-prose` owns paragraph spacing inside the section and retains its 760 px reading width. Import `GoodMainViewComponent`, `GoodHeading1Component`, `GoodSummaryComponent`, `GoodSectionComponent`, `GoodHeading2Component`, `GoodProseComponent`, and `GoodParagraphComponent` from `@cloudfrogger/goodui` in the consuming standalone component.
 
 ```html
-<good-main-view>
+<good-main-view layout="page">
   <good-heading-1>Designing</good-heading-1>
   <good-summary>Getting Started with GoodUI</good-summary>
   <good-section>
@@ -81,7 +81,7 @@ Use `good-section` for a content section beneath a page heading or beside other 
 
 `good-main-view` owns the page heading-to-content gap. It uses the independent 24 px content-gap token; the inner 8 px title-to-summary gap is owned by HeadingGroup. Section owns the 1024 px content width and heading-to-body spacing; Prose owns the narrower 760 px reading width and rhythm within the body. No page-specific wrapper or text margins are needed. The Penpot `goodui.section` composition uses linked Subheading and Prose instances and binds its gap to `typography.paragraph.subheading-gap`. Its standalone reference board binds Width to `typography.section.max-width`; CSS applies the same token to `max-width` and centers the responsive section with auto inline margins. Penpot cannot show that CSS centering without a containing layout. Prose uses `typography.flow.max-width`; adjacent sections use `typography.flow.section-gap`.
 Choose one page layout: direct `good-section` children for a centered reading page, or free content without `good-section` for a full-width page. With direct Sections, `good-main-view` centers both its projected heading block and the entire content area to the same 1024 px width. Without Sections, heading and content both use the full available width and begin at the same left edge. Keep the two patterns separate within a page. Project Heading 1 and an optional Eyebrow and Summary into MainView for a standard page heading; place a `good-heading-group` inside a Section only when the heading is part of that Section's own content.
-Both patterns use `layout="page"`, the scrolling default. Use `layout="fill"` for one primary projected component that fills the remaining inner height with the shared responsive page inset and manages its own scrolling; a page heading remains optional. The [AppShell guide](../layout/app-shell.md) shows a full-height calendar example.
+Both patterns explicitly use `layout="page"` for growing, scrolling content. MainView defaults to the bounded `fillpadded` mode. Use `layout="fillpadded"` for one primary projected component that fills the remaining inner height with the shared responsive page inset and manages its own scrolling; a page heading remains optional. The [AppShell guide](../layout/app-shell.md) shows a full-height calendar example.
 
 When a `good-heading-group` is a direct child of Section, the following sibling receives additional space from `typography.heading.content-gap`. This keeps a page lead-in separate from a form or other content without adding a page-specific margin. The Penpot Section specimen contains a Subheading and Prose; this HeadingGroup-to-content sibling rule is an Angular composition behavior rather than an extra child in that specimen.
 

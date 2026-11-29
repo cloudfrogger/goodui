@@ -7,7 +7,7 @@ import { GoodActionBarComponent, GoodCodeBlockComponent, GoodDropdownComponent, 
   imports: [GoodActionBarComponent, GoodCodeBlockComponent, GoodDropdownComponent, GoodInputComponent, GoodMainViewComponent, GoodParagraphComponent, GoodProseComponent, GoodSectionComponent, GoodHeading1Component, GoodHeading2Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Action bars</good-heading-1>
   <good-summary>Grouped workspace commands with priority-aware overflow and a place for search or filters.</good-summary>
       <good-section>
@@ -47,7 +47,7 @@ export class ActionBarsPageComponent {
   readonly filter = signal('All items');
   readonly query = signal('');
   readonly feedback = signal('Choose a command.');
-  readonly code = `<good-main-view layout="fill">
+  readonly code = `<good-main-view layout="fillpadded">
   <good-action-bar goodMainViewToolbar [groups]="groups"
     (commandSelected)="runCommand($event)">
     <div goodActionBarTools>

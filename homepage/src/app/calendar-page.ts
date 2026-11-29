@@ -11,7 +11,7 @@ const todayIndex = (new Date().getDay() + 6) % 7;
   imports: [GoodMainViewComponent, GoodSectionComponent, GoodCalendarComponent, GoodCodeBlockComponent, GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, GoodButtonComponent, GoodParagraphComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Calendar</good-heading-1>
   <good-summary>A complete schedule with month, week, day, and list views. Move appointments or resize the events that allow it. Shaded hours remain bookable.</good-summary>
       <good-section>

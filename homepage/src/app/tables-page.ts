@@ -73,7 +73,7 @@ class TableDeleteCellComponent {
   imports: [GoodActionBarComponent, GoodMainViewComponent, GoodTableComponent, GoodTableCellDirective, GoodSwitchComponent, GoodActionGroupComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodHintComponent, GoodLinkComponent, GoodParagraphComponent, GoodStatusIconComponent, GoodHeading1Component, GoodSummaryComponent, GoodSectionComponent, GoodHeadingGroupComponent, GoodHeading2Component, GoodInputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Tables</good-heading-1>
   <good-summary>Searchable records, rich cells, and client or server pagination</good-summary>
       <good-section>

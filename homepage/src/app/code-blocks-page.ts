@@ -7,7 +7,7 @@ import { GoodCodeBlockComponent, GoodMainViewComponent, GoodHeading1Component, G
   imports: [GoodMainViewComponent, GoodCodeBlockComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Code blocks</good-heading-1>
   <good-summary>Readable source examples with highlighting, copying, line numbers, and an optional preview</good-summary>
       <div class="showcase-code-showcase">

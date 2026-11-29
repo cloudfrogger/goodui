@@ -7,7 +7,7 @@ import { GoodButtonComponent, GoodCodeBlockComponent, GoodExpandableComponent, G
   imports: [GoodButtonComponent, GoodCodeBlockComponent, GoodExpandableComponent, GoodExpandableHeaderDirective, GoodEyebrowComponent, GoodHeadingGroupComponent, GoodMainViewComponent, GoodParagraphComponent, GoodProseComponent, GoodSectionComponent, GoodSummaryComponent, GoodHeading1Component],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
       <good-section>
         <good-prose>
           <good-heading-group>

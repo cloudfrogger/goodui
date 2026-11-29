@@ -1,6 +1,6 @@
 # Assistant panel
 
-`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout="fill"`.
+`good-assistant-panel` places a contextual companion beside a primary workspace. Use it for an inspector, contextual help, or an order summary. The main area gets GoodUI spacing by default; both areas fill their available client height and scroll independently. No pixel height is needed inside `good-main-view layout="fillpadded"`.
 
 ```ts
 import {
@@ -11,7 +11,7 @@ import {
 ```
 
 ```html
-<good-main-view layout="fill">
+<good-main-view layout="fillpadded">
   <good-assistant-panel label="Order summary">
     <good-assistant-main><!-- Primary workspace or form --></good-assistant-main>
     <good-assistant-header><!-- Companion heading --></good-assistant-header>

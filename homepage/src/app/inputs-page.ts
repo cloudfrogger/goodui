@@ -8,7 +8,7 @@ import { GoodCodeBlockComponent, GoodErrorTextComponent, GoodHintComponent, Good
   imports: [GoodMainViewComponent, GoodInputComponent, GoodHintComponent, GoodErrorTextComponent, GoodCodeBlockComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Inputs</good-heading-1>
   <good-summary>Text and file controls with shared sizes, themes, and states.</good-summary>
       <section class="showcase-section" aria-labelledby="input-states-title">

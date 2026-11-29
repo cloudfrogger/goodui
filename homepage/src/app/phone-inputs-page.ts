@@ -8,7 +8,7 @@ import { GoodInputPhoneComponent, GoodMainViewComponent, GoodHeading1Component, 
   imports: [GoodMainViewComponent, GoodInputPhoneComponent, ReactiveFormsModule, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
   <good-heading-1>Phone inputs</good-heading-1>
   <good-summary>Country flags, calling codes, and one international phone value</good-summary>
       <section class="showcase-section">

@@ -7,7 +7,7 @@ import { GoodBadgeColor, GoodBadgeComponent, GoodBadgeSize, GoodCodeBlockCompone
   imports: [GoodBadgeComponent, GoodCodeBlockComponent, GoodEyebrowComponent, GoodHeadingGroupComponent, GoodMainViewComponent, GoodParagraphComponent, GoodProseComponent, GoodSectionComponent, GoodSummaryComponent, GoodHeading1Component, GoodHeading2Component],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-main-view>
+    <good-main-view layout="page">
       <good-section>
         <good-prose>
           <good-heading-group>
