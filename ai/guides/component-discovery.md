@@ -25,3 +25,5 @@ For a dedicated email field, use `good-input-email` / `GoodInputEmailComponent`,
 For text entry that only filters a Select, set `[filterable]="true"` on `good-select` or `good-select-country`. The query never becomes a value; only existing-option selection commits. `searchable` alone means a search box in the popup. See `guides/components/select.md` and the compiled select-filter example.
 
 A Calendar sidebar date picker updates `date` without forcing `view` to day. Preserve week/month/list selection; use an explicit day drill-down only for that action. Hover feedback belongs to Calendar and needs no application overlay CSS.
+
+For dedicated clock entry, use `good-input-time` / `GoodInputTimeComponent`: 24-hour default, optional AM/PM and seconds, browser-local display with UTC ISO values, and mobile spinner wheels. Supply the associated local `date`; read `guides/components/input-time.md` and the compiled `ai/examples/time-input.ts` / `.html`.

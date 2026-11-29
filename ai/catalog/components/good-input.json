@@ -339,7 +339,8 @@
     "examples": [
       "ai/examples/edit-form.html",
       "ai/examples/email-input.html",
-      "ai/examples/login.html"
+      "ai/examples/login.html",
+      "ai/examples/time-input.html"
     ]
   },
   "penpot": [

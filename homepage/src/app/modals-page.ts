@@ -12,13 +12,14 @@ import { GoodActionGroupComponent, GoodButtonComponent, GoodMainViewComponent, G
   <good-summary>Focused dialogs with reusable headers, scrollable bodies, optional actions, and a managed dialog stack</good-summary>
       <div class="showcase-code-showcase">
         <section class="showcase-section">
-          <div class="showcase-section-heading"><h2>Sizes and presentations</h2><p>All presentations use a near-full-screen overlay on narrow viewports.</p></div>
+          <div class="showcase-section-heading"><h2>Sizes and presentations</h2><p>Presentations use a near-full-screen overlay on narrow viewports by default. A regular dialog can opt into content height with mobilePresentation="dialog".</p></div>
           <good-action-group orientation="responsive" ariaLabel="Modal sizes and presentations">
             <good-button (click)="show('small', 'dialog')">Small dialog</good-button>
             <good-button (click)="show('default', 'dialog')">Default dialog</good-button>
             <good-button (click)="show('large', 'dialog')">Large dialog</good-button>
             <good-button variant="secondary" (click)="show('default', 'fullwidth')">Full width</good-button>
             <good-button variant="outline" (click)="show('default', 'overlay')">Overlay</good-button>
+            <good-button variant="outline" (click)="compactOpen.set(true)">Compact mobile dialog</good-button>
           </good-action-group>
         </section>
         <section class="showcase-section">
@@ -40,6 +41,12 @@ import { GoodActionGroupComponent, GoodButtonComponent, GoodMainViewComponent, G
         <good-button variant="secondary" (click)="sampleOpen.set(false)">Cancel</good-button>
         <good-button (click)="sampleOpen.set(false)">Continue</good-button>
       </good-modal-footer>
+    </good-modal>
+
+    <good-modal [(open)]="compactOpen" size="small" mobilePresentation="dialog" [scrollBody]="true">
+      <good-modal-header title="Compact selection" />
+      <p>This regular dialog retains content height on a narrow screen. Its body still scrolls when needed.</p>
+      <good-modal-footer><good-button (click)="compactOpen.set(false)">Done</good-button></good-modal-footer>
     </good-modal>
 
     <good-modal [(open)]="stackOpen">
@@ -73,6 +80,7 @@ import { GoodActionGroupComponent, GoodButtonComponent, GoodMainViewComponent, G
 })
 export class ModalsPageComponent {
   readonly sampleOpen = signal(false);
+  readonly compactOpen = signal(false);
   readonly stackOpen = signal(false);
   readonly childOpen = signal(false);
   readonly scrollOpen = signal(false);

@@ -1,0 +1,33 @@
+{
+  "family": "goodui.input-time",
+  "selector": "good-input-time",
+  "penpotStatus": "pending-plugin-connection",
+  "proposedPage": "49 Time Inputs",
+  "axes": {
+    "size": [
+      "small",
+      "default",
+      "large"
+    ],
+    "state": [
+      "empty",
+      "filled",
+      "disabled",
+      "readonly",
+      "error"
+    ]
+  },
+  "mapping": {
+    "value": "UTC ISO timestamp with Z or null; browser-local clock display",
+    "date": "Browser-local YYYY-MM-DD context for edits; existing value local date or today if omitted",
+    "hourFormat": "24h by default, optional 12h with AM/PM",
+    "showSeconds": "false by default; adds second field and spinner column",
+    "spinner": "Internal touch scroll-snap hours/minutes/optional seconds/optional AM-PM; owned by good-input-time",
+    "forms": "ControlValueAccessor and required/time validators",
+    "modal": "GoodUI Modal with mobilePresentation=dialog; content height on phones, native focus containment and scroll locking."
+  },
+  "publishedIds": [],
+  "verification": {
+    "penpot": "No plugin instance connected for user token on 2026-11-29; no live parity claimed."
+  }
+}

@@ -5,6 +5,7 @@ import { GoodButtonComponent } from './button';
 
 export type GoodModalSize = 'small' | 'default' | 'large';
 export type GoodModalPresentation = 'dialog' | 'fullwidth' | 'overlay';
+export type GoodModalMobilePresentation = 'overlay' | 'dialog';
 export type GoodModalDismissReason = 'close-button' | 'escape' | 'backdrop' | 'native';
 
 let nextModalId = 0;
@@ -52,8 +53,8 @@ class GoodModalStackService {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-modal' },
   template: `
-    <dialog #dialog class="good-modal-dialog" tabindex="-1" [attr.aria-labelledby]="titleId"
-      [attr.data-size]="size()" [attr.data-presentation]="presentation()"
+    <dialog #dialog class="good-modal-dialog" [id]="titleId + '-dialog'" tabindex="-1" [attr.aria-labelledby]="titleId"
+      [attr.data-size]="size()" [attr.data-presentation]="presentation()" [attr.data-mobile-presentation]="mobilePresentation()"
       [attr.data-blur]="blurBackground()" [attr.data-scroll]="scrollBody() ? 'body' : 'dialog'"
       (cancel)="onCancel($event)" (close)="onNativeClose()" (click)="onDialogClick($event)">
       <div class="good-modal-panel">
@@ -76,6 +77,8 @@ export class GoodModalComponent {
   readonly open = model(false);
   readonly size = input<GoodModalSize>('default');
   readonly presentation = input<GoodModalPresentation>('dialog');
+  /** Regular dialogs can opt into content height on small screens. */
+  readonly mobilePresentation = input<GoodModalMobilePresentation>('overlay');
   readonly blurBackground = input(true);
   readonly scrollBody = input(false);
   readonly closeOnBackdrop = input(true);

@@ -11,6 +11,10 @@ export interface GoodCalendarEventInput {
   start: Date | string;
   end: Date | string;
   allDay?: boolean;
+  /** Optional preparation before a timed event, in minutes (0–1440). */
+  setupBeforeMinutes?: number;
+  /** Optional cleanup after a timed event, in minutes (0–1440). */
+  setupAfterMinutes?: number;
   tone?: GoodCalendarTone;
   /** A domain category color; takes precedence over tone when supplied. */
   marker?: GoodMarkerColor;
@@ -82,6 +86,14 @@ export function goodCalendarNormalizeEvent(input: GoodCalendarEventInput): GoodC
   }
   if (input.allDay && [start, end].some(date => date.getHours() || date.getMinutes() || date.getSeconds() || date.getMilliseconds())) {
     throw new RangeError('All-day calendar events must begin and end at local midnight.');
+  }
+  for (const minutes of [input.setupBeforeMinutes, input.setupAfterMinutes]) {
+    if (minutes !== undefined && (!Number.isFinite(minutes) || minutes < 0 || minutes > 1440)) {
+      throw new RangeError('Calendar setup times must be finite minutes between 0 and 1440.');
+    }
+  }
+  if (input.allDay && (input.setupBeforeMinutes || input.setupAfterMinutes)) {
+    throw new RangeError('Calendar setup times apply only to timed events.');
   }
   return { ...input, start, end };
 }

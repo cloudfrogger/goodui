@@ -45,6 +45,18 @@
       "kind": "input"
     },
     {
+      "name": "mobilePresentation",
+      "type": "GoodModalMobilePresentation",
+      "required": false,
+      "default": "overlay",
+      "allowedValues": [
+        "dialog",
+        "overlay"
+      ],
+      "source": "angular/projects/goodui/src/lib/modal.ts",
+      "kind": "input"
+    },
+    {
       "name": "blurBackground",
       "type": "boolean",
       "required": false,
@@ -94,6 +106,10 @@
     "presentation": [
       "dialog",
       "fullwidth",
+      "overlay"
+    ],
+    "mobilePresentation": [
+      "dialog",
       "overlay"
     ]
   },

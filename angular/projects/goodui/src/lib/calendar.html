@@ -142,10 +142,21 @@
               </div>
             }
             @for (event of day.timed; track event.event.id) {
-              <div class="good-calendar-timed-placement" [style.top.px]="top(event)" [style.height.px]="previewHeight(event, day.date)"
+              <div class="good-calendar-timed-placement" [style.top.px]="occupiedTop(event)" [style.height.px]="occupiedHeight(event)"
+                [attr.data-tone]="eventTone(event.event)" [attr.data-marker]="event.event.marker"
                 [style.left.%]="left(event)" [style.width.%]="width(event)"
-                [attr.data-resizable]="!event.continuesAfter && canResize(event.event)">
-                <button type="button" class="good-calendar-event good-calendar-timed-event" [disabled]="disabled()" [attr.data-tone]="eventTone(event.event)"
+                [attr.data-resizable]="!event.continuesAfter && canResize(event.event)"
+                [title]="eventLabel(event.event)"
+                [attr.role]="event.startMinute === event.endMinute ? 'img' : null"
+                [attr.aria-label]="event.startMinute === event.endMinute ? eventLabel(event.event) : null">
+                @if (setupHeight(event) > 0) {
+                  <div class="good-calendar-buffer good-calendar-setup-before" aria-hidden="true"
+                    [style.height.px]="setupHeight(event)"></div>
+                }
+                @if (event.endMinute > event.startMinute) {
+                <button type="button" class="good-calendar-event good-calendar-timed-event"
+                  [style.top.px]="setupHeight(event)" [style.height.px]="previewHeight(event, day.date)"
+                  [style.padding-block.px]="(event.event.setupBeforeMinutes || event.event.setupAfterMinutes) && previewHeight(event, day.date) < 22 ? 0 : null" [disabled]="disabled()" [attr.data-tone]="eventTone(event.event)"
                   [attr.data-marker]="event.event.marker" [attr.data-selected]="selectedEventId() === event.event.id"
                   [attr.aria-current]="selectedEventId() === event.event.id ? 'true' : null"
                   [attr.aria-label]="eventLabel(event.event)" [title]="eventLabel(event.event)"
@@ -155,8 +166,14 @@
                   <strong>{{ event.event.title }}</strong>
                   <span>{{ event.continuesBefore ? 'Continued · ' : '' }}{{ minuteLabel(event.startMinute) }}</span>
                 </button>
-                @if (!event.continuesAfter && canResize(event.event)) {
+                }
+                @if (cleanupHeight(event) > 0) {
+                  <div class="good-calendar-buffer good-calendar-setup-after" aria-hidden="true"
+                    [style.top.px]="cleanupTop(event, day.date)" [style.height.px]="cleanupHeight(event)"></div>
+                }
+                @if (event.endMinute > event.startMinute && !event.continuesAfter && canResize(event.event)) {
                   <button type="button" class="good-calendar-resize-handle good-calendar-resize-handle-time"
+                    [style.top.px]="setupHeight(event) + previewHeight(event, day.date)"
                     [attr.aria-label]="'Resize ' + event.event.title + ' by time; use up or down arrow keys'"
                     (pointerdown)="onResizePointerDown($event, event.event)" (keydown)="onResizeHandleKeydown($event, event.event)"
                     (click)="$event.stopPropagation()"><span aria-hidden="true"></span></button>

@@ -76,6 +76,7 @@ export const routes: Routes = [
   { path: 'components/tabs', loadComponent: () => import('./tabs-page').then(module => module.TabsPageComponent) },
   { path: 'components/email-inputs', loadComponent: () => import('./email-inputs-page').then(module => module.EmailInputsPageComponent) },
   { path: 'components/phone-inputs', loadComponent: () => import('./phone-inputs-page').then(module => module.PhoneInputsPageComponent) },
+  { path: 'components/time-inputs', loadComponent: () => import('./time-inputs-page').then(module => module.TimeInputsPageComponent) },
   { path: 'components/date-inputs', loadComponent: () => import('./date-inputs-page').then(module => module.DateInputsPageComponent) },
   { path: 'components/calendar', loadComponent: () => import('./calendar-page').then(module => module.CalendarPageComponent) },
   { path: 'components/month-calendar', loadComponent: () => import('./month-calendars-page').then(module => module.MonthCalendarsPageComponent) },

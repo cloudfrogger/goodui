@@ -171,5 +171,16 @@
         "two"
       ]
     }
+  },
+  "runtimeInputs": {
+    "mobilePresentation": {
+      "values": [
+        "overlay",
+        "dialog"
+      ],
+      "default": "overlay",
+      "behavior": "Regular dialogs can retain bounded content height on narrow screens. Other presentations remain viewport sized.",
+      "penpotVerification": "Pending live MCP connection; existing variant IDs preserved."
+    }
   }
 }

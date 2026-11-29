@@ -26,6 +26,7 @@
     "shell.ts",
     "table-workspace.ts",
     "email-input.ts",
-    "select-filter.ts"
+    "select-filter.ts",
+    "time-input.ts"
   ]
 }

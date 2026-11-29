@@ -79,6 +79,22 @@ All-day events use a local midnight `start` and an **exclusive** local midnight 
 
 Week and day views show 00:00–24:00 in a vertically scrollable grid. They initially scroll to the first configured working hour (08:00 by default), unless the current-time line would be outside the visible area; then the clock is brought into view. One current-time line spans the entire time grid, including all seven week columns and the single day column. It remains a current time-of-day guide when viewing another date, updates at the next minute boundary, and does not intercept pointer actions. Set `[showCurrentTime]="false"` to hide it. Overlapping events share the day column in separate lanes. Events crossing midnight appear in both affected days. Month cells stack a configurable number of events and show a “+N more” button that opens that day. List view shows chronological day groups and intentionally has no drag handling.
 
+## Setup and cleanup bands
+
+Timed events accept optional `setupBeforeMinutes` and `setupAfterMinutes` (finite numbers from 0 through 1440). Both default to zero. Positive durations are invalid for all-day events.
+
+```ts
+{ id: 'workshop', title: 'Workshop', start: '2026-11-30T09:00:00+01:00',
+  end: '2026-11-30T10:00:00+01:00', marker: 'violet',
+  setupBeforeMinutes: 15, setupAfterMinutes: 30 }
+```
+
+Week and day views draw time-scaled bands before and after the appointment, using a lighter, hatched version of its marker or tone color. The appointment retains its original start, end, and resize handle. Occupied bounds determine overlap lanes, including bands crossing midnight. Moving preserves both durations; resizing moves cleanup with the appointment end. Month and list entries keep their compact presentation; event accessible labels and tooltips include both durations. Applications remain responsible for availability checks and persistence.
+
+For API records with occupied timestamps, derive minutes from `(start - occupiedStart) / 60000` and `(occupiedEnd - end) / 60000`. Use the recorded occupied bounds rather than current service defaults so historical appointments retain their booked setup times.
+
+Penpot verification of the optional band composition is pending: the MCP plugin was disconnected on November 29, 2026. Existing Calendar/event library IDs are preserved; no new library ID or live design parity is claimed. See [calendar setup contract](../../design/calendar-setup-contract.json).
+
 ## Working hours
 
 The calendar softly shades non-working time in week and day views. By default, working time is Monday–Friday from 08:00–12:00 and 13:00–17:00. The 12:00–13:00 band is labeled **Lunch break**; nights and weekends are also gray. A month cell and all-day cell are shaded when the entire day has no working period. Shading is visual guidance only: creating, moving, and resizing appointments remains possible there.

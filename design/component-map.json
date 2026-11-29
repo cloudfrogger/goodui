@@ -143,11 +143,13 @@
   },
   "pendingPenpotFamilies": [
     "action-bar",
-    "pin-input"
+    "pin-input",
+    "input-time"
   ],
   "pendingContracts": {
     "action-bar": "design/action-bar-contract.json",
-    "pin-input": "design/pin-input-contract.json"
+    "pin-input": "design/pin-input-contract.json",
+    "input-time": "design/input-time-contract.json"
   },
   "penpotFileId": "a552d28a-7556-80e4-8008-d3392c96c899",
   "componentMappings": [
@@ -440,8 +442,11 @@
       "state": "timed",
       "runtimeInputs": [
         "events[].marker",
-        "events[].tone"
-      ]
+        "events[].tone",
+        "events[].setupBeforeMinutes",
+        "events[].setupAfterMinutes"
+      ],
+      "runtimeContract": "design/calendar-setup-contract.json"
     },
     {
       "penpotName": "goodui.calendar-event.timed-resizable",
@@ -453,8 +458,11 @@
       "runtimeInputs": [
         "events[].marker",
         "events[].tone",
-        "events[].resizable"
-      ]
+        "events[].resizable",
+        "events[].setupBeforeMinutes",
+        "events[].setupAfterMinutes"
+      ],
+      "runtimeContract": "design/calendar-setup-contract.json"
     },
     {
       "penpotName": "goodui.calendar.nonworking-band",

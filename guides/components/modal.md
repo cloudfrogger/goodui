@@ -40,6 +40,7 @@ The title belongs to the Header and labels the native dialog. The first availabl
 | `good-modal` | `[(open)]` | `false` | Two-way visibility state |
 | `good-modal` | `size` | `default` | `small`, `default`, or `large` |
 | `good-modal` | `presentation` | `dialog` | `dialog`, `fullwidth`, or `overlay` |
+| `good-modal` | `mobilePresentation` | `overlay` | For regular dialogs, choose `dialog` to retain content height on screens up to 900 px; default remains a viewport overlay |
 | `good-modal` | `blurBackground` | `true` | Blur the dimmed backdrop when true |
 | `good-modal` | `scrollBody` | `false` | Scroll body internally while Header and Footer stay visible |
 | `good-modal` | `closeOnBackdrop` | `true` | Allow clicking the backdrop to close |
@@ -51,8 +52,10 @@ The title belongs to the Header and labels the native dialog. The first availabl
 
 Header actions can be projected using `goodModalHeaderActions`. The Header owns the text and close action layout; the Footer owns its action spacing. The Modal owns body padding and scrolling. Additional layout in projected content belongs to the consuming application.
 
-`dialog` widths are 420, 560, and 720 px by size. `fullwidth` uses maximum widths of 960, 1120, and 1280 px. `overlay` fills the viewport except for a 20 px margin; its width ignores `size`. At widths of 900 px or less, every presentation uses a 12 px inset overlay. Use `scrollBody` for long content and keep essential actions in the Footer. An overlay always scrolls its body.
+`dialog` widths are 420, 560, and 720 px by size. `fullwidth` uses maximum widths of 960, 1120, and 1280 px. `overlay` fills the viewport except for a 20 px margin; its width ignores `size`. At widths of 900 px or less, presentations use a 12 px inset overlay by default. Regular dialogs may set `mobilePresentation="dialog"` for a bounded content-height dialog, such as a time picker; fullwidth and overlay presentations retain their viewport behavior. Use `scrollBody` for long content and keep essential actions in the Footer. An overlay always scrolls its body.
 
 Two dialogs may be declared as siblings. Opening the second suspends the first; closing it returns to the first and restores the focused control. The final close restores focus to the original trigger. The homepage's **Nested flow** example shows this behavior. Keep a title in each Header, and provide clear action labels.
 
 Penpot page `10 Modals` publishes 18 root variants, two Header variants, and two Footer action examples. The [variant manifest](https://github.com/cloudfrogger/goodui/blob/master/design/modal-variants.json) maps each Penpot library ID to its Angular selector. Footer `off/on` means omitting or including `good-modal-footer`; Header `description` means supplying or omitting the input. Footer `actions` describes projected content rather than a separate Angular input. Focus, blur, scroll, and the dialog stack are runtime behaviors.
+
+The optional compact mobile presentation is runtime layout of the existing Modal selector. Its live Penpot composition remains unverified while MCP is disconnected; existing published IDs are preserved.

@@ -4,6 +4,8 @@ export interface GoodCalendarTimedPlacement {
   event: GoodCalendarEvent;
   startMinute: number;
   endMinute: number;
+  occupiedStartMinute: number;
+  occupiedEndMinute: number;
   column: number;
   columns: number;
   continuesBefore: boolean;
@@ -29,19 +31,25 @@ export function goodCalendarMonthDays(date: Date, weekStartsOn = 1): Date[] {
 export function goodCalendarTimedPlacements(events: readonly GoodCalendarEvent[], day: Date): GoodCalendarTimedPlacement[] {
   const dayStart = goodCalendarStartOfDay(day);
   const dayEnd = goodCalendarAddDays(dayStart, 1);
-  const slices = goodCalendarEventsOnDay(events, day).filter(event => !event.allDay).map(event => {
-    const start = event.start < dayStart ? dayStart : event.start;
-    const end = event.end > dayEnd ? dayEnd : event.end;
+  const minute = (value: Date): number => value <= dayStart ? 0 : value >= dayEnd ? 1440
+    : value.getHours() * 60 + value.getMinutes() + value.getSeconds() / 60;
+  const slices = events.filter(event => !event.allDay).map(event => {
+    const occupiedStart = new Date(event.start.getTime() - (event.setupBeforeMinutes ?? 0) * 60000);
+    const occupiedEnd = new Date(event.end.getTime() + (event.setupAfterMinutes ?? 0) * 60000);
+    if (occupiedStart >= dayEnd || occupiedEnd <= dayStart) return null;
     return {
       event,
-      startMinute: event.start < dayStart ? 0 : start.getHours() * 60 + start.getMinutes(),
-      endMinute: event.end >= dayEnd ? 1440 : end.getHours() * 60 + end.getMinutes(),
+      startMinute: minute(event.start),
+      endMinute: minute(event.end),
+      occupiedStartMinute: minute(occupiedStart),
+      occupiedEndMinute: minute(occupiedEnd),
       column: 0,
       columns: 1,
       continuesBefore: event.start < dayStart,
       continuesAfter: event.end > dayEnd,
     };
-  }).sort((a, b) => a.startMinute - b.startMinute || b.endMinute - a.endMinute || a.event.id.localeCompare(b.event.id));
+  }).filter((slice): slice is NonNullable<typeof slice> => slice !== null)
+    .sort((a, b) => a.occupiedStartMinute - b.occupiedStartMinute || b.occupiedEndMinute - a.occupiedEndMinute || a.event.id.localeCompare(b.event.id));
 
   let cluster: typeof slices = [];
   let clusterEnd = -1;
@@ -49,9 +57,9 @@ export function goodCalendarTimedPlacements(events: readonly GoodCalendarEvent[]
     if (!cluster.length) return;
     const laneEnds: number[] = [];
     for (const slice of cluster) {
-      let lane = laneEnds.findIndex(end => end <= slice.startMinute);
+      let lane = laneEnds.findIndex(end => end <= slice.occupiedStartMinute);
       if (lane < 0) lane = laneEnds.length;
-      laneEnds[lane] = slice.endMinute;
+      laneEnds[lane] = slice.occupiedEndMinute;
       slice.column = lane;
     }
     for (const slice of cluster) slice.columns = laneEnds.length;
@@ -59,9 +67,9 @@ export function goodCalendarTimedPlacements(events: readonly GoodCalendarEvent[]
     clusterEnd = -1;
   };
   for (const slice of slices) {
-    if (cluster.length && slice.startMinute >= clusterEnd) finish();
+    if (cluster.length && slice.occupiedStartMinute >= clusterEnd) finish();
     cluster.push(slice);
-    clusterEnd = Math.max(clusterEnd, slice.endMinute);
+    clusterEnd = Math.max(clusterEnd, slice.occupiedEndMinute);
   }
   finish();
   return slices;

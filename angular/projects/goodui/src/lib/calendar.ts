@@ -188,7 +188,7 @@ export class GoodCalendarComponent {
       today: goodCalendarDayKey(date) === this.nowDayKey(),
       holidays: this.holidayNames().get(goodCalendarDayKey(date)) ?? [],
       events, allDay: events.filter(event => event.allDay),
-      timed: goodCalendarTimedPlacements(events, date),
+      timed: goodCalendarTimedPlacements(this.sourceEvents(), date),
       nonWorking,
       fullyNonWorking: nonWorking.length === 1 && nonWorking[0].startMinute === 0 && nonWorking[0].endMinute === 1440,
     };
@@ -258,11 +258,25 @@ export class GoodCalendarComponent {
       const end = format.format(lastDay);
       return `${event.title}, all day, ${start}${start === end ? '' : ` through ${end}`}`;
     }
-    return `${event.title}, ${format.format(event.start)} to ${format.format(event.end)}`;
+    const setup = [event.setupBeforeMinutes ? `setup before: ${event.setupBeforeMinutes} minutes` : '',
+      event.setupAfterMinutes ? `cleanup after: ${event.setupAfterMinutes} minutes` : ''].filter(Boolean);
+    return `${event.title}, ${format.format(event.start)} to ${format.format(event.end)}${setup.length ? ', ' + setup.join(', ') : ''}`;
   }
   eventTone(event: GoodCalendarEvent): string { return event.tone ?? 'brand'; }
   top(placement: GoodCalendarTimedPlacement): number { return placement.startMinute / 60 * this.effectiveHourHeight(); }
-  height(placement: GoodCalendarTimedPlacement): number { return Math.max(22, (placement.endMinute - placement.startMinute) / 60 * this.effectiveHourHeight() - 2); }
+  occupiedTop(placement: GoodCalendarTimedPlacement): number { return placement.occupiedStartMinute / 60 * this.effectiveHourHeight(); }
+  occupiedHeight(placement: GoodCalendarTimedPlacement): number { return (placement.occupiedEndMinute - placement.occupiedStartMinute) / 60 * this.effectiveHourHeight(); }
+  setupHeight(placement: GoodCalendarTimedPlacement): number { return (placement.startMinute - placement.occupiedStartMinute) / 60 * this.effectiveHourHeight(); }
+  cleanupHeight(placement: GoodCalendarTimedPlacement): number { return (placement.occupiedEndMinute - placement.endMinute) / 60 * this.effectiveHourHeight(); }
+  cleanupTop(placement: GoodCalendarTimedPlacement, day: Date): number {
+    const preview = this.resizePreview();
+    const start = goodCalendarStartOfDay(day), end = goodCalendarAddDays(start, 1);
+    const minute = preview?.id === placement.event.id && !placement.continuesAfter && preview.end > start && preview.end <= end
+      ? preview.end.getTime() === end.getTime() ? 1440 : preview.end.getHours() * 60 + preview.end.getMinutes()
+      : placement.endMinute;
+    return (minute - placement.occupiedStartMinute) / 60 * this.effectiveHourHeight();
+  }
+  height(placement: GoodCalendarTimedPlacement): number { return Math.max(placement.event.setupBeforeMinutes || placement.event.setupAfterMinutes ? 1 : 22, (placement.endMinute - placement.startMinute) / 60 * this.effectiveHourHeight() - 2); }
   previewHeight(placement: GoodCalendarTimedPlacement, day: Date): number {
     const preview = this.resizePreview();
     if (!preview || preview.id !== placement.event.id || placement.continuesAfter) return this.height(placement);
@@ -270,7 +284,7 @@ export class GoodCalendarComponent {
     const end = goodCalendarAddDays(start, 1);
     if (preview.end <= start || preview.end > end) return this.height(placement);
     const minute = preview.end.getTime() === end.getTime() ? 1440 : preview.end.getHours() * 60 + preview.end.getMinutes();
-    return Math.max(22, (minute - placement.startMinute) / 60 * this.effectiveHourHeight() - 2);
+    return Math.max(placement.event.setupBeforeMinutes || placement.event.setupAfterMinutes ? 1 : 22, (minute - placement.startMinute) / 60 * this.effectiveHourHeight() - 2);
   }
   left(placement: GoodCalendarTimedPlacement): number { return placement.column / placement.columns * 100; }
   width(placement: GoodCalendarTimedPlacement): number { return 100 / placement.columns; }

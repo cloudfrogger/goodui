@@ -148,3 +148,62 @@ describe('Calendar hover feedback', () => {
     f.destroy();
   });
 });
+
+describe('Calendar setup bands', () => {
+  const event = (extra = {}) => goodCalendarNormalizeEvent({ id: 'setup', title: 'Workshop',
+    start: new Date(2026, 9, 26, 9), end: new Date(2026, 9, 26, 10), ...extra });
+
+  it('uses occupied bounds for lanes without changing the appointment times', () => {
+    const items = goodCalendarTimedPlacements([
+      event({ setupBeforeMinutes: 15, setupAfterMinutes: 30 }),
+      event({ id: 'next', start: new Date(2026, 9, 26, 10, 15), end: new Date(2026, 9, 26, 11) }),
+    ], new Date(2026, 9, 26));
+    expect(items[0].startMinute).toBe(540);
+    expect(items[0].endMinute).toBe(600);
+    expect(items[0].occupiedStartMinute).toBe(525);
+    expect(items[0].occupiedEndMinute).toBe(630);
+    expect(items.map(item => item.columns)).toEqual([2, 2]);
+    const adjacent = goodCalendarTimedPlacements([event({ setupAfterMinutes: 15 }),
+      event({ id: 'next', start: new Date(2026, 9, 26, 10, 15), end: new Date(2026, 9, 26, 11) })], new Date(2026, 9, 26));
+    expect(adjacent.map(item => item.columns)).toEqual([1, 1]);
+  });
+
+  it('keeps setup visible across midnight even on a day without the appointment body', () => {
+    const early = event({ start: new Date(2026, 9, 27, 0, 10), end: new Date(2026, 9, 27, 1), setupBeforeMinutes: 30 });
+    const before = goodCalendarTimedPlacements([early], new Date(2026, 9, 26))[0];
+    expect([before.occupiedStartMinute, before.startMinute, before.endMinute, before.occupiedEndMinute]).toEqual([1420, 1440, 1440, 1440]);
+    const late = event({ start: new Date(2026, 9, 26, 23), end: new Date(2026, 9, 26, 23, 50), setupAfterMinutes: 30 });
+    const after = goodCalendarTimedPlacements([late], new Date(2026, 9, 27))[0];
+    expect([after.occupiedStartMinute, after.startMinute, after.endMinute, after.occupiedEndMinute]).toEqual([0, 0, 0, 20]);
+  });
+
+  it('validates durations and preserves them when moving and resizing', () => {
+    for (const minutes of [-1, NaN, Infinity, 1441]) expect(() => event({ setupBeforeMinutes: minutes })).toThrow(/setup times/);
+    const source = event({ setupBeforeMinutes: 15, setupAfterMinutes: 30 });
+    expect(goodCalendarMoveEvent(source, new Date(2026, 9, 27, 12)).setupBeforeMinutes).toBe(15);
+    expect(goodCalendarResizeEvent(source, new Date(2026, 9, 26, 11)).setupAfterMinutes).toBe(30);
+    expect(() => event({ allDay: true, start: '2026-10-26', end: '2026-10-27', setupAfterMinutes: 15 })).toThrow(/timed events/);
+  });
+
+  it('renders separate bands only when set and keeps the resize handle at the appointment end', () => {
+    const f = TestBed.createComponent(GoodCalendarComponent);
+    f.componentRef.setInput('view', 'day');
+    f.componentRef.setInput('date', new Date(2026, 9, 26));
+    f.componentRef.setInput('hourHeight', 60);
+    f.componentRef.setInput('events', [event({ setupBeforeMinutes: 15, setupAfterMinutes: 30, marker: 'violet', resizable: true })]);
+    f.detectChanges();
+    const root = f.nativeElement as HTMLElement;
+    expect((root.querySelector('.good-calendar-setup-before') as HTMLElement).style.height).toBe('15px');
+    expect((root.querySelector('.good-calendar-setup-after') as HTMLElement).style.height).toBe('30px');
+    expect((root.querySelector('.good-calendar-timed-event') as HTMLElement).style.top).toBe('15px');
+    expect(root.querySelector('.good-calendar-timed-event')?.getAttribute('aria-label')).toContain('setup before: 15 minutes');
+    expect((root.querySelector('.good-calendar-resize-handle-time') as HTMLElement).style.top).toBe('73px');
+    f.componentRef.setInput('events', [event()]); f.detectChanges();
+    expect(root.querySelectorAll('.good-calendar-buffer').length).toBe(0);
+    f.componentRef.setInput('events', [event({ end: new Date(2026, 9, 26, 9, 5), setupAfterMinutes: 15 })]); f.detectChanges();
+    expect((root.querySelector('.good-calendar-timed-event') as HTMLElement).style.height).toBe('3px');
+    expect((root.querySelector('.good-calendar-timed-event') as HTMLElement).style.paddingBlock).toBe('0px');
+    expect((root.querySelector('.good-calendar-setup-after') as HTMLElement).style.top).toBe('5px');
+    f.destroy();
+  });
+});

@@ -1,0 +1,19 @@
+{
+  "page": "22 Calendars",
+  "angularSelector": "good-calendar",
+  "owner": "goodui.calendar",
+  "eventInputs": {
+    "setupBeforeMinutes": "Optional finite minutes from 0 through 1440, default 0; timed events only.",
+    "setupAfterMinutes": "Optional finite minutes from 0 through 1440, default 0; timed events only."
+  },
+  "visual": {
+    "views": ["week", "day"],
+    "color": "Same marker or semantic tone as the event; lighter surface mix and hatching.",
+    "geometry": "Proportional to duration, clipped at local midnight; occupied bounds determine lanes.",
+    "interaction": "Bands are noninteractive overlays. Appointment movement preserves durations; resizing changes only the appointment end and shifts cleanup."
+  },
+  "penpotVerification": {
+    "status": "pending",
+    "reason": "No plugin instance connected for user token on 2026-11-29. Existing Calendar/event IDs preserved; band composition not yet inspected or published."
+  }
+}

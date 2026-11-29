@@ -46,8 +46,8 @@ export class CalendarPageComponent {
 
   constructor() {
     this.calendar.setEvents([
-      { id: 'planning', title: 'Planning session', start: at(0, 9), end: at(0, 10, 30), marker: 'blue', resizable: true, description: 'Plan the next release.' },
-      { id: 'design', title: 'Design review', start: at(1, 9), end: at(1, 11), marker: 'violet' },
+      { id: 'planning', title: 'Planning session', start: at(0, 9), end: at(0, 10, 30), marker: 'blue', resizable: true, setupBeforeMinutes: 15, setupAfterMinutes: 15, description: 'Plan the next release.' },
+      { id: 'design', title: 'Design review', start: at(1, 9), end: at(1, 11), marker: 'violet', setupBeforeMinutes: 15, setupAfterMinutes: 30 },
       { id: 'research', title: 'Customer research', start: at(1, 9, 30), end: at(1, 10, 30), marker: 'teal' },
       { id: 'standup', title: 'Team standup', start: at(2, 10), end: at(2, 10, 30), marker: 'amber' },
       { id: 'workshop', title: 'Product workshop', start: at(2, 12), end: at(2, 14), marker: 'orange', resizable: true },
@@ -94,6 +94,7 @@ calendar.setEvents([
     start: new Date(2026, 9, 27, 9, 0),
     end: new Date(2026, 9, 27, 10, 0),
     marker: 'violet', resizable: true,
+    setupBeforeMinutes: 15, setupAfterMinutes: 30,
   },
 ]);
 // Registered once with provideGoodUI() in app.config.ts.`;

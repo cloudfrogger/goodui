@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.84",
+  "version": "0.0.85",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -975,6 +975,18 @@
       "usageGuide": "guides/components/input-phone.md",
       "summary": "`good-input-phone` combines a searchable country selector with a native telephone field. It displays a flag and international calling code, and exposes one international value such as `+12025550123`. Use the same value with `[(value)]` or Angular Forms.",
       "penpotCount": 2
+    },
+    {
+      "selector": "good-input-time",
+      "className": "GoodInputTimeComponent",
+      "file": "components/good-input-time.json",
+      "import": {
+        "package": "@cloudfrogger/goodui",
+        "symbol": "GoodInputTimeComponent"
+      },
+      "usageGuide": "guides/components/input-time.md",
+      "summary": "`good-input-time` displays and edits a time in the browser's local time zone while its value remains a UTC ISO timestamp ending in `Z`. It uses the existing Input shell, three sizes, labels, errors, and Angular Forms contracts. The default is a 24-hour clock without seconds.",
+      "penpotCount": 0
     },
     {
       "selector": "good-line-chart",

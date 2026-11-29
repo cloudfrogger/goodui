@@ -1,3 +1,4 @@
+@import "./input-time.css";
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
@@ -23,7 +24,7 @@
 good-app-shell, good-sidebar, good-sidebar-menu-container, good-sidebar-item,
 good-sidebar-submenu-group, good-sidebar-submenu-item, good-app-header, good-header-menu,
 good-header-menu-item, good-header-dropdown-menu, good-header-dropdown-item, good-header-submenu,
-good-header-actions, good-header-themetoggle, good-main-view, good-subnav, good-button, good-action-group, good-action-bar, good-assistant-panel, good-switch, good-checkbox, good-radio-group, good-rating, good-table, good-calendar, good-month-calendar, good-line-chart, good-bar-chart, good-scatter-chart, good-histogram, good-sparkline, good-chart-axis, good-chart-line, good-chart-bar, good-chart-scatter, good-chart-histogram, good-progress, good-timeline, good-timeline-step, good-range-slider, good-signature-pad, good-color-controls, good-color-picker, good-select-font, good-rich-text-editor, good-pdf-preview, good-error-page, good-link, good-card, good-card-header, good-card-footer, good-group, good-form-row, good-expandable, good-code-block, good-modal, good-modal-header, good-modal-footer, good-input, good-textarea, good-number-input, good-pin-input, good-input-phone, good-select, good-select-country, good-listbox, good-tabs, good-tab, good-date-input, good-image-input, good-image-preview, good-dropdown, good-breadcrumbs, good-badge, good-alert, good-notification-host,
+good-header-actions, good-header-themetoggle, good-main-view, good-subnav, good-button, good-action-group, good-action-bar, good-assistant-panel, good-switch, good-checkbox, good-radio-group, good-rating, good-table, good-calendar, good-month-calendar, good-line-chart, good-bar-chart, good-scatter-chart, good-histogram, good-sparkline, good-chart-axis, good-chart-line, good-chart-bar, good-chart-scatter, good-chart-histogram, good-progress, good-timeline, good-timeline-step, good-range-slider, good-signature-pad, good-color-controls, good-color-picker, good-select-font, good-rich-text-editor, good-pdf-preview, good-error-page, good-link, good-card, good-card-header, good-card-footer, good-group, good-form-row, good-expandable, good-code-block, good-modal, good-modal-header, good-modal-footer, good-input, good-input-time, good-textarea, good-number-input, good-pin-input, good-input-phone, good-select, good-select-country, good-listbox, good-tabs, good-tab, good-date-input, good-image-input, good-image-preview, good-dropdown, good-breadcrumbs, good-badge, good-alert, good-notification-host,
 good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3, good-heading-4, good-heading-5, good-heading-6, good-heading-7, good-summary, good-section, good-prose, good-detail-list, good-columns, good-column, good-paragraph, good-citation, good-separator, good-inline-image, good-form-field, good-field-label, good-hint, good-error-text { box-sizing: border-box; }
 
 :where(h1, h2, h3, h4, h5, h6, [role="heading"][aria-level="7"]) { margin: 0; min-width: 0; font-family: var(--good-typography-font-family), ui-sans-serif, system-ui, sans-serif; color: var(--good-typography-heading-color); line-height: 1.25; overflow-wrap: break-word; }
@@ -234,6 +235,8 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
   .good-modal-dialog:is([data-size], [data-presentation]) { width: calc(100vw - 2 * var(--good-modal-mobile-margin)); max-width: none; height: calc(100dvh - 2 * var(--good-modal-mobile-margin)); max-height: none; overflow: hidden; }
   .good-modal-dialog .good-modal-panel, .good-modal-dialog[data-scroll="body"] .good-modal-panel { height: 100%; max-height: none; }
   .good-modal-body { overflow-y: auto; }
+  .good-modal-dialog[data-presentation="dialog"][data-mobile-presentation="dialog"] { height: fit-content; max-height: calc(100dvh - 2 * var(--good-modal-mobile-margin)); }
+  .good-modal-dialog[data-presentation="dialog"][data-mobile-presentation="dialog"] .good-modal-panel { height: auto; max-height: calc(100dvh - 2 * var(--good-modal-mobile-margin) - 2px); }
 }
 
 .good-code-block { display: block; min-width: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
