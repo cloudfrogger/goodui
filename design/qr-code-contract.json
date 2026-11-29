@@ -133,7 +133,7 @@
     "transparent": false,
     "moduleShape": "square"
   },
-  "runtime": "Payload, colors, correction, margin and exact size are runtime values. Published sizes are examples, not a closed enum; the dense composition uses 960 px. appearance=auto chooses normal/inverse from GoodUI data-theme. Empty/error and icon loading are runtime states.",
+  "runtime": "Payload, colors, correction, margin and exact size are runtime values. Published sizes are examples, not a closed enum; the dense composition uses 960 px. appearance=auto chooses normal/inverse from GoodUI data-theme. Empty/error and icon loading are runtime states. Any opaque #RGB/#RRGGBB foreground/background is accepted, without a brightness or contrast rendering gate; default appearance preserves the chosen brand module color in both themes.",
   "rendering": "Normal appearance retains fixed black-on-white defaults. inverse swaps the base foreground/background; auto swaps only in Dark Mode. CSS changes polarity without re-encoding or filtering the image. Four quiet modules remain outside the symbol. Empty/error UI uses shared semantic tokens.",
   "dependency": {
     "package": "uqr",

@@ -17,12 +17,6 @@ function hex(value: string): string | null {
   if (/^#[\da-f]{3}$/i.test(color)) return '#' + [...color.slice(1)].map(c => c + c).join('').toLowerCase();
   return null;
 }
-function luminance(color: string): number {
-  const channels = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255)
-    .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-}
-
 /** Local matrix encoding and SVG rendering; optional icons use native SVG images. */
 @Component({
   selector: 'good-qr-code', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,7 +57,7 @@ export class GoodQrCodeComponent {
   readonly iconScale = input(0.18);
   /** Quiet zone in modules, with a minimum of four. */
   readonly margin = input(4);
-  /** Opaque #RGB or #RRGGBB. Keep dark modules on a light background. */
+  /** Module color as opaque #RGB or #RRGGBB; any hue or brightness is allowed. */
   readonly foreground = input('#000000');
   readonly background = input('#ffffff');
   readonly ariaLabel = input('QR code');
@@ -94,8 +88,7 @@ export class GoodQrCodeComponent {
     if (encoded.error || !encoded.qr) return encoded.error;
     const { foreground, background } = this.palette();
     if (!foreground || !background) return 'QR colors must be opaque hex colors (#RGB or #RRGGBB).';
-    const dark = luminance(foreground), light = luminance(background);
-    return light > dark && (light + 0.05) / (dark + 0.05) >= 4.5 ? '' : 'Use dark QR modules on a light background with at least 4.5:1 contrast.';
+    return '';
   });
   protected readonly symbol = computed(() => this.errorMessage() ? null : this.encoding().qr);
   protected readonly extent = computed(() => (this.symbol()?.size ?? 0) + this.quietZone() * 2);

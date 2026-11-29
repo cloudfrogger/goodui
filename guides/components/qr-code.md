@@ -20,7 +20,7 @@ Defaults are 192 px, error correction M, a four-module quiet zone, and opaque bl
   [transparent]="true" moduleShape="circle" />
 ```
 
-`transparent` removes the SVG paper rectangle. Empty cells and the four-module quiet zone have real transparency, allowing the underlying app surface to show through; no opaque tile is added. Normal appearance still uses the dark base foreground, inverse uses the light base background for modules, and `auto` follows GoodUI Dark Mode. The base palette is validated as before, but the component cannot validate the surface behind a transparent SVG. Use a plain, contrasting surface and keep content out of the quiet zone. [DENSO describes the required clear margin](https://www.qrcode.com/en/howto/code.html/index.html).
+`transparent` removes the SVG paper rectangle. Empty cells and the four-module quiet zone have real transparency, allowing the underlying app surface to show through; no opaque tile is added. Normal appearance uses foreground, inverse uses background for modules, and `auto` follows GoodUI Dark Mode. Colors are checked for opaque hex syntax only; the component cannot validate the surface behind a transparent SVG. Use a plain, contrasting surface and keep content out of the quiet zone. [DENSO describes the required clear margin](https://www.qrcode.com/en/howto/code.html/index.html).
 
 `moduleShape="circle"` draws circular data points at 90% of a module's width, with smooth SVG curves. All function patterns retain their square geometry, including finder, separator, timing, alignment, format and version patterns. It composes with transparency, inverse/auto appearance and the center icon. The default remains `square`. This changes module artwork; it does not crop the symbol into an outer circle or generate an app-specific proprietary code.
 
@@ -36,9 +36,18 @@ The homepage includes a **960 px** preferred-size symbol containing **2,183 UTF-
 
 The preferred size still shrinks to the available width. At 960 px this example has about 5.3 CSS pixels per module including its margin; a narrow mobile preview is much denser and may not decode. Treat that thumbnail as a layout preview and use the full-size SVG or a large display for reading. Display or print dense content large enough for the actual reader, and verify the final size. Correction M provides more payload capacity than H. Keep structured payload construction in application code. For maximum geometric clarity the dense example uses square modules; try circle styling separately with the intended readers.
 
+## Brand colors
+
+```html
+<good-qr-code [value]="shareUrl" foreground="#008577"
+  [transparent]="true" moduleShape="circle" />
+```
+
+`foreground` and `background` accept any opaque #RGB or #RRGGBB, including bright colors. Default appearance keeps the chosen module color in both themes. Transparent output omits paper; it does not change foreground. Use GoodUI ColorPicker to let people choose colors, as shown on the homepage. Contrast and polarity do not block rendering; verify the code against its actual surface and target readers.
+
 ## Inverse appearance and automatic Dark Mode
 
-Use `appearance="inverse"` for light modules on a dark background, or `appearance="auto"` to select that treatment only in GoodUI Dark Mode. Both swap the normal `foreground` and `background`; supply those base colors as dark-on-light even for inverse output. `auto` follows GoodUI's `data-theme="dark"` ancestor and remains normal without that theme state. The default `appearance="default"` is unchanged. The SVG quiet zone changes with the paper color; no CSS filter is applied to the icon.
+Use `appearance="inverse"` for light modules on a dark background, or `appearance="auto"` to select that treatment only in GoodUI Dark Mode. Both swap `foreground` and `background`; use `appearance="default"` to keep your exact brand color in both themes. `auto` follows GoodUI's `data-theme="dark"` ancestor and remains normal without that theme state. The default `appearance="default"` is unchanged. The SVG quiet zone changes with the paper color; no CSS filter is applied to the icon.
 
 ```html
 <good-qr-code [value]="shareUrl" appearance="inverse" />
@@ -82,8 +91,8 @@ Inverse codes depend on reader support. Logos consume part of the correction bud
 | `iconSrc` | `''` | Optional SVG/image asset URL or image data URL; not raw SVG markup. |
 | `iconScale` | `0.18` | Fraction of the data width reserved for the icon, normalized to 0.08–0.20 and aligned to modules. |
 | `margin` | `4` | Quiet zone in modules, normalized to an integer between 4 and 32; nonfinite values use 4. |
-| `foreground` | `#000000` | Dark module color, opaque `#RGB` or `#RRGGBB`. |
-| `background` | `#ffffff` | Light symbol and quiet-zone color, opaque `#RGB` or `#RRGGBB`. |
+| `foreground` | `#000000` | Module color of any hue or brightness, opaque `#RGB` or `#RRGGBB`. |
+| `background` | `#ffffff` | Paper and quiet-zone color of any hue or brightness, opaque `#RGB` or `#RRGGBB`. |
 | `ariaLabel` | `QR code` | Accessible image name; describe the purpose without exposing a pairing secret. |
 
 `encodingError` emits a readable message when the content, correction level, or colors cannot produce a supported symbol. `errorMessage()` exposes the current error and returns an empty string after recovery. An empty value is not an error. Invalid or oversized content and invalid colors remove the previous symbol and display a local alert instead of throwing or leaving stale content. Messages never include the supplied payload. Invalid runtime correction values are rejected. The encoder supports standard QR versions 1–40, not Micro QR.
@@ -92,7 +101,7 @@ Inverse codes depend on reader support. Logos consume part of the correction bud
 
 Put a QR code in a Card, Group, Modal, or confirmation/detail view near the resource it represents. For a public web link, offer a normal GoodUI Link with the same destination so scanning is optional. Keep payload generation and any URL, Wi-Fi, contact, payment, or pairing protocol in application code. This is a display component, not a scanner or a clickable link. It encodes locally and does not verify destinations; optional icon assets load through the browser.
 
-Keep the quiet zone unobstructed. Use the appearance and icon inputs for inverse or branded symbols; do not add an application overlay, CSS inversion filter, rounded modules, gradients, or clipping. Custom colors must be opaque hex with a lighter base background and at least 4.5:1 luminance contrast; this guard does not guarantee scanner performance. Longer text and higher correction need larger output. Test the rendered/printed symbol with target devices; browser decoding is not a physical-device or print test. Prefer short URLs when appropriate. Always provide useful nearby text and an alternative action.
+Keep the quiet zone unobstructed. Use the appearance and icon inputs for inverse or branded symbols; do not add an application overlay, CSS inversion filter, rounded modules, gradients, or clipping. Set `foreground` to your brand color and `background` to your paper color using opaque #RGB or #RRGGBB. Any hue or brightness is accepted; contrast and polarity do not block rendering. Prefer strong contrast on the actual surface and verify target readers. With `transparent=true`, background paint is omitted; default appearance preserves foreground in both themes. Longer text and higher correction need larger output. Test the rendered/printed symbol with target devices; browser decoding is not a physical-device or print test. Prefer short URLs when appropriate. Always provide useful nearby text and an alternative action.
 
 ## Implementation and dependencies
 

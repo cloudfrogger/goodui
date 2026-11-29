@@ -15,14 +15,22 @@
       <good-select label="Error correction" [showLabel]="true" [options]="correctionOptions" [value]="showIcon() ? 'H' : correction()" [disabled]="showIcon()" (valueChange)="setCorrection($event)" />
       <good-select label="Appearance" [showLabel]="true" [options]="appearanceOptions" [value]="appearance()" (valueChange)="setAppearance($event)" />
       <good-select label="Module shape" [showLabel]="true" [options]="shapeOptions" [value]="moduleShape()" (valueChange)="setModuleShape($event)" />
+      <good-form-field>
+        <good-field-label>Module color</good-field-label>
+        <good-color-picker label="Module color" [(value)]="foreground" />
+      </good-form-field>
+      <good-form-field>
+        <good-field-label>Background color</good-field-label>
+        <good-color-picker label="Background color" [(value)]="background" />
+      </good-form-field>
       <good-switch label="Transparent background" [showLabel]="true" [(checked)]="transparent" />
       <good-switch label="Center SVG icon" [showLabel]="true" [(checked)]="showIcon" />
-      <good-qr-code [value]="value()" [size]="size()" [errorCorrection]="correction()" [appearance]="appearance()" [transparent]="transparent()" [moduleShape]="moduleShape()" [iconSrc]="showIcon() ? '/icons/qr-mark.svg' : ''" ariaLabel="QR preview for the entered content" />
+      <good-qr-code [value]="value()" [foreground]="foreground()" [background]="background()" [size]="size()" [errorCorrection]="correction()" [appearance]="appearance()" [transparent]="transparent()" [moduleShape]="moduleShape()" [iconSrc]="showIcon() ? '/icons/qr-mark.svg' : ''" ariaLabel="QR preview for the entered content" />
       <good-paragraph>Content stays on this device. Empty content shows an empty state; oversized content shows a local error. Higher correction can need more space. Keep pairing values out of image labels and surrounding source examples.</good-paragraph>
     </good-group>
     <good-group title="Transparent background and circular data points" appearance="contrast">
-      <good-qr-code value="https://example.com/scan" appearance="auto" [transparent]="true" moduleShape="circle" [size]="256" ariaLabel="Scan the circular-point example" />
-      <good-paragraph>Transparent removes the painted background, including the quiet zone, so the app surface shows through. Keep that surface plain and contrasting. Auto appearance uses dark modules in Light Mode and light modules in Dark Mode.</good-paragraph>
+      <good-qr-code value="https://example.com/scan" foreground="#008577" [transparent]="true" moduleShape="circle" [size]="256" ariaLabel="Scan the circular-point example" />
+      <good-paragraph>Transparent removes the painted background, including the quiet zone, so the app surface shows through. Keep that surface plain and contrasting. This example keeps its teal brand color in both themes. Use foreground with default appearance to preserve your exact color; auto swaps foreground and background in Dark Mode.</good-paragraph>
       <good-paragraph>Circle changes data modules into round points while keeping every function pattern square. The overall symbol and its four-module quiet zone remain square; this does not generate a proprietary app-specific circular code.</good-paragraph>
       <good-code-block [code]="transparentCode" language="html" />
     </good-group>
@@ -43,7 +51,7 @@
     <good-group title="Custom size, correction, quiet zone, and colors" appearance="plain">
       <good-qr-code value="https://example.com/scan" [size]="256" errorCorrection="Q" [margin]="6"
         foreground="#123f7a" background="#ffffff" ariaLabel="Scan to open the example resource" />
-      <good-paragraph>Colors accept opaque #RGB or #RRGGBB values, with a lighter background and at least 4.5:1 contrast. The background includes the quiet zone. These inputs define the normal palette; inverse and automatic Dark Mode swap the two colors.</good-paragraph>
+      <good-paragraph>Choose any opaque #RGB or #RRGGBB color, including your brand color. Brightness and contrast do not block rendering. The background includes the quiet zone. Default appearance preserves your chosen module color in both themes; inverse and automatic Dark Mode swap the two colors. Use strong contrast against the actual surface and verify the final code with target readers.</good-paragraph>
       <good-code-block [code]="configuredCode" language="html" />
       <good-code-block [code]="configuredTs" language="typescript" />
     </good-group>

@@ -68,10 +68,19 @@ describe('GoodQrCodeComponent', () => {
     fixture.componentRef.setInput('value', 'Recovered'); fixture.detectChanges();
     expect(fixture.componentInstance.errorMessage()).toBe(''); expect(decode(host)).toBe('Recovered');
   });
-  it.each([['#fff', '#000'], ['#aaa', '#fff'], ['transparent', '#fff'], ['url(https://example.com)', '#fff']])('rejects unsafe or unreadable colors %s / %s', (foreground, background) => {
+  it.each([['transparent', '#fff'], ['url(https://example.com)', '#fff']])('rejects unsupported colors %s / %s', (foreground, background) => {
     const { fixture, host } = mount(); fixture.componentRef.setInput('foreground', foreground); fixture.componentRef.setInput('background', background); fixture.detectChanges();
     expect(host.querySelector('svg')).toBeNull(); expect(fixture.componentInstance.errorMessage()).not.toBe('');
     fixture.componentRef.setInput('foreground', '#123f7a'); fixture.componentRef.setInput('background', '#fff'); fixture.detectChanges(); expect(decode(host)).toBe('https://example.com/scan');
+  });
+  it.each(['#ffcc00', '#00aa88', '#fff', '#123f7a'])('accepts custom module color %s without enforcing brightness or contrast', foreground => {
+    const { fixture, host } = mount();
+    fixture.componentRef.setInput('foreground', foreground);
+    fixture.componentRef.setInput('transparent', true); fixture.detectChanges();
+    expect(fixture.componentInstance.errorMessage()).toBe('');
+    expect(host.querySelector('svg')).not.toBeNull();
+    expect(host.querySelector('.good-qr-code-paper')).toBeNull();
+    expect(host.querySelector('path')!.getAttribute('fill')).toBe(foreground === '#fff' ? '#ffffff' : foreground);
   });
   it('rejects invalid runtime correction without throwing or leaking the content', () => {
     const { fixture, host } = mount('not-public');fixture.componentRef.setInput('errorCorrection', 'invalid');fixture.detectChanges();

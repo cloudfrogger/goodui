@@ -1,18 +1,20 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
+import { GoodFieldLabelComponent, GoodFormFieldComponent, GoodColorPickerComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
   GoodLinkComponent, GoodMainViewComponent, GoodParagraphComponent, GoodQrCodeComponent,
   GoodRangeSliderComponent, GoodSectionComponent, GoodSelectComponent, GoodSelectValue,
   GoodSummaryComponent, GoodSwitchComponent, type GoodQrAppearance, type GoodQrModuleShape, type GoodQrErrorCorrection, type GoodSelectOption } from '@cloudfrogger/goodui';
 import { qrLargePayload } from './qr-code-large-example.generated';
 
 @Component({ selector: 'showcase-qr-code-page', standalone: true,
-  imports: [GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
+  imports: [GoodFieldLabelComponent, GoodFormFieldComponent, GoodColorPickerComponent, GoodCodeBlockComponent, GoodGroupComponent, GoodHeading1Component, GoodInputComponent,
     GoodLinkComponent, GoodMainViewComponent, GoodParagraphComponent, GoodQrCodeComponent,
     GoodRangeSliderComponent, GoodSectionComponent, GoodSelectComponent, GoodSummaryComponent, GoodSwitchComponent],
   changeDetection: ChangeDetectionStrategy.OnPush, templateUrl: './qr-code-page.html' })
 export class QrCodePageComponent {
   readonly value = signal('https://example.com/scan');
   readonly size = signal(192);
+  readonly foreground = signal('#000000');
+  readonly background = signal('#ffffff');
   readonly appearance = signal<GoodQrAppearance>('default');
   readonly showIcon = signal(false);
   readonly transparent = signal(false);
@@ -27,7 +29,7 @@ export class QrCodePageComponent {
   errorCorrection="M" appearance="auto" [transparent]="true"
   ariaLabel="Sample inventory manifest" />`;
   readonly largeSource = `readonly largePayload = JSON.stringify(${JSON.stringify(JSON.parse(this.largePayload), null, 2)});`;
-  readonly transparentCode = `<good-qr-code [value]="shareUrl" appearance="auto"
+  readonly transparentCode = `<good-qr-code [value]="shareUrl" foreground="#008577"
   [transparent]="true" moduleShape="circle" />`;
   readonly appearanceOptions: readonly GoodSelectOption[] = ['default', 'inverse', 'auto'].map(value => ({ value, label: value }));
   setAppearance(value: GoodSelectValue): void {

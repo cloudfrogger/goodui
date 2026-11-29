@@ -35,6 +35,6 @@ Use `good-pdf-preview` for filled PDF workspaces. Continuous pages are the defau
 
 For a scannable text/link handoff, use `good-qr-code` / `GoodQrCodeComponent` in a Group, Card, Modal, or detail view. Supply `value`; defaults handle size, correction and quiet zone. Keep a public link alternative nearby, encode protocol-specific content in the application, and read `guides/components/qr-code.md` and `ai/examples/qr-code.ts` / `.html`.
 
-QR display supports `appearance="inverse"` or theme-following `auto`, and an SVG/image `iconSrc` in the center. Keep normal foreground/background inputs dark-on-light; appearance swaps them. Icons use correction H and preserve QR function modules. See the QR guide for `iconScale`, native-image loading and scan verification.
+QR display supports `appearance="inverse"` or theme-following `auto`, and an SVG/image `iconSrc` in the center. Use `foreground` and `background` for any opaque hex colors; default appearance preserves the chosen brand color in both themes, while inverse/auto swap them. Icons use correction H and preserve QR function modules. See the QR guide for `iconScale`, native-image loading and scan verification.
 
 For a QR code without a painted tile, use `good-qr-code [transparent]="true" appearance="auto"` on a plain app surface. `moduleShape="circle"` supplies circular data modules. The QR guide and homepage include a 960 px dense JSON example; payload and layout remain application-owned.
