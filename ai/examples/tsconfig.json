@@ -31,6 +31,7 @@
     "table-groups.ts",
     "main-view-layout.ts",
     "pdf-reader.ts",
-    "qr-code.ts"
+    "qr-code.ts",
+    "tab-layout.ts"
   ]
 }

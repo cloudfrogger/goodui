@@ -11,6 +11,13 @@ import { GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, Goo
   <good-heading-1>Tabs</good-heading-1>
   <good-summary>Switch between related panels without leaving the page</good-summary>
       <good-paragraph>For bounded workspaces, opt into fillHeight so the tab row stays visible above the active filled content. appearance="underline" removes the filled active surface while retaining keyboard navigation and overflow controls.</good-paragraph>
+      <good-paragraph>Choose layout on each good-tab: fill keeps tables edge-to-edge, fillpadded adds a compact 16 px inset around a filled workspace, and page gives forms and details the same inset with natural-height content. The panel scrolls internally when Tabs uses fillHeight. Existing tabs default to fill.</good-paragraph>
+      <good-tabs ariaLabel="Panel layout examples">
+        <good-tab value="fill" label="Fill" layout="fill"><good-paragraph>An edge-to-edge panel for components with their own spacing.</good-paragraph></good-tab>
+        <good-tab value="padded" label="Fill padded" layout="fillpadded"><good-paragraph>A compact inset on every side, also on mobile.</good-paragraph></good-tab>
+        <good-tab value="page" label="Page" layout="page"><good-paragraph>Details and form controls retain their natural height.</good-paragraph></good-tab>
+      </good-tabs>
+      <good-code-block [code]="layoutCode" language="html" title="Choose layout per panel" />
       <section class="showcase-section">
         <div class="showcase-section-heading">
           <h2>Start with two panels</h2>
@@ -92,6 +99,19 @@ export class TabsPageComponent {
   onTabActivated(event: GoodTabActivation): void {
     this.lastActivation.set(`${event.id} (${event.source})`);
   }
+
+  readonly layoutCode = `<good-tabs [fillHeight]="true" appearance="underline" ariaLabel="Record sections">
+  <good-tab value="activity" label="Activity" layout="fill">
+    <good-table label="Activity" [data]="entries" [columns]="columns" [fillHeight]="true" />
+  </good-tab>
+  <good-tab value="documents" label="Documents" layout="fillpadded">
+    <good-input label="Attach documents" [showLabel]="true" type="file" />
+    <good-table label="Documents" [data]="documents" [columns]="documentColumns" [fillHeight]="true" />
+  </good-tab>
+  <good-tab value="details" label="Details" layout="page">
+    <good-paragraph>Natural-height details go here.</good-paragraph>
+  </good-tab>
+</good-tabs>`;
 
   readonly basicCode = `<good-tabs ariaLabel="Profile tabs">
   <good-tab value="profile" label="Profile">Profile details</good-tab>

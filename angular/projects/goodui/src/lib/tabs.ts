@@ -9,6 +9,8 @@ import { GoodButtonIcon } from './models';
 let nextTabId = 0;
 let nextTabsId = 0;
 
+export type GoodTabLayout = 'fill' | 'fillpadded' | 'page';
+
 export interface GoodTabActivation {
   id: string;
   previousId: string | null;
@@ -23,6 +25,7 @@ export interface GoodTabActivation {
   host: {
     class: 'good-tab-panel',
     role: 'tabpanel',
+    '[attr.data-layout]': 'layout()',
     '[attr.id]': 'panelDomId',
     '[attr.aria-labelledby]': 'tabDomId',
     '[attr.hidden]': 'isActive() ? null : ""',
@@ -33,6 +36,8 @@ export class GoodTabComponent {
   private readonly owner = inject(forwardRef(() => GoodTabsComponent), { optional: true });
   readonly value = input('');
   readonly label = input('');
+  /** Panel spacing and flow; fill preserves the original edge-to-edge layout. */
+  readonly layout = input<GoodTabLayout>('fill');
   readonly icon = input<GoodButtonIcon>();
   readonly badge = input<string | number | null>(null);
   readonly badgeColor = input<GoodBadgeColor>('primary');

@@ -1,0 +1,15 @@
+<good-main-view layout="fillpadded">
+  <good-tabs [fillHeight]="true" appearance="underline" ariaLabel="Workspace sections">
+    <good-tab value="records" label="Records" layout="fill">
+      <good-table label="Records" [data]="rows" [columns]="columns" [fillHeight]="true" />
+    </good-tab>
+    <good-tab value="documents" label="Documents" layout="fillpadded">
+      <good-input label="Attach documents" [showLabel]="true" type="file" />
+      <good-table label="Documents" [data]="rows" [columns]="columns" [fillHeight]="true" />
+    </good-tab>
+    <good-tab value="details" label="Details" layout="page">
+      <good-paragraph>Details retain natural height and scroll inside a bounded panel.</good-paragraph>
+      <good-input label="Display name" [showLabel]="true" />
+    </good-tab>
+  </good-tabs>
+</good-main-view>

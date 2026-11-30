@@ -2,18 +2,74 @@
   "page": "29 Tabs",
   "pageId": "9ec30947-b9fa-809b-8008-deeca4caaf1e",
   "families": [
-    { "name": "goodui.tabs.default", "id": "9ec30947-b9fa-809b-8008-deecf3c88ff5", "selector": "good-tabs", "state": "default" },
-    { "name": "goodui.tabs.icons-badges", "id": "9ec30947-b9fa-809b-8008-deed077cf1a7", "selector": "good-tabs", "state": "icons-badges" },
-    { "name": "goodui.tabs.overflow", "id": "9ec30947-b9fa-809b-8008-deed1a56fcd6", "selector": "good-tabs", "state": "overflow" },
-    { "name": "goodui.tab", "id": "9ec30947-b9fa-809b-8008-deed26bb3746", "selector": "good-tab", "state": null }
+    {
+      "name": "goodui.tabs.default",
+      "id": "9ec30947-b9fa-809b-8008-deecf3c88ff5",
+      "selector": "good-tabs",
+      "state": "default"
+    },
+    {
+      "name": "goodui.tabs.icons-badges",
+      "id": "9ec30947-b9fa-809b-8008-deed077cf1a7",
+      "selector": "good-tabs",
+      "state": "icons-badges"
+    },
+    {
+      "name": "goodui.tabs.overflow",
+      "id": "9ec30947-b9fa-809b-8008-deed1a56fcd6",
+      "selector": "good-tabs",
+      "state": "overflow"
+    },
+    {
+      "name": "goodui.tab",
+      "id": "9ec30947-b9fa-809b-8008-deed26bb3746",
+      "selector": "good-tab",
+      "state": null
+    },
+    {
+      "name": "goodui.tab.fillpadded",
+      "id": "0ed5326d-0eac-802a-8009-06f0dd1dfb9d",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-06f0dcdc6e7a",
+      "selector": "good-tab",
+      "state": "fillpadded"
+    },
+    {
+      "name": "goodui.tab.page",
+      "id": "0ed5326d-0eac-802a-8009-06f0dd45bcb6",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-06f0dd1f85d5",
+      "selector": "good-tab",
+      "state": "page"
+    }
   ],
   "runtime": {
     "initialSelection": "The first enabled tab, unless a good-tab is marked selected or activeId is supplied",
     "selection": "activeId is a two-way model; tabActivated reports pointer and keyboard selection",
-    "content": "Each good-tab projects its own panel content without a panel frame or inner padding; a divider below the content marks the end of the tab set",
+    "content": "Default layout=fill preserves the original frameless panel without padding. Each good-tab independently accepts fill, fillpadded or page.",
     "overflow": "Header arrows appear only when tabs do not fit; mouse dragging and touch swiping also scroll the tab row without activating a tab",
-    "optionalContent": ["icon", "badge", "badgeColor"],
-    "accessibility": "Tablist, tab, and tabpanel roles with ARIA relationships and arrow-key navigation"
+    "optionalContent": [
+      "icon",
+      "badge",
+      "badgeColor"
+    ],
+    "accessibility": "Tablist, tab, and tabpanel roles with ARIA relationships and arrow-key navigation",
+    "layouts": {
+      "fill": "Default, no inset; preserves existing behavior",
+      "fillpadded": "space.4 (16 px) inset on all sides at every width; filled children take remaining height and fixed controls retain height",
+      "page": "space.4 inset; children retain natural height; bounded panel owns scrolling"
+    },
+    "height": "Tabs fillHeight bounds the set independently of panel layout; unbounded panels grow naturally. Projected controls remain mounted across selection and layout changes."
   },
-  "visualTokens": ["color.border", "color.selected", "color.accent", "color.text", "color.muted", "radius.item"]
+  "visualTokens": [
+    "color.border",
+    "color.selected",
+    "color.accent",
+    "color.text",
+    "color.muted",
+    "radius.item",
+    "space.4"
+  ],
+  "verification": {
+    "penpot": "Published linked Table and DetailList panel compositions; space.4 padding bindings, inset geometry and both theme bindings inspected. Native PNG exports previously time out and generated SVG omits text, so full exported visual parity remains unverified.",
+    "runtime": "Seven Tabs tests pass, including retained drafts across layout/selection changes. Twenty Firefox/Chromium cases cover five desktop/mobile viewport sizes in both themes: document bounds, 16 px insets, remaining-height document Table, retained file selection and reachable detail editing. Desktop/mobile screenshots inspected."
+  }
 }

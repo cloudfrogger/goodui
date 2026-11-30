@@ -340,6 +340,7 @@
       "ai/examples/edit-form.html",
       "ai/examples/email-input.html",
       "ai/examples/login.html",
+      "ai/examples/tab-layout.html",
       "ai/examples/time-input.html"
     ]
   },

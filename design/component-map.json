@@ -2619,6 +2619,22 @@
       "kind": "component",
       "state": "record-mobile",
       "runtimeContract": "design/mobile-workspace-contract.json"
+    },
+    {
+      "penpotName": "goodui.tab.fillpadded",
+      "penpotId": "0ed5326d-0eac-802a-8009-06f0dd1dfb9d",
+      "angularSelector": "good-tab",
+      "kind": "component",
+      "state": "fillpadded",
+      "runtimeContract": "design/tabs-contract.json"
+    },
+    {
+      "penpotName": "goodui.tab.page",
+      "penpotId": "0ed5326d-0eac-802a-8009-06f0dd45bcb6",
+      "angularSelector": "good-tab",
+      "kind": "component",
+      "state": "page",
+      "runtimeContract": "design/tabs-contract.json"
     }
   ],
   "variantManifests": [

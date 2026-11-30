@@ -140,6 +140,7 @@
       "ai/examples/main-view-layout.html",
       "ai/examples/pdf-reader.html",
       "ai/examples/settings.html",
+      "ai/examples/tab-layout.html",
       "ai/examples/table-view.html",
       "ai/examples/table-workspace.html"
     ]

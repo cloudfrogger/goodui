@@ -31,7 +31,8 @@
       "ai/examples/email-input.html",
       "ai/examples/login.html",
       "ai/examples/select-filter.html",
-      "ai/examples/settings.html"
+      "ai/examples/settings.html",
+      "ai/examples/tab-layout.html"
     ]
   },
   "penpot": [

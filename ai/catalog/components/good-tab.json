@@ -28,6 +28,19 @@
       "kind": "input"
     },
     {
+      "name": "layout",
+      "type": "GoodTabLayout",
+      "required": false,
+      "default": "fill",
+      "allowedValues": [
+        "page",
+        "fill",
+        "fillpadded"
+      ],
+      "source": "angular/projects/goodui/src/lib/tabs.ts",
+      "kind": "input"
+    },
+    {
       "name": "icon",
       "type": "GoodButtonIcon",
       "required": false,
@@ -85,6 +98,11 @@
   ],
   "outputs": [],
   "variants": {
+    "layout": [
+      "page",
+      "fill",
+      "fillpadded"
+    ],
     "badgeColor": [
       "secondary",
       "destructive",
@@ -108,8 +126,9 @@
   },
   "usageGuide": "guides/components/tabs.md",
   "usage": {
-    "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip.",
+    "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content.",
     "examples": [
+      "ai/examples/tab-layout.html",
       "ai/examples/table-groups.html",
       "ai/examples/table-view.html",
       "ai/examples/table-workspace.html"
@@ -121,6 +140,20 @@
       "penpotId": "9ec30947-b9fa-809b-8008-deed26bb3746",
       "kind": "component",
       "state": null,
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.tab.fillpadded",
+      "penpotId": "0ed5326d-0eac-802a-8009-06f0dd1dfb9d",
+      "kind": "component",
+      "state": "fillpadded",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.tab.page",
+      "penpotId": "0ed5326d-0eac-802a-8009-06f0dd45bcb6",
+      "kind": "component",
+      "state": "page",
       "owner": null
     }
   ],

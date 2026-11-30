@@ -999,6 +999,12 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 .good-tabs-content { min-width: 0; margin-top: 16px; }
 .good-tabs-content::after { content: ''; display: block; margin-top: 24px; border-bottom: 1px solid var(--good-border); }
 .good-tab-panel { display: flex; flex-direction: column; gap: var(--good-space-3); min-width: 0; outline: none; }
+/* Panel insets are smaller than page insets to preserve usable nested workspace width. */
+.good-tab-panel:is([data-layout="fillpadded"], [data-layout="page"]) { padding: var(--good-space-4); }
+.good-tab-panel:is([data-layout="fillpadded"], [data-layout="page"]) > * { min-width: 0; }
+.good-tab-panel[data-layout="page"] > * { flex: none; }
+.good-tab-panel[data-layout="fillpadded"] > [data-fill-height="true"] { flex: 1; min-height: 0; }
+.good-tab-panel[data-layout="fillpadded"] > :not([data-fill-height="true"]) { flex-shrink: 0; }
 .good-tab-panel[hidden] { display: none; }
 .good-tab-panel:focus-visible { outline: 2px solid var(--good-accent); outline-offset: 4px; border-radius: var(--good-radius-item); }
 .good-input-phone { display: block; width: 100%; min-width: 0; font-family: var(--good-typography-font-family), ui-sans-serif, system-ui, sans-serif; color: var(--good-phone-foreground); }

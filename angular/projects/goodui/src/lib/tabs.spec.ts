@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { LucideBell } from '@lucide/angular';
 import { describe, expect, it, vi } from 'vitest';
-import { GoodTabActivation, GoodTabComponent, GoodTabsComponent } from './tabs';
+import { GoodTabActivation, GoodTabLayout, GoodTabComponent, GoodTabsComponent } from './tabs';
 
 @Component({
   standalone: true,
@@ -40,7 +40,35 @@ class DynamicHost {
   readonly sections = [{ id: 'one', label: 'One' }, { id: 'two', label: 'Two' }];
 }
 
+@Component({
+  standalone: true, imports: [GoodTabsComponent, GoodTabComponent],
+  template: `<good-tabs [(activeId)]="activeId"><good-tab value="form" label="Form" [layout]="layout()"><input aria-label="Draft" /></good-tab><good-tab value="other" label="Other">Other</good-tab></good-tabs>`,
+})
+class LayoutHost {
+  readonly activeId = signal<string | null>('form');
+  readonly layout = signal<GoodTabLayout>('fill');
+}
+
 describe('GoodTabsComponent', () => {
+  it('preserves projected form state across layout and tab changes', () => {
+    const fixture = TestBed.configureTestingModule({ imports: [LayoutHost] }).createComponent(LayoutHost);
+    fixture.detectChanges();
+    const panel = fixture.nativeElement.querySelector('good-tab');
+    const input = panel.querySelector('input');
+    input.value = 'Unsaved draft';
+    expect(panel.getAttribute('data-layout')).toBe('fill');
+    fixture.componentInstance.layout.set('fillpadded');
+    fixture.componentInstance.activeId.set('other');
+    fixture.detectChanges();
+    expect(panel.hasAttribute('hidden')).toBe(true);
+    fixture.componentInstance.layout.set('page');
+    fixture.componentInstance.activeId.set('form');
+    fixture.detectChanges();
+    expect(panel.getAttribute('data-layout')).toBe('page');
+    expect(panel.querySelector('input')).toBe(input);
+    expect(input.value).toBe('Unsaved draft');
+    expect(panel.hasAttribute('hidden')).toBe(false);
+  });
   it('defaults to the first enabled tab', () => {
     const defaultFixture = TestBed.configureTestingModule({ imports: [DefaultHost] }).createComponent(DefaultHost);
     defaultFixture.detectChanges();

@@ -3,7 +3,7 @@
     <good-button goodMainViewBack [icon]="backIcon" [iconOnly]="true" size="small" variant="ghost" ariaLabel="All patients" (click)="backToDirectory()" />
     <good-heading-1>{{ store.patient().name }}</good-heading-1>
     <good-tabs ariaLabel="Patient record sections" [(activeId)]="activeTab" [fillHeight]="true" appearance="underline">
-      <good-tab value="activity" label="Activity" [badge]="filteredEntries().length">
+      <good-tab value="activity" label="Activity" layout="fill" [badge]="filteredEntries().length">
         <good-table label="Record entries"
           [data]="filteredEntries()" [columns]="entryColumns" [getRowId]="rowId" [reorderable]="false"
           frameAppearance="none" [fillHeight]="true" mobileLayout="cards" paginationAppearance="auto"
@@ -22,14 +22,14 @@
           </ng-template>
         </good-table>
       </good-tab>
-      <good-tab value="documents" label="Documents" [badge]="store.documents().length || null">
+      <good-tab value="documents" label="Documents" layout="fillpadded" [badge]="store.documents().length || null">
         <good-input label="Attach documents" [showLabel]="true" type="file" [multiple]="true" (filesChange)="addDocuments($event)" />
         <good-table label="Patient documents" [data]="store.documents()" [columns]="documentColumns" [getRowId]="rowId" frameAppearance="none" [reorderable]="false" [fillHeight]="true" mobileLayout="cards">
           <ng-template goodTableCell="actions" let-document><good-action-group spacing="small"><good-button variant="ghost" size="small" [icon]="downloadIcon" (click)="download(document)">Download</good-button><good-button variant="ghost" size="small" (click)="removeDocument(document.id)">Remove</good-button></good-action-group></ng-template>
           <ng-template goodTableEmpty><good-empty-state [icon]="fileIcon" title="No documents attached" description="Choose a file above to add it to this demo record." /></ng-template>
         </good-table>
       </good-tab>
-      <good-tab value="details" label="Details">
+      <good-tab value="details" label="Details" layout="page">
         <good-group appearance="plain">
         <good-detail-list layout="grid" [columns]="3">
           <div goodDetailRow><dt>Name</dt><dd>{{ store.patient().name }}</dd></div>

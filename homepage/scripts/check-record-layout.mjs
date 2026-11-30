@@ -1,7 +1,7 @@
 // Copyright Cloudfrogger, Inc.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox } from 'playwright';
@@ -56,10 +56,51 @@ try {
           await page.getByRole('button', { name: 'Open record entry', exact: true }).last().click();
           await page.getByRole('heading', { name: 'Record entry', exact: true }).waitFor();
           await page.keyboard.press('Escape');
+          const screenshot = async section => {
+            if (process.env.GOODUI_BROWSER_ARTIFACTS && name === 'Chromium' && [1440, 390].includes(width) && height === 844) {
+              await mkdir(process.env.GOODUI_BROWSER_ARTIFACTS, { recursive: true });
+              await page.screenshot({ path: path.join(process.env.GOODUI_BROWSER_ARTIFACTS, `${section}-${width}-${theme}.png`) });
+            }
+          };
+          const checkInset = async layout => {
+            await page.locator(`good-tab[data-layout="${layout}"]:not([hidden])`).waitFor();
+            const geometry = await page.locator('good-tab:not([hidden])').evaluate(el => {
+              const panel = el.getBoundingClientRect(), child = el.firstElementChild.getBoundingClientRect();
+              return { layout: el.dataset.layout, left: child.left - panel.left, right: panel.right - child.right,
+                padding: getComputedStyle(el).paddingLeft, overflow: el.scrollWidth - el.clientWidth };
+            });
+            assert.equal(geometry.layout, layout);
+            assert.equal(geometry.padding, '16px');
+            assert(Math.abs(geometry.left - 16) <= 1, JSON.stringify(geometry));
+            assert(Math.abs(geometry.right - 16) <= 1, JSON.stringify(geometry));
+            assert(geometry.overflow <= 1, JSON.stringify(geometry));
+          };
+          await page.getByRole('tab', { name: /^Documents/ }).click();
+          await checkInset('fillpadded');
+          await screenshot('documents');
+          await check();
+          await page.locator('input[type="file"]').setInputFiles({ name: 'example-document.txt', mimeType: 'text/plain', buffer: Buffer.from('Fictional example document') });
+          await page.locator('good-tab:not([hidden]) good-table').getByText('example-document.txt', { exact: true }).waitFor();
+          const boundedTable = await page.locator('good-tab:not([hidden])').evaluate(el => {
+            const panel = el.getBoundingClientRect(), table = el.querySelector('good-table').getBoundingClientRect();
+            return { bottomInset: panel.bottom - table.bottom, panelOverflow: el.scrollHeight - el.clientHeight };
+          });
+          assert(Math.abs(boundedTable.bottomInset - 16) <= 1, JSON.stringify(boundedTable));
+          assert(boundedTable.panelOverflow <= 1, JSON.stringify(boundedTable));
           await page.getByRole('tab', { name: 'Details', exact: true }).click();
           await page.getByRole('button', { name: 'Edit patient details', exact: true }).waitFor();
+          await checkInset('page');
+          await screenshot('details');
           await check();
-          console.log(`PASS ${name} ${width}x${height} ${theme}: document bounded, inner scrolling, open/details`);
+          const panel = page.locator('good-tab:not([hidden])');
+          await panel.evaluate(el => { el.scrollTop = el.scrollHeight; });
+          await page.getByRole('button', { name: 'Edit patient details', exact: true }).click();
+          await page.getByRole('heading', { name: 'Edit patient details', exact: true }).waitFor();
+          await page.keyboard.press('Escape');
+          await page.getByRole('tab', { name: /^Documents/ }).click();
+          await page.locator('good-tab:not([hidden]) good-table').getByText('example-document.txt', { exact: true }).waitFor();
+          await check();
+          console.log(`PASS ${name} ${width}x${height} ${theme}: document bounded, inner scrolling, panel insets, filled documents, retained upload and reachable editing`);
         } finally { await page.close(); }
       }
     } finally { await browser.close(); }
