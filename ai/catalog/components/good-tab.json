@@ -108,7 +108,7 @@
   },
   "usageGuide": "guides/components/tabs.md",
   "usage": {
-    "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`.",
+    "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip.",
     "examples": [
       "ai/examples/table-groups.html",
       "ai/examples/table-view.html",
