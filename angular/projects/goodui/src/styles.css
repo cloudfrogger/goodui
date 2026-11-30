@@ -1276,7 +1276,7 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 .good-table-card-sorting { display: flex; flex: none; flex-wrap: wrap; gap: var(--good-space-2); padding: var(--good-space-2) var(--good-space-4); }
 .good-table-card-sorting:not(:has(button)) { display: none; }
 .good-table-card-group { margin: 0; padding: var(--good-space-2) var(--good-space-4); font-size: var(--good-typography-label-font-size); color: var(--good-table-muted); }
-.good-table[data-mobile-layout="cards"] .good-table-title { min-width: 0; }
+.good-table[data-mobile-layout="cards"] .good-table-title { flex: 1 0 auto; min-width: 0; max-width: 100%; }
 .good-table[data-mobile-layout="cards"] .good-table-heading-actions { flex: 0 1 auto; }
 .good-table-footer[data-compact="true"] { flex-wrap: nowrap; gap: var(--good-space-2); padding-inline: var(--good-space-3); }
 .good-table-footer[data-compact="true"] .good-table-page-controls { display: contents; }

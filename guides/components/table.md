@@ -423,3 +423,7 @@ Sortable fields have labeled sort buttons above the cards. Row drag handles rema
 `paginationAppearance` is `default` (unchanged), `compact`, or `auto` (compact below 700 px). Compact pagination keeps the count, page size and previous/current/next controls in one row. Numbered modes show the current page and known total pages. Cursor mode shows the current page and the number of loaded records, without guessing a total.
 
 See the complete [patient record workspace](../../homepage/src/app/examples/patient-records/patient-records-page.html). Its identity, dates, entry kinds, filters and opening behavior remain application-owned.
+
+Keep record-creation actions in `goodTableActions` using `good-action-bar appearance="compact"`, with filters or search projected into its `goodActionBarTools` slot. Reserve MainViewFooter for actions that span the workspace. A filled directory Table should be a direct child of filled MainView, rather than a natural-height Group; see the patient record example.
+
+In mobile cards, the title retains its natural width and actions wrap to the next header line when needed; do not shrink a short heading into a vertical stack beside creation and filter controls.

@@ -90,10 +90,10 @@ Project a back link with `goodMainViewBack`. Project the primary action with `go
         [fillHeight]="true" mobileLayout="cards" paginationAppearance="auto" />
     </good-tab>
   </good-tabs>
-  <good-action-group goodMainViewFooter><good-button (click)="create()">New entry</good-button></good-action-group>
+  <good-action-group goodMainViewFooter><good-button (click)="save()">Save changes</good-button></good-action-group>
 </good-main-view>
 ```
 
-Import each projected GoodUI component. Put only short identity text in the heading; use Expandable for secondary details and Dropdown for actions. Long technical IDs belong in details, not the identity heading. The complete patient record example demonstrates the same composition in both themes and viewport sizes.
+Import each projected GoodUI component. Put only short identity text in the heading; use Expandable for secondary details and Dropdown for actions. Long technical IDs belong in details, not the identity heading. The patient record example demonstrates compact identity actions and filled content in both themes and viewport sizes. Its New entry command belongs to the Table header through compact ActionBar; reserve MainViewFooter for actions that span the whole workspace.
 
 When an Expandable occupies the toolbar above a filled workspace, use its optional `bodyMaxHeight="25dvh"` for long details. The expanded labeled region then remains scrollable by keyboard without displacing the primary footer on short screens.

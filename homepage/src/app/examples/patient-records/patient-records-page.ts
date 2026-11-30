@@ -3,13 +3,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  GoodDropdownComponent, GoodExpandableComponent, LucideEllipsisVertical,
+  GoodActionBarComponent, type GoodActionBarGroup, GoodDropdownComponent, GoodExpandableComponent, LucideEllipsisVertical,
   GoodActionGroupComponent, GoodAvatarComponent, GoodDateInputComponent, GoodButtonComponent,
   GoodCodeBlockComponent,
   GoodDetailListComponent, GoodDetailRowDirective, GoodEmptyStateComponent, GoodFormDirective,
   GoodFormRowComponent, GoodGroupComponent, GoodHeading1Component,
   GoodInputComponent, GoodInputPhoneComponent, GoodLinkComponent, GoodMainViewComponent,
-  GoodModalComponent, GoodModalHeaderComponent, GoodParagraphComponent, GoodSelectComponent,
+  GoodModalComponent, GoodModalHeaderComponent, GoodSelectComponent,
   GoodSummaryComponent, GoodTabComponent, GoodTableCellDirective, GoodTableComponent,
   GoodTableEmptyDirective, GoodTabsComponent, GoodTextareaComponent,
   LucideDownload, LucideFileText, LucidePencil, LucidePlus, LucideRefreshCw,
@@ -31,12 +31,12 @@ export class PatientRecordsDemoStore {
 
 @Component({
   selector: 'example-patient-records-page', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodDropdownComponent, GoodExpandableComponent, ReactiveFormsModule, GoodActionGroupComponent, GoodAvatarComponent, GoodDateInputComponent,
+  imports: [GoodActionBarComponent, GoodDropdownComponent, GoodExpandableComponent, ReactiveFormsModule, GoodActionGroupComponent, GoodAvatarComponent, GoodDateInputComponent,
     GoodButtonComponent,
     GoodCodeBlockComponent, GoodDetailListComponent, GoodDetailRowDirective, GoodEmptyStateComponent,
     GoodFormDirective, GoodFormRowComponent, GoodGroupComponent, GoodHeading1Component,
     GoodInputComponent, GoodInputPhoneComponent, GoodLinkComponent, GoodMainViewComponent,
-    GoodModalComponent, GoodModalHeaderComponent, GoodParagraphComponent, GoodSelectComponent,
+    GoodModalComponent, GoodModalHeaderComponent, GoodSelectComponent,
     GoodSummaryComponent, GoodTabComponent, GoodTableCellDirective, GoodTableComponent,
     GoodTableEmptyDirective, GoodTabsComponent, GoodTextareaComponent],
   templateUrl: './patient-records-page.html',
@@ -57,6 +57,12 @@ export class PatientRecordsPageComponent {
   readonly openedEntry = signal<RecordEntry | null>(null);
   readonly moreIcon = LucideEllipsisVertical;
   readonly recordActions = [{ id: 'edit', label: 'Edit details', action: () => this.startEdit() }, { id: 'refresh', label: 'Refresh record', action: () => this.refresh() }, { id: 'source', label: 'View example source', action: () => this.sourceOpen.set(true) }];
+  readonly entryCommands: readonly GoodActionBarGroup[] = [{ id: 'entries', label: 'Record entries', commands: [
+    { id: 'new-entry', label: 'New entry', icon: LucidePlus, variant: 'default', priority: 'important' },
+  ] }];
+  readonly directoryCommands: readonly GoodActionBarGroup[] = [{ id: 'example', label: 'Example', commands: [
+    { id: 'source', label: 'View example source', priority: 'overflow' },
+  ] }];
   readonly plusIcon = LucidePlus;
   readonly editIcon = LucidePencil;
   readonly refreshIcon = LucideRefreshCw;

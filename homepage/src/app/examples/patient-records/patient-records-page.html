@@ -24,7 +24,9 @@
           frameAppearance="none" [fillHeight]="true" mobileLayout="cards" paginationAppearance="auto"
           rowActionLabel="Open record entry" (rowActivated)="openedEntry.set($event)"
           [pagination]="{ mode: 'client', pageSize: 10 }">
-          <good-select goodTableActions label="Filter entry type" size="small" [options]="filterOptions" [value]="filter()" (valueChange)="filter.set($event)" />
+          <good-action-bar goodTableActions appearance="compact" ariaLabel="Record entry actions" [groups]="entryCommands" (commandSelected)="startEntry()">
+            <good-select goodActionBarTools label="Filter entry type" size="small" [options]="filterOptions" [value]="filter()" (valueChange)="filter.set($event)" />
+          </good-action-bar>
           <ng-template goodTableCell="kind" let-entry><good-avatar [name]="entry.kind" size="small" shape="circle" [decorative]="true" /></ng-template>
           <ng-template goodTableEmpty>
             @if (store.entries().length) {
@@ -49,21 +51,21 @@
         </good-group>
       </good-tab>
     </good-tabs>
-    <good-action-group goodMainViewFooter><good-button [icon]="plusIcon" (click)="startEntry()">New entry</good-button></good-action-group>
   </good-main-view>
 } @else {
-  <good-main-view layout="page">
-    <good-heading-1>Patients</good-heading-1><good-summary>Open a patient to read their details and activity.</good-summary>
-    <good-group appearance="plain">
-      <good-table title="Patient directory" label="Patient directory" [data]="patientRows()" [columns]="patientColumns" [searchTerm]="query()" [reorderable]="false">
-        <good-input goodTableActions label="Search patients" placeholder="Search patients" type="search" size="small" [value]="query()" (valueChange)="query.set($event)" />
-        <ng-template goodTableCell="name" let-patient><good-link route="/examples/patient-records/example">{{ patient.name }}</good-link></ng-template>
-      </good-table>
-      <good-paragraph>This example uses fictional data held in memory. Reloading restores the initial record.</good-paragraph>
-      <good-button variant="ghost" size="small" (click)="sourceOpen.set(true)">View example source</good-button>
-    </good-group>
+  <good-main-view layout="fillpadded" [mobileFullWidth]="true">
+    <good-heading-1>Patients</good-heading-1>
+    <good-summary>Open a patient to read their details and activity. Fictional data stays in memory; reloading restores the example.</good-summary>
+    <good-table title="Patient directory" label="Patient directory" [data]="patientRows()" [columns]="patientColumns"
+      [searchTerm]="query()" [reorderable]="false" [fillHeight]="true" mobileLayout="cards">
+      <good-action-bar goodTableActions appearance="compact" ariaLabel="Patient directory actions" [groups]="directoryCommands" (commandSelected)="sourceOpen.set(true)">
+        <good-input goodActionBarTools label="Search patients" placeholder="Search patients" type="search" size="small" [value]="query()" (valueChange)="query.set($event)" />
+      </good-action-bar>
+      <ng-template goodTableCell="name" let-patient><good-link route="/examples/patient-records/example">{{ patient.name }}</good-link></ng-template>
+    </good-table>
   </good-main-view>
 }
+
 <good-modal [(open)]="editing" size="large" [scrollBody]="true">
   <good-modal-header title="Edit patient details" description="Cancel discards your changes." />
   <form goodForm [fullWidth]="true" [formGroup]="patientForm" (ngSubmit)="savePatient()">
