@@ -1,6 +1,6 @@
 # Table
 
-`good-table` presents records in a native table with a consistent GoodUI frame, header, rows, optional search, and optional pagination. It uses TanStack Table for its row models and column definitions. Without `[pagination]`, all supplied rows remain in the row model. By default the table grows vertically; `[fillHeight]="true"` fills a bounded parent and scrolls only the row area beneath sticky column headings. Narrow screens scroll the table horizontally inside its frame. For responsive table header actions beside search, project `good-action-bar goodTableActions appearance="compact"`: visible Buttons collapse into More according to available container width. The application supplies commands and handles their events.
+`good-table` presents records in a native table with a consistent GoodUI frame, header, rows, optional search, and optional pagination. It uses TanStack Table for its row models and column definitions. Without `[pagination]`, all supplied rows remain in the row model. By default the table grows vertically; `[fillHeight]="true"` fills a bounded parent and scrolls only the row area beneath sticky column headings. Narrow screens scroll the table horizontally inside its frame by default; opt into `mobileLayout="cards"` for labeled mobile records sharing the same templates and row model. For responsive table header actions beside search, project `good-action-bar goodTableActions appearance="compact"`: visible Buttons collapse into More according to available container width. The application supplies commands and handles their events.
 
 ## Use all available workspace height
 
@@ -405,3 +405,21 @@ Each visible section is a native `tbody` labeled by its leading `th scope="rowgr
 The [patient appointment example](../../homepage/src/app/examples/patient-appointments/patient-appointments-page.html) labels groups “Anstehend” and “Vergangen” as requested by that application. Its clock comparison, next-appointment calculation, `next` Badge cell template, and mock server belong entirely to the example. Its More menu switches grouping, muted history, selected-row emphasis, and client/page/cursor modes; View source shows the complete HTML and TypeScript.
 
 The runtime contract and Penpot verification status are recorded in [table row groups](../../design/table-row-groups-contract.json). Existing Table library IDs remain stable.
+
+## Mobile record cards
+
+Set `mobileLayout="cards"` to render records as semantic lists and label/value pairs below **700 px of Table container width**. Wider containers keep the native table. The default `scroll` retains the existing table at every width. Only one representation is rendered; sorting, search, groups, pagination, loading, empty templates and row IDs use the same row model. Server modes still describe only supplied records.
+
+```html
+<good-table title="Activity" label="Activity records" [data]="rows" [columns]="columns"
+  [fillHeight]="true" mobileLayout="cards" paginationAppearance="auto"
+  rowActionLabel="Open record" (rowActivated)="openRecord($event)" />
+```
+
+Cell templates work in either representation. Cards use visible leaf columns and honor `meta.visibleFrom`. `meta.mobileLabel` overrides a field's plain text label; otherwise a string column header or column ID is used. Supply a label for rich/grouped header definitions. `meta.mobileHidden` removes auxiliary fields from cards only. Optional `meta.mobileRole` accepts `leading`, `primary`, `detail`, or `actions`; use at most one leading field for a compact decorative marker and primary for important text. These are presentation hints, never domain rules. Visible column order still controls reading order; card fields wrap rather than inheriting desktop noWrap.
+
+Sortable fields have labeled sort buttons above the cards. Row drag handles remain a desktop table feature. Muted, emphasized and selected states remain independent; embedded controls retain their own actions. Selection has a separate native button with `aria-pressed` and the existing arrow/Home/End/Enter/Space row navigation. Optional `rowActionLabel` enables a separate opening button in both presentations; `rowActivated` emits the original record and never changes selection. Use meaningful application-specific action labels.
+
+`paginationAppearance` is `default` (unchanged), `compact`, or `auto` (compact below 700 px). Compact pagination keeps the count, page size and previous/current/next controls in one row. Numbered modes show the current page and known total pages. Cursor mode shows the current page and the number of loaded records, without guessing a total.
+
+See the complete [patient record workspace](../../homepage/src/app/examples/patient-records/patient-records-page.html). Its identity, dates, entry kinds, filters and opening behavior remain application-owned.

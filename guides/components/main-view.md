@@ -73,3 +73,27 @@ At 640 px viewport width and below, padded MainView layouts reduce horizontal pa
 Project an optional direct child with `goodMainViewLeading` to place an Avatar or other compact record marker alongside the heading. The identity row retains its reading order on mobile while actions move below it. The slot has no directive import; its content owns accessible naming (an Avatar next to the same visible name should be decorative). Do not put navigation actions into the identity marker.
 
 For a record workspace, put `<good-table [fillHeight]="true" ... />` directly in `good-main-view layout="fillpadded"`. Table keeps its title/search/actions and pagination outside the row scroller and sticks its column headings, including grouped headers. Loading and empty templates consume the remaining row area. See [Table](table.md#fill-the-workspace-height) and the complete Table workspace example.
+
+## Mobile record workspaces
+
+Set `[mobileFullWidth]="true"` to extend only the workspace content to the mobile edges at viewport widths of 640 px and below. The heading and footer retain a 16 px inset. Desktop spacing is unchanged. This works with filled Tabs containing a filled Table; do not add application padding or another scroll wrapper. `[compactActions]="true"` keeps a small action menu beside the identity on mobile, instead of moving actions onto another row. Use it for compact controls, not long button groups.
+
+Project a back link with `goodMainViewBack`. Project the primary action with `goodMainViewFooter`; in filled layouts it stays outside the workspace scroller, respects the bottom safe area and makes its button full width on mobile. In page layout it follows content naturally. Both slots are optional attributes, requiring no directive import. MainView never infers the route, action or identity data.
+
+```html
+<good-main-view layout="fillpadded" [mobileFullWidth]="true" [compactActions]="true">
+  <good-link goodMainViewBack route="/records">All records</good-link>
+  <good-heading-1>Example record</good-heading-1>
+  <good-tabs [fillHeight]="true" appearance="underline">
+    <good-tab value="activity" label="Activity">
+      <good-table label="Activity" [data]="rows" [columns]="columns"
+        [fillHeight]="true" mobileLayout="cards" paginationAppearance="auto" />
+    </good-tab>
+  </good-tabs>
+  <good-action-group goodMainViewFooter><good-button (click)="create()">New entry</good-button></good-action-group>
+</good-main-view>
+```
+
+Import each projected GoodUI component. Put only short identity text in the heading; use Expandable for secondary details and Dropdown for actions. Long technical IDs belong in details, not the identity heading. The complete patient record example demonstrates the same composition in both themes and viewport sizes.
+
+When an Expandable occupies the toolbar above a filled workspace, use its optional `bodyMaxHeight="25dvh"` for long details. The expanded labeled region then remains scrollable by keyboard without displacing the primary footer on short screens.

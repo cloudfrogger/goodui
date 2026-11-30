@@ -10,6 +10,7 @@ import { GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, Goo
     <good-main-view layout="page">
   <good-heading-1>Tabs</good-heading-1>
   <good-summary>Switch between related panels without leaving the page</good-summary>
+      <good-paragraph>For bounded workspaces, opt into fillHeight so the tab row stays visible above the active filled content. appearance="underline" removes the filled active surface while retaining keyboard navigation and overflow controls.</good-paragraph>
       <section class="showcase-section">
         <div class="showcase-section-heading">
           <h2>Start with two panels</h2>

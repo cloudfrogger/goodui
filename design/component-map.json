@@ -2595,6 +2595,30 @@
       "kind": "component",
       "state": "dense",
       "runtimeContract": "design/qr-code-contract.json"
+    },
+    {
+      "penpotName": "goodui.table.cards-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-06d53ce5c91f",
+      "angularSelector": "good-table",
+      "kind": "component",
+      "state": "cards-mobile",
+      "runtimeContract": "design/mobile-workspace-contract.json"
+    },
+    {
+      "penpotName": "goodui.tabs.fill",
+      "penpotId": "0ed5326d-0eac-802a-8009-06d54bfcccd5",
+      "angularSelector": "good-tabs",
+      "kind": "component",
+      "state": "fill",
+      "runtimeContract": "design/mobile-workspace-contract.json"
+    },
+    {
+      "penpotName": "goodui.main-view.record-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-06d577ceb4ba",
+      "angularSelector": "good-main-view",
+      "kind": "component",
+      "state": "record-mobile",
+      "runtimeContract": "design/mobile-workspace-contract.json"
     }
   ],
   "variantManifests": [

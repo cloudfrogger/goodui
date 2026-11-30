@@ -35,6 +35,24 @@
       "kind": "input"
     },
     {
+      "name": "mobileFullWidth",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/main-view.ts",
+      "kind": "input"
+    },
+    {
+      "name": "compactActions",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/main-view.ts",
+      "kind": "input"
+    },
+    {
       "name": "subnavItems",
       "type": "readonly GoodSubnavItem[]",
       "required": false,
@@ -76,6 +94,7 @@
   },
   "composition": {
     "projectedContent": [
+      "[goodMainViewBack]",
       "[goodMainViewLeading]",
       "good-heading-group",
       "good-eyebrow",
@@ -83,7 +102,8 @@
       "good-summary",
       "[good-main-view-actions]",
       "[goodMainViewToolbar]",
-      "*"
+      "*",
+      "[goodMainViewFooter]"
     ],
     "relatedSelectors": [
       "good-subnav"
@@ -177,6 +197,13 @@
       "penpotId": "0ed5326d-0eac-802a-8009-05548de9cb88",
       "kind": "component",
       "state": "fillpadded-heading-mobile",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.main-view.record-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-06d577ceb4ba",
+      "kind": "component",
+      "state": "record-mobile",
       "owner": null
     }
   ],

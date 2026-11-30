@@ -35,7 +35,9 @@ export class GoodExpandableHeaderDirective {}
       </span>
     </button>
     <div class="good-expandable-panel" [id]="panelId" role="region"
-      [attr.aria-labelledby]="triggerId" [hidden]="!expanded()">
+      [attr.aria-labelledby]="triggerId" [hidden]="!expanded()"
+      [style.max-height]="bodyMaxHeight()" [style.overflow-y]="bodyMaxHeight() ? 'auto' : null"
+      [attr.tabindex]="bodyMaxHeight() && expanded() ? 0 : null">
       <ng-content />
     </div>
   `,
@@ -47,6 +49,8 @@ export class GoodExpandableComponent {
   readonly panelId = `good-expandable-panel-${this.instanceId}`;
   readonly projectedHeader = contentChild(GoodExpandableHeaderDirective);
 
+  /** Optional CSS length, e.g. 30dvh, bounding a keyboard-scrollable details region. */
+  readonly bodyMaxHeight = input<string | null>(null);
   readonly label = input('Details');
   readonly icon = input<GoodExpandableIcon>('plus');
   readonly disabled = input(false);

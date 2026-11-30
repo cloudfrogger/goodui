@@ -17,7 +17,7 @@ const required = new Set([
   'ai/guides/common-mistakes.md', 'guides/layout/screen-design.md',
   'angular/projects/goodui/package.json', 'angular/projects/goodui/src/public-api.ts',
   'homepage/scripts/generate-qr-examples.mjs', 'homepage/src/app/qr-code-large-example.generated.ts', 'homepage/public/qr/large-manifest.svg', 'homepage/src/app/sidebar-page.ts', 'homepage/src/app/tables-page.ts', 'homepage/src/app/getting-started/sidebar.html',
-  'design/component-map.json', 'design/sidebar-footer-contract.json', 'design/currency-input-contract.json', 'design/record-layout-contract.json', 'design/table-variants.json', 'design/table-row-groups-contract.json', 'design/main-view-layout-contract.json', 'design/pdf-preview-contract.json', 'design/qr-code-contract.json',
+  'design/component-map.json', 'design/sidebar-footer-contract.json', 'design/currency-input-contract.json', 'design/record-layout-contract.json', 'design/mobile-workspace-contract.json', 'design/table-variants.json', 'design/table-row-groups-contract.json', 'design/main-view-layout-contract.json', 'design/pdf-preview-contract.json', 'design/qr-code-contract.json',
 ]);
 for (const component of index.components) {
   const detailPath = `ai/catalog/${component.file}`;

@@ -19,12 +19,13 @@
     { "icon": "caret", "state": "expanded", "id": "8c729319-5265-802b-8008-dfff9207000a" }
   ],
   "disabledSpecimenId": "8c729319-5265-802b-8008-dfffd1b30932",
-  "runtimeInputs": ["label", "expanded", "disabled"],
+  "runtimeInputs": ["label", "expanded", "disabled", "bodyMaxHeight"],
   "projectedContent": ["goodExpandableHeader", "body"],
   "outputs": ["opened", "closed", "expandedChange"],
   "notes": [
     "The eight published variants demonstrate icon and open state; label, projected content, and disabled behavior are runtime options.",
     "The disabled specimen is a linked plus/collapsed component copy with muted text and reduced opacity.",
     "Border, surface, text, muted text, and divider use existing theme-aware GoodUI tokens."
-  ]
+  ],
+  "bodyMaxHeight": "Optional CSS length, null by default. Bounds the labeled keyboard-scrollable body while expanded; existing Penpot IDs and states unchanged."
 }

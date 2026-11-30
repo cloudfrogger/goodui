@@ -24,3 +24,9 @@ Check desktop and narrow layouts in light and dark, draft cancellation, saving b
 ## Grouped appointment history
 
 The related [patient appointments screen](../../homepage/src/app/examples/patient-appointments/patient-appointments-page.html) uses generic Table `groupBy`, `mutedRow`, `emphasizeRow`, selection, and an existing Badge in a cell template. The example alone defines “Anstehend”/“Vergangen”, compares dates to its clock, and identifies the next upcoming appointment. Its mock API demonstrates client and supplied page/cursor modes without letting Table infer unloaded group data. The full template and TypeScript are available through View source; no application CSS is used.
+
+## Mobile workspace
+
+The detail screen now uses a compact identity heading, optional Expandable details, an action menu, underlined filled Tabs and a filled Table. MainView's mobile workspace can reach both edges while its heading and persistent New entry footer retain an inset. Activity uses Table's cards below 700 px container width and compact pagination. Card opening is independent of selection; full details open in an application-owned modal. Eight fictional entries demonstrate real scrolling; creating a new entry and filtering remain functional. The initial data is restored on reload. No screenshot personal data or application CSS is copied.
+
+Long optional identity details use Expandable `bodyMaxHeight="25dvh"` so the labeled body can scroll by keyboard while the main action remains available. Dates are stored as UTC ISO strings and formatted in the browser's locale and time zone by example code.

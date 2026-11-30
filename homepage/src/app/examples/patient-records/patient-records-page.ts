@@ -3,8 +3,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
+  GoodDropdownComponent, GoodExpandableComponent, LucideEllipsisVertical,
   GoodActionGroupComponent, GoodAvatarComponent, GoodDateInputComponent, GoodButtonComponent,
-  GoodCardActionsDirective, GoodCardComponent, GoodCardHeaderComponent, GoodCodeBlockComponent,
+  GoodCodeBlockComponent,
   GoodDetailListComponent, GoodDetailRowDirective, GoodEmptyStateComponent, GoodFormDirective,
   GoodFormRowComponent, GoodGroupComponent, GoodHeading1Component,
   GoodInputComponent, GoodInputPhoneComponent, GoodLinkComponent, GoodMainViewComponent,
@@ -22,16 +23,16 @@ interface DocumentEntry { id: number; name: string; file: File }
 @Injectable({ providedIn: 'root' })
 export class PatientRecordsDemoStore {
   readonly patient = signal<Patient>({ name: 'Example Patient', birthDate: '1990-01-15', email: 'patient@example.test', landline: '+12025550124', mobile: '+12025550125', address: 'Sample address, Example City' });
-  readonly entries = signal<RecordEntry[]>([]);
+  readonly entries = signal<RecordEntry[]>(Array.from({ length: 8 }, (_, i) => ({ id: i + 1, date: `2026-11-${String(28 - i).padStart(2, '0')}T11:00:00Z`, kind: i % 2 ? 'Note' : 'Treatment', summary: i % 2 ? 'Example follow-up note' : 'Example appointment', author: 'Demo team' })));
   readonly documents = signal<DocumentEntry[]>([]);
-  private nextId = 0;
+  private nextId = 8;
   next(): number { return ++this.nextId; }
 }
 
 @Component({
   selector: 'example-patient-records-page', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, GoodActionGroupComponent, GoodAvatarComponent, GoodDateInputComponent,
-    GoodButtonComponent, GoodCardActionsDirective, GoodCardComponent, GoodCardHeaderComponent,
+  imports: [GoodDropdownComponent, GoodExpandableComponent, ReactiveFormsModule, GoodActionGroupComponent, GoodAvatarComponent, GoodDateInputComponent,
+    GoodButtonComponent,
     GoodCodeBlockComponent, GoodDetailListComponent, GoodDetailRowDirective, GoodEmptyStateComponent,
     GoodFormDirective, GoodFormRowComponent, GoodGroupComponent, GoodHeading1Component,
     GoodInputComponent, GoodInputPhoneComponent, GoodLinkComponent, GoodMainViewComponent,
@@ -53,6 +54,9 @@ export class PatientRecordsPageComponent {
   readonly creating = signal(false);
   readonly sourceOpen = signal(false);
   readonly updated = signal('Sample data loaded');
+  readonly openedEntry = signal<RecordEntry | null>(null);
+  readonly moreIcon = LucideEllipsisVertical;
+  readonly recordActions = [{ id: 'edit', label: 'Edit details', action: () => this.startEdit() }, { id: 'refresh', label: 'Refresh record', action: () => this.refresh() }, { id: 'source', label: 'View example source', action: () => this.sourceOpen.set(true) }];
   readonly plusIcon = LucidePlus;
   readonly editIcon = LucidePencil;
   readonly refreshIcon = LucideRefreshCw;
@@ -75,9 +79,9 @@ export class PatientRecordsPageComponent {
     { accessorKey: 'name', header: 'Name' }, { accessorKey: 'number', header: 'Patient number' },
   ];
   readonly entryColumns: GoodTableColumn<RecordEntry>[] = [
-    { accessorKey: 'date', header: 'Date', cell: info => new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(String(info.getValue()))), enableSorting: false },
-    { accessorKey: 'kind', header: 'Type', enableSorting: false },
-    { accessorKey: 'summary', header: 'Entry', enableSorting: false },
+    { accessorKey: 'date', header: 'Date', cell: info => new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(String(info.getValue()))), enableSorting: false },
+    { accessorKey: 'kind', header: 'Type', enableSorting: false, meta: { mobileRole: 'leading' } },
+    { accessorKey: 'summary', header: 'Entry', enableSorting: false, meta: { mobileRole: 'primary' } },
     { accessorKey: 'author', header: 'Author', enableSorting: false, meta: { visibleFrom: 'md' } },
   ];
   readonly documentColumns: GoodTableColumn<DocumentEntry>[] = [

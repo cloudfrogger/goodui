@@ -87,6 +87,11 @@ class TableDeleteCellComponent {
         <good-paragraph>Use <code>[fillHeight]="true"</code> inside MainView's fill layout. Only the row area scrolls; header controls and pagination stay fixed, and grouped column headings remain visible.</good-paragraph>
         <good-link route="/examples/table-workspace">Open the Table workspace example</good-link>
       </good-section>
+      <good-section>
+        <good-heading-2>Mobile record cards</good-heading-2>
+        <good-paragraph>Set mobileLayout="cards" to switch below 700 px of table width. Cards reuse cell templates, sorting, filtering, row groups and pagination. Column mobileLabel, mobileHidden and mobileRole configure labeled fields. paginationAppearance="auto" keeps the mobile footer compact; rowActionLabel and rowActivated open a record independently from selection.</good-paragraph>
+        <good-link route="/examples/patient-records/example">Try the responsive record example and view its complete source</good-link>
+      </good-section>
       <section class="showcase-section">
         <div class="showcase-section-heading"><h2>Table header actions</h2><p>Search and compact commands share the table header. Commands move into More when this table becomes narrow; important actions stay visible.</p></div>
         <good-table title="Workspace records" label="Header action records" [data]="headerRows()" [columns]="simpleColumns" [getRowId]="rowId" [searchable]="true" [reorderable]="false">

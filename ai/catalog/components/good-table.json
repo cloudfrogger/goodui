@@ -107,6 +107,40 @@
       "kind": "input"
     },
     {
+      "name": "mobileLayout",
+      "type": "\"scroll\" | \"cards\"",
+      "required": false,
+      "default": "scroll",
+      "allowedValues": [
+        "scroll",
+        "cards"
+      ],
+      "source": "angular/projects/goodui/src/lib/table.ts",
+      "kind": "input"
+    },
+    {
+      "name": "rowActionLabel",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/table.ts",
+      "kind": "input"
+    },
+    {
+      "name": "paginationAppearance",
+      "type": "\"auto\" | \"default\" | \"compact\"",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "auto",
+        "default",
+        "compact"
+      ],
+      "source": "angular/projects/goodui/src/lib/table.ts",
+      "kind": "input"
+    },
+    {
       "name": "searchTerm",
       "type": "string",
       "required": false,
@@ -274,6 +308,11 @@
   ],
   "outputs": [
     {
+      "name": "rowActivated",
+      "type": "TData",
+      "source": "angular/projects/goodui/src/lib/table.ts"
+    },
+    {
       "name": "columnOrderChange",
       "type": "string[]",
       "source": "angular/projects/goodui/src/lib/table.ts",
@@ -327,6 +366,15 @@
       "default",
       "compact"
     ],
+    "mobileLayout": [
+      "scroll",
+      "cards"
+    ],
+    "paginationAppearance": [
+      "auto",
+      "default",
+      "compact"
+    ],
     "sortingMode": [
       "client",
       "manual"
@@ -353,7 +401,7 @@
   },
   "usageGuide": "guides/components/table.md",
   "usage": {
-    "summary": "`good-table` presents records in a native table with a consistent GoodUI frame, header, rows, optional search, and optional pagination. It uses TanStack Table for its row models and column definitions. Without `[pagination]`, all supplied rows remain in the row model. By default the table grows vertically; `[fillHeight]=\"true\"` fills a bounded parent and scrolls only the row area beneath sticky column headings. Narrow screens scroll the table horizontally inside its frame. For responsive table header actions beside search, project `good-action-bar goodTableActions appearance=\"compact\"`: visible Buttons collapse into More according to available container width. The application supplies commands and handles their events.",
+    "summary": "`good-table` presents records in a native table with a consistent GoodUI frame, header, rows, optional search, and optional pagination. It uses TanStack Table for its row models and column definitions. Without `[pagination]`, all supplied rows remain in the row model. By default the table grows vertically; `[fillHeight]=\"true\"` fills a bounded parent and scrolls only the row area beneath sticky column headings. Narrow screens scroll the table horizontally inside its frame by default; opt into `mobileLayout=\"cards\"` for labeled mobile records sharing the same templates and row model. For responsive table header actions beside search, project `good-action-bar goodTableActions appearance=\"compact\"`: visible Buttons collapse into More according to available container width. The application supplies commands and handles their events.",
     "examples": [
       "ai/examples/table-groups.html",
       "ai/examples/table-view.html",
@@ -436,6 +484,13 @@
       "penpotId": "0ed5326d-0eac-802a-8009-05303d2b0276",
       "kind": "component",
       "state": "grouped-mobile",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.table.cards-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-06d53ce5c91f",
+      "kind": "component",
+      "state": "cards-mobile",
       "owner": null
     }
   ],

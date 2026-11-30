@@ -1,17 +1,6 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { ShowcasePageComponent } from './showcase-page';
-import { ButtonsPageComponent } from './buttons-page';
-import { SwitchesPageComponent } from './switches-page';
-import { DropdownsPageComponent } from './dropdowns-page';
-import { BreadcrumbsPageComponent } from './breadcrumbs-page';
-import { BadgesPageComponent } from './badges-page';
-import { CheckboxesPageComponent } from './checkboxes-page';
-import { RadioGroupsPageComponent } from './radio-groups-page';
-import { RatingsPageComponent } from './ratings-page';
-import { CardsPageComponent } from './cards-page';
-import { LinksPageComponent } from './links-page';
-import { AlertsPageComponent } from './alerts-page';
 
 const page = (title: string, description: string, landing = false) => ({
   component: ShowcasePageComponent,
@@ -41,8 +30,8 @@ export const routes: Routes = [
   { path: 'getting-started/license', loadComponent: () => import('./getting-started-page').then(module => module.LicensePageComponent) },
   { path: 'getting-started/changelog', loadComponent: () => import('./getting-started-page').then(module => module.ChangelogPageComponent) },
   { path: 'dashboard', redirectTo: 'getting-started/introduction', pathMatch: 'full' },
-  { path: 'components/buttons', component: ButtonsPageComponent },
-  { path: 'components/alerts', component: AlertsPageComponent },
+  { path: 'components/buttons', loadComponent: () => import('./buttons-page').then(module => module.ButtonsPageComponent) },
+  { path: 'components/alerts', loadComponent: () => import('./alerts-page').then(module => module.AlertsPageComponent) },
   { path: 'components/progress', loadComponent: () => import('./progress-page').then(module => module.ProgressPageComponent) },
   { path: 'components/status-icons', loadComponent: () => import('./status-icons-page').then(module => module.StatusIconsPageComponent) },
   { path: 'components/qr-code', loadComponent: () => import('./qr-code-page').then(module => module.QrCodePageComponent) },
@@ -58,7 +47,7 @@ export const routes: Routes = [
   { path: 'visualizations/world-maps', loadComponent: () => import('./visualizations/world-maps-page').then(module => module.WorldMapsPageComponent) },
   { path: 'components/action-groups', loadComponent: () => import('./action-groups-page').then(module => module.ActionGroupsPageComponent) },
   { path: 'components/action-bars', loadComponent: () => import('./action-bars-page').then(module => module.ActionBarsPageComponent) },
-  { path: 'components/switches', component: SwitchesPageComponent },
+  { path: 'components/switches', loadComponent: () => import('./switches-page').then(module => module.SwitchesPageComponent) },
   { path: 'components/inputs', loadComponent: () => import('./inputs-page').then(module => module.InputsPageComponent) },
   { path: 'components/textareas', loadComponent: () => import('./textareas-page').then(module => module.TextareasPageComponent) },
   { path: 'components/rich-text-editor', loadComponent: () => import('./rich-text-page').then(module => module.RichTextPageComponent) },
@@ -83,9 +72,9 @@ export const routes: Routes = [
   { path: 'components/month-calendar', loadComponent: () => import('./month-calendars-page').then(module => module.MonthCalendarsPageComponent) },
   { path: 'components/image-inputs', loadComponent: () => import('./image-inputs-page').then(module => module.ImageInputsPageComponent) },
   { path: 'components/labels', loadComponent: () => import('./labels-page').then(module => module.LabelsPageComponent) },
-  { path: 'components/dropdowns', component: DropdownsPageComponent },
-  { path: 'components/breadcrumbs', component: BreadcrumbsPageComponent },
-  { path: 'components/badges', component: BadgesPageComponent },
+  { path: 'components/dropdowns', loadComponent: () => import('./dropdowns-page').then(module => module.DropdownsPageComponent) },
+  { path: 'components/breadcrumbs', loadComponent: () => import('./breadcrumbs-page').then(module => module.BreadcrumbsPageComponent) },
+  { path: 'components/badges', loadComponent: () => import('./badges-page').then(module => module.BadgesPageComponent) },
   { path: 'components/search', redirectTo: 'components/header-actions', pathMatch: 'full' },
   { path: 'components/header-menu', loadComponent: () => import('./header-menu-page').then(module => module.HeaderMenuPageComponent) },
   { path: 'components/header-actions', loadComponent: () => import('./header-actions-page').then(module => module.HeaderActionsPageComponent) },
@@ -96,14 +85,14 @@ export const routes: Routes = [
   { path: 'components/topbar-menu', redirectTo: 'components/header-menu', pathMatch: 'full' },
   { path: 'components/topbar-submenu', redirectTo: () => inject(Router).parseUrl('/components/header-menu#header-submenu'), pathMatch: 'full' },
   { path: 'components/header-submenu', redirectTo: () => inject(Router).parseUrl('/components/header-menu#header-submenu'), pathMatch: 'full' },
-  { path: 'components/checkboxes', component: CheckboxesPageComponent },
-  { path: 'components/radio-groups', component: RadioGroupsPageComponent },
-  { path: 'components/ratings', component: RatingsPageComponent },
+  { path: 'components/checkboxes', loadComponent: () => import('./checkboxes-page').then(module => module.CheckboxesPageComponent) },
+  { path: 'components/radio-groups', loadComponent: () => import('./radio-groups-page').then(module => module.RadioGroupsPageComponent) },
+  { path: 'components/ratings', loadComponent: () => import('./ratings-page').then(module => module.RatingsPageComponent) },
   { path: 'components/tables', loadComponent: () => import('./tables-page').then(module => module.TablesPageComponent) },
-  { path: 'components/cards', component: CardsPageComponent },
+  { path: 'components/cards', loadComponent: () => import('./cards-page').then(module => module.CardsPageComponent) },
   { path: 'components/groups', loadComponent: () => import('./groups-page').then(module => module.GroupsPageComponent) },
   { path: 'components/expandables', loadComponent: () => import('./expandables-page').then(module => module.ExpandablesPageComponent) },
-  { path: 'components/links', component: LinksPageComponent },
+  { path: 'components/links', loadComponent: () => import('./links-page').then(module => module.LinksPageComponent) },
   { path: 'components/code-blocks', loadComponent: () => import('./code-blocks-page').then(module => module.CodeBlocksPageComponent) },
   { path: 'components/modals', loadComponent: () => import('./modals-page').then(module => module.ModalsPageComponent) },
   { path: 'examples/patient-records', loadComponent: () => import('./examples/patient-records/patient-records-page').then(module => module.PatientRecordsPageComponent) },

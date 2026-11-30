@@ -1,5 +1,5 @@
 import {
-  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy,
+  booleanAttribute, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy,
   computed, contentChildren, effect, forwardRef, inject, input, model, output, signal, viewChild,
 } from '@angular/core';
 import { LucideChevronLeft, LucideChevronRight, LucideDynamicIcon } from '@lucide/angular';
@@ -48,7 +48,7 @@ export class GoodTabComponent {
   standalone: true,
   imports: [LucideDynamicIcon, GoodBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'good-tabs' },
+  host: { class: 'good-tabs', '[attr.data-fill-height]': 'fillHeight()', '[attr.data-appearance]': 'appearance()' },
   template: `
     <div class="good-tabs-bar">
       @if (overflow()) {
@@ -99,6 +99,8 @@ export class GoodTabsComponent implements AfterViewInit, OnDestroy {
   readonly readyTabs = computed(() => this.tabs().filter(tab => !!tab.value()));
   readonly activeId = model<string | null>(null);
   readonly ariaLabel = input('Tabs');
+  readonly fillHeight = input(false, { transform: booleanAttribute });
+  readonly appearance = input<'default' | 'underline'>('default');
   readonly tabActivated = output<GoodTabActivation>();
   readonly overflow = signal(false);
   readonly canScrollLeft = signal(false);

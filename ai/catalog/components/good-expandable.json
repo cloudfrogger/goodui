@@ -10,6 +10,15 @@
   "source": "angular/projects/goodui/src/lib/expandable.ts",
   "inputs": [
     {
+      "name": "bodyMaxHeight",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "allowedValues": null,
+      "source": "angular/projects/goodui/src/lib/expandable.ts",
+      "kind": "input"
+    },
+    {
       "name": "label",
       "type": "string",
       "required": false,
