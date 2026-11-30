@@ -683,7 +683,7 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 .good-table-heading-actions > * { min-width: 0; max-width: 100%; }
 .good-table-toolbar { display: flex; align-items: center; flex: 1 1 12rem; min-width: 0; max-width: 100%; }
 .good-table-toolbar good-input { width: 100%; max-width: var(--good-table-search-width); }
-.good-table-scroll { max-width: 100%; overflow-x: auto; }
+.good-table-scroll { position: relative; max-width: 100%; overflow-x: auto; }
 /* MainView fill layout supplies a bounded height; Table owns the inner scroller. */
 .good-table[data-fill-height="true"] { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .good-table[data-fill-height="true"] > .good-table-frame { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -1259,7 +1259,7 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 .good-tabs[data-fill-height="true"] > .good-tabs-content::after { display: none; }
 .good-tabs[data-fill-height="true"] > .good-tabs-content > good-tab:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .good-tabs[data-appearance="underline"] .good-tabs-trigger { border-radius: 0; background: transparent; }
-.good-table-card-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.good-table-card-scroll { position: relative; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .good-table[data-fill-height="true"] .good-table-card-scroll { flex: 1; }
 .good-table-cards { display: flex; flex-direction: column; gap: var(--good-space-3); margin: 0; padding: var(--good-space-4); list-style: none; }
 .good-table-record { display: flex; align-items: center; gap: var(--good-space-3); min-width: 0; padding: var(--good-space-4); border: 1px solid var(--good-table-border); border-radius: var(--good-radius-card); background: var(--good-table-surface); }

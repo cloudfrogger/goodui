@@ -427,3 +427,7 @@ See the complete [patient record workspace](../../homepage/src/app/examples/pati
 Keep record-creation actions in `goodTableActions` using `good-action-bar appearance="compact"`, with filters or search projected into its `goodActionBarTools` slot. Reserve MainViewFooter for actions that span the workspace. A filled directory Table should be a direct child of filled MainView, rather than a natural-height Group; see the patient record example.
 
 In mobile cards, the title retains its natural width and actions wrap to the next header line when needed; do not shrink a short heading into a vertical stack beside creation and filter controls.
+
+Table scroll regions establish the containing block for visually hidden absolute labels, including leading card labels and emphasis descriptions. Keep that containing block: otherwise Firefox can count offscreen labels in document overflow, producing blank space below a correctly bounded workspace. Browser verification must compare document scroll height against the viewport, not only MainView/Table dimensions. In a GoodUI checkout, run `npm --prefix homepage run test:browser` after building the homepage; it covers Firefox and Chromium in both themes and includes the narrow desktop card breakpoint.
+
+Install the browser binaries once with `npx playwright install chromium firefox` from the `homepage/` directory. CI installs the browser system dependencies and runs the same regression after its homepage build. The check includes a short viewport and verifies that scrolling stays inside the record region.
