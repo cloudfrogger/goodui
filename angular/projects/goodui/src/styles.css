@@ -1257,7 +1257,7 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 .good-tabs[data-fill-height="true"] > .good-tabs-bar { flex: none; }
 .good-tabs[data-fill-height="true"] > .good-tabs-content { display: flex; flex: 1; min-height: 0; margin-top: 0; }
 .good-tabs[data-fill-height="true"] > .good-tabs-content::after { display: none; }
-.good-tabs[data-fill-height="true"] > .good-tabs-content > good-tab:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.good-tabs[data-fill-height="true"] > .good-tabs-content > good-tab:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .good-tabs[data-appearance="underline"] .good-tabs-trigger { border-radius: 0; background: transparent; }
 .good-table-card-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .good-table[data-fill-height="true"] .good-table-card-scroll { flex: 1; }
@@ -1300,3 +1300,8 @@ good-heading-group, good-eyebrow, good-heading-1, good-heading-2, good-heading-3
 .good-table-record-select { min-height: 44px; }
 
 @media (max-width: 640px) { .good-main-view[data-mobile-full-width="true"] { --good-main-view-top-padding: var(--good-space-4); --good-main-view-bottom-padding: var(--good-space-4); } }
+
+.good-main-view[data-heading-density="compact"] > .good-main-view-heading { align-items: center; flex-direction: row; gap: var(--good-space-3); margin-bottom: var(--good-space-2); }
+.good-main-view[data-heading-density="compact"] > .good-main-view-heading > .good-main-view-back { flex: none; margin: 0; }
+.good-main-view[data-heading-density="compact"] .good-main-view-identity { gap: var(--good-space-3); }
+.good-main-view[data-heading-density="compact"] .good-main-view-actions { flex: none; }

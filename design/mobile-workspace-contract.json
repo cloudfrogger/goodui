@@ -27,18 +27,27 @@
       "kind": "component",
       "state": "record-mobile",
       "runtimeContract": "design/mobile-workspace-contract.json",
-      "mainInstanceId": "0ed5326d-0eac-802a-8009-06d576cea394"
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-06d576cea394",
+      "inputs": {
+        "headingDensity": "compact",
+        "mobileFullWidth": true
+      },
+      "projection": [
+        "goodMainViewBack",
+        "good-heading-1",
+        "filled Tabs"
+      ]
     }
   ],
   "runtime": {
     "table": "mobileLayout=cards below 700 px container width; scroll default unchanged. Visible cell templates, filtering, grouping, sorting, pagination, selection and independent rowActivated opening share the existing model. mobileRole, mobileLabel and mobileHidden are column metadata. Compact pagination has no guessed cursor totals.",
     "tabs": "fillHeight=false and appearance=default remain defaults; fillHeight bounds the active workspace, underline removes the active surface.",
-    "mainView": "mobileFullWidth/compactActions default false; optional goodMainViewBack and goodMainViewFooter slots. Footer outside filled content scroller, safe area and mobile full-width button.",
+    "mainView": "mobileFullWidth/compactActions default false; optional goodMainViewBack and goodMainViewFooter slots. Footer outside filled content scroller, safe area and mobile full-width button. headingDensity=compact puts return navigation and identity in one row with a space.2 content gap. The compact record composition omits its previous large avatar, redundant summary, disclosure, identity menu and footer.",
     "expandable": "Optional bodyMaxHeight CSS length bounds the labeled keyboard-scrollable details body; null retains natural height. Example uses 25dvh."
   },
   "tokens": "Existing table.*, color.*, typography.*, space.* and radius.* roles; no token value changes.",
   "verification": {
     "runtime": "36 tests passed including existing regressions and six mobile model/interaction cases. Browser 1440/390/320 px in both themes verified row opening, entry creation, tab switching and stationary footer during internal scrolling.",
-    "penpot": "Three real published compositions with linked Avatar, Tabs, Table and Button parts; previous IDs preserved. Geometry and theme bindings inspected. Native PNG exports time out; generated SVG omits new text layers, so exported visual parity remains unverified."
+    "penpot": "Three real published compositions with linked Avatar, Tabs, Table and Button parts; previous IDs preserved. Geometry and theme bindings inspected. Native PNG exports time out; generated SVG omits new text layers, so exported visual parity remains unverified. Compact record master updated in place; library/main IDs preserved."
   }
 }

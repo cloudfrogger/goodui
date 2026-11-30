@@ -509,3 +509,5 @@ QR code optionally omits its paper with `transparent=true` while preserving quie
 ## Responsive record workspaces
 
 Table offers optional mobile cards at 700 px container width, semantic lists/dl fields, shared cell templates and row state, independent opening actions, and compact pagination without invented cursor totals. MainView optionally bleeds only mobile content while preserving a compact identity/action row and a safe-area-aware primary footer. Filled Tabs keep their navigation outside the active workspace scroller; underline appearance is optional. Defaults remain unchanged. Application identity, routing, date formatting and record protocols remain outside these generic components. See `design/mobile-workspace-contract.json`.
+
+Compact record headers use optional MainView headingDensity=compact: inline return action, unchanged semantic H1, shared space.3 row gap and space.2 content gap. Full information and editing belong to an existing Details panel when available; duplicate summary/disclosure/menu layers and repeated activity headings are unnecessary. Default heading density is unchanged.

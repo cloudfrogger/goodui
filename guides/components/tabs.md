@@ -48,3 +48,5 @@ Penpot page `29 Tabs` publishes `goodui.tabs.default`, `.icons-badges`, `.overfl
 ## Filled workspaces
 
 `[fillHeight]="true"` gives Tabs the bounded height from MainView. Its header stays outside the active panel, which allocates its remaining height to a filled Table or another workspace. Hidden panels remain hidden and preserve their state. The default remains natural document height. Use `appearance="underline"` for a quiet navigation strip with no filled active-tab surface; `default` preserves the existing style. Both appearances retain keyboard navigation, swiping, overflow arrows and ARIA relationships. Do not compose section navigation from separate stateful Buttons.
+
+Filled panels containing natural-height details scroll when their content exceeds the available height. A filled Table still owns its row scroller; short headers do not add another scrolling page. Put an activity count in its tab's `badge` when that avoids repeating the active section title in a Table header.

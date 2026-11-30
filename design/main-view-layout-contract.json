@@ -20,13 +20,21 @@
         "none"
       ],
       "default": "auto"
+    },
+    "headingDensity": {
+      "values": [
+        "default",
+        "compact"
+      ],
+      "default": "default"
     }
   },
   "semantics": {
     "fillpadded": "Bounded height with main-view.padding (32 px) on each side, and space.4 (16 px) horizontally at viewport widths of 640 px and below. The primary child owns scrolling.",
     "fill": "Bounded height, zero MainView padding at all viewport widths. The primary child owns scrolling.",
     "page": "Content grows and the page scrolls; uses the same responsive inset as fillpadded.",
-    "none": "padding=none removes MainView padding in any layout; child padding, heading spacing, projection, and the layout scroll owner remain independent."
+    "none": "padding=none removes MainView padding in any layout; child padding, heading spacing, projection, and the layout scroll owner remain independent.",
+    "compact": "Inline goodMainViewBack with semantic identity; space.2 content gap, space.3 row gap, existing heading typography. Defaults unchanged."
   },
   "tokens": [
     "main-view.padding",

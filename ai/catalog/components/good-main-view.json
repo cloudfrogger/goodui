@@ -53,6 +53,18 @@
       "kind": "input"
     },
     {
+      "name": "headingDensity",
+      "type": "\"default\" | \"compact\"",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "default",
+        "compact"
+      ],
+      "source": "angular/projects/goodui/src/lib/main-view.ts",
+      "kind": "input"
+    },
+    {
       "name": "subnavItems",
       "type": "readonly GoodSubnavItem[]",
       "required": false,
@@ -90,6 +102,10 @@
     "padding": [
       "auto",
       "none"
+    ],
+    "headingDensity": [
+      "default",
+      "compact"
     ]
   },
   "composition": {

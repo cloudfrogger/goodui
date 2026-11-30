@@ -52,7 +52,7 @@ For conditional heading content, use a single HeadingGroup inside the conditiona
 
 Only direct Heading 1, Summary, Eyebrow, and HeadingGroup children enter the page header. Other direct heading styles remain in the page content. Headings nested in Sections, forms, or Cards remain in the content. MainView preserves HeadingGroup's inner spacing and renders no empty header when none is supplied. An optional direct `good-heading-group` can supply the complete heading composition instead. Project page actions with `[good-main-view-actions]` as before.
 
-MainView accepts `layout`, `padding`, `subnavItems`, `subnavActions`, and `subnavLabel`. Pass the subnav records and actions through these inputs. In page mode, the content area grows with its children. Filled modes allocate the remaining height to one primary workspace. MainView does not impose a card structure. Page layouts containing direct Sections share their centered 1024 px width with the header; free pages retain full content width.
+MainView accepts `layout`, `padding`, `headingDensity`, `mobileFullWidth`, `compactActions`, `subnavItems`, `subnavActions`, and `subnavLabel`. Pass the subnav records and actions through these inputs. In page mode, the content area grows with its children. Filled modes allocate the remaining height to one primary workspace. MainView does not impose a card structure. Page layouts containing direct Sections share their centered 1024 px width with the header; free pages retain full content width.
 
 For a fixed strip above a height-filling workspace, set `layout="fillpadded"` and mark the strip with `goodMainViewToolbar`. MainView keeps the strip outside the flexible workspace; the child below fills the remaining height and owns its scrolling. [ActionBar](action-bar.md) is a ready-made strip.
 
@@ -97,3 +97,18 @@ Project a back link with `goodMainViewBack`. Project the primary action with `go
 Import each projected GoodUI component. Put only short identity text in the heading; use Expandable for secondary details and Dropdown for actions. Long technical IDs belong in details, not the identity heading. The patient record example demonstrates compact identity actions and filled content in both themes and viewport sizes. Its New entry command belongs to the Table header through compact ActionBar; reserve MainViewFooter for actions that span the whole workspace.
 
 When an Expandable occupies the toolbar above a filled workspace, use its optional `bodyMaxHeight="25dvh"` for long details. The expanded labeled region then remains scrollable by keyboard without displacing the primary footer on short screens.
+
+## Compact identity heading
+
+Use `headingDensity="compact"` for a record workspace where content has priority. The return action supplied through `goodMainViewBack` joins the identity row, and the gap before content uses space.2 instead of the default heading gap. Keep a semantic Heading 1; its font size and full readable text remain unchanged. The default density preserves existing layouts. Omit redundant summaries and decorative large avatars when space is limited. Keep full record information and editing in an existing Details tab rather than duplicating it in a disclosure above the tabs.
+
+```html
+<good-main-view layout="fillpadded" [mobileFullWidth]="true" headingDensity="compact">
+  <good-button goodMainViewBack [icon]="backIcon" [iconOnly]="true"
+    ariaLabel="All records" size="small" variant="ghost" (click)="back()" />
+  <good-heading-1>{{ recordName }}</good-heading-1>
+  <good-tabs [fillHeight]="true" appearance="underline">
+    <!-- Working activity and details panels. Put an activity count in its tab badge. -->
+  </good-tabs>
+</good-main-view>
+```
