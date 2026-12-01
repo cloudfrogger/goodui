@@ -310,13 +310,13 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   readonly density = input<'default' | 'compact' | null>(null);
   /** Fill a bounded parent; only rows scroll, with sticky column headings. */
   readonly fillHeight = input(false, { transform: booleanAttribute });
-  /** Cards below 700 px of table width; scroll preserves the existing table presentation. */
+  /** Cards on mobile viewports (up to 640 px) below 700 px of table width; scroll preserves the existing table presentation. */
   readonly mobileLayout = input<'scroll' | 'cards'>('scroll');
   /** Optional explicit open action, independent from row selection, in both presentations. */
   readonly rowActionLabel = input('');
   readonly rowActivated = output<TData>();
   readonly paginationAppearance = input<'default' | 'compact' | 'auto'>('default');
-  readonly cardsActive = computed(() => this.mobileLayout() === 'cards' && this.tableWidth() < 700);
+  readonly cardsActive = computed(() => this.mobileLayout() === 'cards' && this.mobileViewport() && this.tableWidth() < 700);
   readonly compactPagination = computed(() => this.paginationAppearance() === 'compact' || (this.paginationAppearance() === 'auto' && this.tableWidth() < 700));
   readonly compactSummary = computed(() => {
     const config = this.pagination();
@@ -364,6 +364,7 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   private readonly frame = viewChild.required<ElementRef<HTMLElement>>('frame');
   private readonly destroyRef = inject(DestroyRef);
   private readonly tableWidth = signal(0);
+  private readonly mobileViewport = signal(false);
   private pointerStart: { x: number; y: number; id: string } | null = null;
   private dropAfter = false;
   readonly sorting = signal<SortingState>([]);
@@ -539,6 +540,11 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
 
   ngAfterViewInit(): void {
     const frame = this.frame().nativeElement;
+    const media = frame.ownerDocument.defaultView?.matchMedia?.('(max-width: 640px)');
+    const updateViewport = () => this.mobileViewport.set(media?.matches ?? false);
+    updateViewport();
+    media?.addEventListener('change', updateViewport);
+    this.destroyRef.onDestroy(() => media?.removeEventListener('change', updateViewport));
     const measure = () => this.tableWidth.set(frame.getBoundingClientRect().width);
     measure();
     if (typeof ResizeObserver === 'undefined') return;

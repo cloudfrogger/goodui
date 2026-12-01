@@ -89,7 +89,7 @@ class TableDeleteCellComponent {
       </good-section>
       <good-section>
         <good-heading-2>Mobile record cards</good-heading-2>
-        <good-paragraph>Set mobileLayout="cards" to switch below 700 px of table width. Cards reuse cell templates, sorting, filtering, row groups and pagination. Column mobileLabel, mobileHidden and mobileRole configure labeled fields. paginationAppearance="auto" keeps the mobile footer compact; rowActionLabel and rowActivated open a record independently from selection.</good-paragraph>
+        <good-paragraph>Set mobileLayout="cards" to switch on mobile viewports up to 640 px wide when the table is also below 700 px. Desktop layouts retain a native table, including narrow containers beside a sidebar. Cards reuse cell templates, sorting, filtering, row groups and pagination. Column mobileLabel, mobileHidden and mobileRole configure labeled fields. paginationAppearance="auto" keeps the mobile footer compact; rowActionLabel and rowActivated open a record independently from selection.</good-paragraph>
         <good-link route="/examples/patient-records/example">Try the responsive record example and view its complete source</good-link>
       </good-section>
       <section class="showcase-section">

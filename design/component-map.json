@@ -2635,6 +2635,22 @@
       "kind": "component",
       "state": "page",
       "runtimeContract": "design/tabs-contract.json"
+    },
+    {
+      "penpotName": "goodui.tabs.actions",
+      "penpotId": "0ed5326d-0eac-802a-8009-0828de01ddf1",
+      "angularSelector": "good-tabs",
+      "kind": "component",
+      "state": "actions",
+      "runtimeContract": "design/tabs-contract.json"
+    },
+    {
+      "penpotName": "goodui.tabs.actions-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-0828de506b83",
+      "angularSelector": "good-tabs",
+      "kind": "component",
+      "state": "actions-mobile",
+      "runtimeContract": "design/tabs-contract.json"
     }
   ],
   "variantManifests": [

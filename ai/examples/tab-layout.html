@@ -1,5 +1,12 @@
 <good-main-view layout="fillpadded">
-  <good-tabs [fillHeight]="true" appearance="underline" ariaLabel="Workspace sections">
+  <good-tabs [fillHeight]="true" appearance="underline" ariaLabel="Workspace sections" [(activeId)]="activeTab">
+    <good-action-group goodTabsActions spacing="small" ariaLabel="Section controls">
+      @if (activeTab() === 'details') {
+        <good-switch label="Alerts" [showLabel]="true" size="small" [(checked)]="alerts" />
+      } @else {
+        <good-button size="small" (click)="refreshed.set(refreshed() + 1)">Refresh</good-button>
+      }
+    </good-action-group>
     <good-tab value="records" label="Records" layout="fill">
       <good-table label="Records" [data]="rows" [columns]="columns" [fillHeight]="true" />
     </good-tab>

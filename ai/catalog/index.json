@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.99",
+  "version": "0.0.100",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1513,7 +1513,7 @@
         "symbol": "GoodTabComponent"
       },
       "usageGuide": "guides/components/tabs.md",
-      "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content.",
+      "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content. Project section controls through the optional `goodTabsActions` slot.",
       "penpotCount": 3
     },
     {
@@ -1537,8 +1537,8 @@
         "symbol": "GoodTabsComponent"
       },
       "usageGuide": "guides/components/tabs.md",
-      "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content.",
-      "penpotCount": 4
+      "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content. Project section controls through the optional `goodTabsActions` slot.",
+      "penpotCount": 6
     },
     {
       "selector": "good-textarea",

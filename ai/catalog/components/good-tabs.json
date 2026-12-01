@@ -70,6 +70,7 @@
   },
   "composition": {
     "projectedContent": [
+      "[goodTabsActions]",
       "good-tab"
     ],
     "relatedSelectors": [
@@ -83,7 +84,7 @@
   },
   "usageGuide": "guides/components/tabs.md",
   "usage": {
-    "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content.",
+    "summary": "`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance=\"underline\"` provides a quiet navigation strip. Choose `layout=\"fill\"`, `\"fillpadded\"`, or `\"page\"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content. Project section controls through the optional `goodTabsActions` slot.",
     "examples": [
       "ai/examples/tab-layout.html"
     ]
@@ -115,6 +116,20 @@
       "penpotId": "0ed5326d-0eac-802a-8009-06d54bfcccd5",
       "kind": "component",
       "state": "fill",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.tabs.actions",
+      "penpotId": "0ed5326d-0eac-802a-8009-0828de01ddf1",
+      "kind": "component",
+      "state": "actions",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.tabs.actions-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-0828de506b83",
+      "kind": "component",
+      "state": "actions-mobile",
       "owner": null
     }
   ],

@@ -188,7 +188,7 @@ if (listboxContract.family !== 'goodui.listbox' || listboxContract.selector !== 
   throw new Error('Invalid Listbox design contract or Penpot mapping.');
 }
 if (tabsContract.page !== '29 Tabs' || !/^[0-9a-f-]{36}$/.test(tabsContract.pageId) ||
-    tabsContract.families.length !== 6 || new Set(tabsContract.families.map(entry => entry.id)).size !== 6 ||
+    tabsContract.families.length !== 8 || new Set(tabsContract.families.map(entry => entry.id)).size !== 8 ||
     tabsContract.families.some(entry => !/^[0-9a-f-]{36}$/.test(entry.id) ||
       map.componentMappings.find(mapping => mapping.penpotName === entry.name)?.penpotId !== entry.id ||
       map.componentMappings.find(mapping => mapping.penpotName === entry.name)?.angularSelector !== entry.selector)) {

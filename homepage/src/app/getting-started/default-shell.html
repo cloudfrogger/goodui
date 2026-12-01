@@ -16,7 +16,8 @@
     <good-link route="/examples/patient-records/example">Open the responsive record workspace and its complete source</good-link>
     <good-heading-2>Choose layout per tab panel</good-heading-2>
     <good-paragraph>Set <code>layout</code> on each <code>good-tab</code>: <code>fill</code> for an edge-to-edge Table or viewer, <code>fillpadded</code> for a compact 16 px inset around a filled workspace, and <code>page</code> for natural-height forms and details. Panel insets stay 16 px on desktop and mobile. Tabs <code>fillHeight</code> bounds the set; page panels own scrolling. Existing tabs retain <code>fill</code> as their default. No extra Card or application CSS is needed for spacing.</good-paragraph>
-    <good-link route="/components/tabs">Explore tab panel layouts</good-link>
+    <good-paragraph>Project existing Buttons, Dropdowns or Switches in a direct child with <code>goodTabsActions</code> to put actions beside the tabs. The application chooses them from the active tab. Tabs scroll independently; compact actions remain on the right, and larger groups wrap when needed.</good-paragraph>
+    <good-link route="/components/tabs">Explore tab panel layouts and actions</good-link>
     <good-heading-2>Choose a MainView layout</good-heading-2>
     <good-prose>
       <good-paragraph><code>fillpadded</code> is the default: one workspace fills the remaining height inside the responsive page inset. Choose <code>fill</code> for the entire content area without MainView padding, or <code>page</code> for content that grows and scrolls normally. These options use the same shell and projected content.</good-paragraph>

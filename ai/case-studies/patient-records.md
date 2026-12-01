@@ -8,7 +8,7 @@ The supplied patient reference establishes the hierarchy: named identity, option
 
 - MainView uses `headingDensity="compact"` with an inline return button and a semantic name heading. No redundant summary, large identity avatar, details disclosure or identity action dropdown occupies the content area.
 - Filled underlined Tabs contain Activity (`layout="fill"`), Documents (`layout="fillpadded"`) and Details (`layout="page"`). Documents and Details use the shared 16 px panel inset on all screen sizes; Documents allocates remaining height to its Table while Details keeps natural-height content and scrolls inside its panel. Activity carries its count in a tab Badge; its Table has no duplicate visible title. The empty document count is omitted.
-- Table uses mobile cards, compact pagination and a compact ActionBar for New entry and filtering. Opening is independent from selection; empty/loading templates stay outside its data scroller.
+- Table uses cards only on mobile viewports up to 640 px, native tables on desktop (including narrow sidebar layouts), compact pagination and a compact ActionBar for New entry and filtering. Opening is independent from selection; empty/loading templates stay outside its data scroller.
 - Details owns all demographics, contact information, Edit and View source. A long details panel scrolls, including on short screens.
 - FormRow, Input, DateInput, InputPhone, Select, Textarea and Modal implement edit drafts and new entries. Cancel discards drafts; validators prevent invalid saves.
 - Documents use Input's native file selection, in-memory download/removal, and no upload service. Reloading restores the demo.

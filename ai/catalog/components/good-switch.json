@@ -148,7 +148,8 @@
   "usage": {
     "summary": "`good-switch` is a reusable on/off control for a setting that takes effect immediately. Its visible track and thumb come from the Penpot `goodui.switch` component. The component keeps the label, hit area, focus ring, and input behavior together, so pages do not need custom alignment or click handling.",
     "examples": [
-      "ai/examples/settings.html"
+      "ai/examples/settings.html",
+      "ai/examples/tab-layout.html"
     ]
   },
   "penpot": [

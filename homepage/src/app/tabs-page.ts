@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, GoodParagraphComponent, GoodTabActivation, GoodTabComponent, GoodTabsComponent, LucideBell, LucideFileText, LucideSettings, GoodHeading1Component, GoodSummaryComponent } from '@cloudfrogger/goodui';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { GoodActionGroupComponent, GoodDropdownComponent, GoodSwitchComponent, LucideEllipsis, GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, GoodParagraphComponent, GoodTabActivation, GoodTabComponent, GoodTabsComponent, LucideBell, LucideFileText, LucideSettings, GoodHeading1Component, GoodSummaryComponent } from '@cloudfrogger/goodui';
 
 @Component({
   selector: 'showcase-tabs-page',
   standalone: true,
-  imports: [GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, GoodParagraphComponent, GoodTabComponent, GoodTabsComponent, GoodHeading1Component, GoodSummaryComponent],
+  imports: [GoodActionGroupComponent, GoodDropdownComponent, GoodSwitchComponent, GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, GoodParagraphComponent, GoodTabComponent, GoodTabsComponent, GoodHeading1Component, GoodSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <good-main-view layout="page">
@@ -18,6 +18,25 @@ import { GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, Goo
         <good-tab value="page" label="Page" layout="page"><good-paragraph>Details and form controls retain their natural height.</good-paragraph></good-tab>
       </good-tabs>
       <good-code-block [code]="layoutCode" language="html" title="Choose layout per panel" />
+      <section class="showcase-section">
+        <div class="showcase-section-heading"><h2>Actions beside the active tab</h2><p>Project existing controls with goodTabsActions. The application chooses actions from activeId; the action area stays outside the horizontally scrolling tabs. Compact controls stay on the right; larger groups wrap below when space is limited.</p></div>
+        <good-tabs ariaLabel="Tabs with actions" [(activeId)]="actionTab">
+          <good-action-group goodTabsActions spacing="small" ariaLabel="Section controls">
+            @if (actionTab() === 'settings') {
+              <good-switch label="Alerts" [showLabel]="true" size="small" [(checked)]="alerts" />
+            } @else {
+              <good-button size="small" variant="outline" (click)="actionMessage.set('Refreshed ' + actionTab())">Refresh</good-button>
+            }
+            <good-dropdown [icon]="moreIcon" [iconOnly]="true" [showChevron]="false" size="small"
+              ariaLabel="Section actions" menuLabel="Section actions" [items]="sectionActions()" (itemSelected)="actionMessage.set($event.label)" />
+          </good-action-group>
+          @for (section of actionSections; track section.value) {
+            <good-tab [value]="section.value" [label]="section.label" layout="page"><good-paragraph>{{ section.label }} content. Actions belong to this application.</good-paragraph></good-tab>
+          }
+        </good-tabs>
+        <good-paragraph>{{ actionMessage() }}</good-paragraph>
+        <good-code-block [code]="actionsCode" language="html" title="Application-owned tab actions" />
+      </section>
       <section class="showcase-section">
         <div class="showcase-section-heading">
           <h2>Start with two panels</h2>
@@ -75,6 +94,24 @@ import { GoodButtonComponent, GoodCodeBlockComponent, GoodMainViewComponent, Goo
   `,
 })
 export class TabsPageComponent {
+  readonly actionTab = signal<string | null>('overview');
+  readonly alerts = signal(false);
+  readonly moreIcon = LucideEllipsis;
+  readonly actionMessage = signal('Choose a section or use its actions.');
+  readonly actionSections = [{ value: 'overview', label: 'Overview' }, { value: 'activity', label: 'Recent activity' }, { value: 'documents', label: 'Documents' }, { value: 'settings', label: 'Settings' }, { value: 'history', label: 'Full history' }];
+  readonly sectionActions = computed(() => [{ id: 'export', label: 'Export ' + this.actionTab() }, { id: 'help', label: 'Help with ' + this.actionTab() }]);
+  readonly actionsCode = `<good-tabs [(activeId)]="activeTab" ariaLabel="Workspace sections">
+  <good-action-group goodTabsActions spacing="small" ariaLabel="Section controls">
+    @if (activeTab() === 'settings') {
+      <good-switch label="Alerts" [showLabel]="true" [(checked)]="alerts" />
+    } @else {
+      <good-button size="small" (click)="refresh()">Refresh</good-button>
+    }
+    <good-dropdown ariaLabel="Section actions" [items]="actions()" (itemSelected)="runAction($event)" />
+  </good-action-group>
+  <good-tab value="overview" label="Overview">Overview content</good-tab>
+  <good-tab value="settings" label="Settings">Settings content</good-tab>
+</good-tabs>`;
   readonly fileIcon = LucideFileText;
   readonly bellIcon = LucideBell;
   readonly settingsIcon = LucideSettings;

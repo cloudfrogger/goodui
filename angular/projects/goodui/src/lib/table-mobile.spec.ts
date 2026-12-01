@@ -1,3 +1,4 @@
+import { afterEach, vi } from 'vitest';
 import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { GoodTableComponent, GoodTableCellDirective, type GoodTablePagination } from './table';
@@ -19,8 +20,26 @@ class MobileFixture {
  readonly muted = (r:{group:string})=>r.group==='closed';
  readonly opened:string[]=[];cellClicks=0;
 }
-function setup(){const f=TestBed.createComponent(MobileFixture);f.detectChanges();return {f,host:f.nativeElement as HTMLElement,table:f.componentInstance.table()};}
+function mockViewport(mobile: boolean) {
+ const media = new EventTarget() as MediaQueryList;
+ Object.defineProperty(media, 'matches', { configurable: true, value: mobile });
+ vi.stubGlobal('matchMedia', () => media);
+ return media;
+}
+afterEach(() => vi.unstubAllGlobals());
+function setup(mobile = true){const media = mockViewport(mobile);const f=TestBed.createComponent(MobileFixture);f.detectChanges();return {f,host:f.nativeElement as HTMLElement,table:f.componentInstance.table(),media};}
 describe('Table mobile records',()=>{
+ it('keeps narrow desktop containers as tables and preserves selection and filtering across viewport changes',()=>{
+  const {f,host,table,media}=setup(false);
+  (table as any).tableWidth.set(450);table.setSearch('Alpha');f.componentInstance.selected.set('a');f.detectChanges();
+  expect(host.querySelector('table')).not.toBeNull();expect(host.querySelector('.good-table-cards')).toBeNull();
+  Object.defineProperty(media,'matches',{configurable:true,value:true});media.dispatchEvent(new Event('change'));f.detectChanges();
+  expect(host.querySelector('table')).toBeNull();expect(host.querySelectorAll('.good-table-record')).toHaveLength(1);
+  expect(host.querySelector('.good-table-record')?.getAttribute('data-selected')).toBe('true');
+  Object.defineProperty(media,'matches',{configurable:true,value:false});media.dispatchEvent(new Event('change'));f.detectChanges();
+  expect(host.querySelector('table')).not.toBeNull();expect(f.componentInstance.selected()).toBe('a');
+  expect(table.table.getRowModel().rows).toHaveLength(1);
+ });
  it('renders one semantic representation and reuses rich cells, grouping and labeled fields',()=>{
   const {f,host,table}=setup();expect(host.querySelector('table')).toBeNull();expect(host.querySelectorAll('li.good-table-record')).toHaveLength(2);
   expect(host.querySelectorAll('dt')).toHaveLength(2);expect(host.querySelector('dt')?.textContent).toBe('Name');expect(host.querySelectorAll('strong')).toHaveLength(2);

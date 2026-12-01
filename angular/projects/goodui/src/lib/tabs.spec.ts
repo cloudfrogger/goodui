@@ -3,6 +3,9 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { LucideBell } from '@lucide/angular';
 import { describe, expect, it, vi } from 'vitest';
+import { GoodActionGroupComponent } from './action-group';
+import { GoodButtonComponent } from './button';
+import { GoodSwitchComponent } from './switch';
 import { GoodTabActivation, GoodTabLayout, GoodTabComponent, GoodTabsComponent } from './tabs';
 
 @Component({
@@ -49,7 +52,46 @@ class LayoutHost {
   readonly layout = signal<GoodTabLayout>('fill');
 }
 
+@Component({
+  standalone: true, imports: [GoodTabsComponent, GoodTabComponent, GoodActionGroupComponent, GoodButtonComponent, GoodSwitchComponent],
+  template: `<good-tabs [(activeId)]="activeId">
+    @if (showActions()) {
+      <good-action-group goodTabsActions>
+        @if (activeId() === 'settings') { <good-switch label="Alerts" [(checked)]="alerts" /> }
+        @else { <good-button (click)="refreshes = refreshes + 1">Refresh</good-button> }
+      </good-action-group>
+    }
+    <good-tab value="overview" label="Overview">Overview</good-tab>
+    <good-tab value="settings" label="Settings">Settings</good-tab>
+  </good-tabs>`,
+})
+class ActionsHost {
+  readonly activeId = signal<string | null>('overview');
+  readonly showActions = signal(true);
+  readonly alerts = signal(false);
+  refreshes = 0;
+}
+
 describe('GoodTabsComponent', () => {
+  it('projects application-owned actions outside the scrolling tablist without changing selection', () => {
+    const fixture = TestBed.configureTestingModule({ imports: [ActionsHost] }).createComponent(ActionsHost);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const actions = host.querySelector('.good-tabs-actions')!;
+    expect(host.querySelector('[role="tablist"]')!.contains(actions)).toBe(false);
+    expect(actions.querySelector('good-button')).not.toBeNull();
+    (actions.querySelector('button') as HTMLButtonElement).click();fixture.detectChanges();
+    expect(fixture.componentInstance.refreshes).toBe(1);
+    expect(fixture.componentInstance.activeId()).toBe('overview');
+    fixture.componentInstance.activeId.set('settings');fixture.detectChanges();
+    (actions.querySelector('input') as HTMLInputElement).click();fixture.detectChanges();
+    expect(fixture.componentInstance.alerts()).toBe(true);
+    expect(fixture.componentInstance.activeId()).toBe('settings');
+    fixture.componentInstance.showActions.set(false);fixture.detectChanges();
+    expect(actions.children.length).toBe(0);
+    expect(host.querySelectorAll('[role="tab"]')).toHaveLength(2);
+  });
+
   it('preserves projected form state across layout and tab changes', () => {
     const fixture = TestBed.configureTestingModule({ imports: [LayoutHost] }).createComponent(LayoutHost);
     fixture.detectChanges();

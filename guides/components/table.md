@@ -408,7 +408,7 @@ The runtime contract and Penpot verification status are recorded in [table row g
 
 ## Mobile record cards
 
-Set `mobileLayout="cards"` to render records as semantic lists and label/value pairs below **700 px of Table container width**. Wider containers keep the native table. The default `scroll` retains the existing table at every width. Only one representation is rendered; sorting, search, groups, pagination, loading, empty templates and row IDs use the same row model. Server modes still describe only supplied records.
+Set `mobileLayout="cards"` to render records as semantic lists and label/value pairs only on **mobile viewports up to 640 px wide**, when the Table container is also below 700 px. Desktop viewports keep the native table even in a narrow sidebar or split pane; the table scrolls horizontally within its own frame when needed. The default `scroll` retains the existing table at every width. Only one representation is rendered; sorting, search, groups, pagination, loading, empty templates and row IDs use the same row model. Server modes still describe only supplied records.
 
 ```html
 <good-table title="Activity" label="Activity records" [data]="rows" [columns]="columns"
@@ -428,6 +428,6 @@ Keep record-creation actions in `goodTableActions` using `good-action-bar appear
 
 In mobile cards, the title retains its natural width and actions wrap to the next header line when needed; do not shrink a short heading into a vertical stack beside creation and filter controls.
 
-Table scroll regions establish the containing block for visually hidden absolute labels, including leading card labels and emphasis descriptions. Keep that containing block: otherwise Firefox can count offscreen labels in document overflow, producing blank space below a correctly bounded workspace. Browser verification must compare document scroll height against the viewport, not only MainView/Table dimensions. In a GoodUI checkout, run `npm --prefix homepage run test:browser` after building the homepage; it covers Firefox and Chromium in both themes and includes the narrow desktop card breakpoint.
+Table scroll regions establish the containing block for visually hidden absolute labels, including leading card labels and emphasis descriptions. Keep that containing block: otherwise Firefox can count offscreen labels in document overflow, producing blank space below a correctly bounded workspace. Browser verification must compare document scroll height against the viewport, not only MainView/Table dimensions. In a GoodUI checkout, run `npm --prefix homepage run test:browser` after building the homepage; it covers Firefox and Chromium in both themes and verifies native tables on narrow desktop layouts and cards at the 640 px viewport boundary.
 
 Install the browser binaries once with `npx playwright install chromium firefox` from the `homepage/` directory. CI installs the browser system dependencies and runs the same regression after its homepage build. The check includes a short viewport and verifies that scrolling stays inside the record region.

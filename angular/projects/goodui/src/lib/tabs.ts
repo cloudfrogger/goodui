@@ -55,37 +55,40 @@ export class GoodTabComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-tabs', '[attr.data-fill-height]': 'fillHeight()', '[attr.data-appearance]': 'appearance()' },
   template: `
-    <div class="good-tabs-bar">
-      @if (overflow()) {
-        <button type="button" class="good-tabs-scroll-button" aria-label="Scroll tabs left"
-          [attr.aria-controls]="tablistId" [disabled]="!canScrollLeft()" (click)="scrollTabs(-1)">
-          <svg [lucideIcon]="chevronLeft" [size]="16" aria-hidden="true"></svg>
-        </button>
-      }
-      <div #tablist class="good-tabs-list" role="tablist" aria-orientation="horizontal"
-        [id]="tablistId" [attr.aria-label]="ariaLabel()" [attr.data-dragging]="dragging() ? 'true' : null"
-        (scroll)="measure()" (pointerdown)="onPointerDown($event)"
-        (pointermove)="onPointerMove($event)" (pointerup)="onPointerUp($event)"
-        (pointercancel)="onPointerCancel($event)">
-        @for (tab of readyTabs(); track tab.panelDomId) {
-          <button type="button" class="good-tabs-trigger" role="tab"
-            [id]="tab.tabDomId" [attr.aria-controls]="tab.panelDomId"
-            [attr.aria-selected]="activeTab() === tab" [tabIndex]="activeTab() === tab ? 0 : -1"
-            [disabled]="tab.disabled()" (click)="onTabClick($event, tab)" (keydown)="onTabKeydown($event, tab)">
-            @if (tab.icon(); as icon) { <svg class="good-tabs-icon" [lucideIcon]="icon" [size]="16" aria-hidden="true"></svg> }
-            <span class="good-tabs-label">{{ tab.label() }}</span>
-            @if (tab.badge() !== null) {
-              <good-badge [label]="badgeLabel(tab)" [color]="tab.badgeColor()" variant="light" size="small" />
-            }
+    <div class="good-tabs-header">
+      <div class="good-tabs-bar">
+        @if (overflow()) {
+          <button type="button" class="good-tabs-scroll-button" aria-label="Scroll tabs left"
+            [attr.aria-controls]="tablistId" [disabled]="!canScrollLeft()" (click)="scrollTabs(-1)">
+            <svg [lucideIcon]="chevronLeft" [size]="16" aria-hidden="true"></svg>
+          </button>
+        }
+        <div #tablist class="good-tabs-list" role="tablist" aria-orientation="horizontal"
+          [id]="tablistId" [attr.aria-label]="ariaLabel()" [attr.data-dragging]="dragging() ? 'true' : null"
+          (scroll)="measure()" (pointerdown)="onPointerDown($event)"
+          (pointermove)="onPointerMove($event)" (pointerup)="onPointerUp($event)"
+          (pointercancel)="onPointerCancel($event)">
+          @for (tab of readyTabs(); track tab.panelDomId) {
+            <button type="button" class="good-tabs-trigger" role="tab"
+              [id]="tab.tabDomId" [attr.aria-controls]="tab.panelDomId"
+              [attr.aria-selected]="activeTab() === tab" [tabIndex]="activeTab() === tab ? 0 : -1"
+              [disabled]="tab.disabled()" (click)="onTabClick($event, tab)" (keydown)="onTabKeydown($event, tab)">
+              @if (tab.icon(); as icon) { <svg class="good-tabs-icon" [lucideIcon]="icon" [size]="16" aria-hidden="true"></svg> }
+              <span class="good-tabs-label">{{ tab.label() }}</span>
+              @if (tab.badge() !== null) {
+                <good-badge [label]="badgeLabel(tab)" [color]="tab.badgeColor()" variant="light" size="small" />
+              }
+            </button>
+          }
+        </div>
+        @if (overflow()) {
+          <button type="button" class="good-tabs-scroll-button" aria-label="Scroll tabs right"
+            [attr.aria-controls]="tablistId" [disabled]="!canScrollRight()" (click)="scrollTabs(1)">
+            <svg [lucideIcon]="chevronRight" [size]="16" aria-hidden="true"></svg>
           </button>
         }
       </div>
-      @if (overflow()) {
-        <button type="button" class="good-tabs-scroll-button" aria-label="Scroll tabs right"
-          [attr.aria-controls]="tablistId" [disabled]="!canScrollRight()" (click)="scrollTabs(1)">
-          <svg [lucideIcon]="chevronRight" [size]="16" aria-hidden="true"></svg>
-        </button>
-      }
+      <div class="good-tabs-actions"><ng-content select="[goodTabsActions]" /></div>
     </div>
     <div class="good-tabs-content"><ng-content select="good-tab" /></div>
   `,

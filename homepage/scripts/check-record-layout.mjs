@@ -29,7 +29,7 @@ try {
   for (const [name, engine] of [['Firefox', firefox], ['Chromium', chromium]]) {
     const browser = await engine.launch();
     try {
-      for (const [width, height] of [[1440, 844], [1000, 844], [390, 844], [320, 844], [390, 568]]) for (const theme of ['light', 'dark']) {
+      for (const [width, height] of [[1440, 844], [1000, 844], [641, 844], [640, 844], [390, 844], [320, 844], [390, 568]]) for (const theme of ['light', 'dark']) {
         const page = await browser.newPage({ viewport: { width, height } });
         try {
           await page.context().addCookies([{ name: 'goodui-theme', value: theme, url: base }]);
@@ -45,6 +45,14 @@ try {
             assert.equal(size.windowY, 0, `${name}: workspace must scroll internally`);
           };
           await check();
+          const activity = page.locator('good-tab:not([hidden]) good-table');
+          await activity.locator(width > 640 ? 'table' : '.good-table-cards').waitFor();
+          assert.equal(await activity.locator('table').count(), width > 640 ? 1 : 0, `${name} ${width}: desktop must retain native table`);
+          assert.equal(await activity.locator('.good-table-cards').count(), width <= 640 ? 1 : 0);
+          if (process.env.GOODUI_BROWSER_ARTIFACTS && name === 'Chromium' && [1000, 641, 640, 390].includes(width) && height === 844) {
+            await mkdir(process.env.GOODUI_BROWSER_ARTIFACTS, { recursive: true });
+            await page.screenshot({ path: path.join(process.env.GOODUI_BROWSER_ARTIFACTS, `activity-${width}-${theme}.png`) });
+          }
           const cards = page.locator('.good-table-card-scroll');
           if (await cards.isVisible()) {
             await cards.evaluate(el => { el.scrollTop = 300; });
@@ -101,6 +109,62 @@ try {
           await page.locator('good-tab:not([hidden]) good-table').getByText('example-document.txt', { exact: true }).waitFor();
           await check();
           console.log(`PASS ${name} ${width}x${height} ${theme}: document bounded, inner scrolling, panel insets, filled documents, retained upload and reachable editing`);
+        } finally { await page.close(); }
+      }
+      for (const width of [1440, 390, 320]) for (const theme of ['light', 'dark']) {
+        const page = await browser.newPage({ viewport: { width, height: 844 } });
+        try {
+          await page.context().addCookies([{ name: 'goodui-theme', value: theme, url: base }]);
+          await page.goto(`${base}/components/tabs`);
+          const list = page.getByRole('tablist', { name: 'Tabs with actions', exact: true });
+          await list.waitFor();
+          const tabs = page.locator('good-tabs').filter({ has: list });
+          const actions = tabs.locator('.good-tabs-actions');
+          await actions.getByRole('button', { name: 'Refresh', exact: true }).click();
+          await page.getByText('Refreshed overview', { exact: true }).waitFor();
+          const before = await actions.boundingBox();
+          await list.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+          const after = await actions.boundingBox();
+          assert(Math.abs(before.x - after.x) <= 1, 'Actions must not move with the tab scroller');
+          assert(after.x >= 0 && after.x + after.width <= width + 1, 'Actions must stay inside the viewport');
+          if (width <= 390) {
+            assert(await list.evaluate(el => el.scrollWidth > el.clientWidth), 'Mobile tabs must scroll independently');
+            assert(await list.evaluate(el => el.clientWidth >= 112), 'Keep enough room to read a tab label beside scroll controls');
+          }
+          await list.getByRole('tab', { name: 'Settings', exact: true }).click();
+          const alerts = actions.getByRole('switch', { name: 'Alerts', exact: true });
+          await alerts.click();
+          assert(await alerts.isChecked());
+          assert.equal(await list.getByRole('tab', { name: 'Settings', exact: true }).getAttribute('aria-selected'), 'true');
+          const menuButton = actions.getByRole('button', { name: 'Section actions', exact: true });
+          await menuButton.click();
+          const item = page.getByRole('menuitem', { name: 'Export settings', exact: true });
+          await item.waitFor();
+          const itemBox = await item.boundingBox();
+          assert(itemBox.x >= 0 && itemBox.x + itemBox.width <= width + 1, 'Dropdown must remain reachable without clipping');
+          await item.click();
+          await page.getByText('Export settings', { exact: true }).waitFor();
+          await menuButton.press('ArrowLeft');
+          assert.equal(await list.getByRole('tab', { name: 'Settings', exact: true }).getAttribute('aria-selected'), 'true');
+          await list.getByRole('tab', { name: 'Settings', exact: true }).press('ArrowRight');
+          await actions.getByRole('button', { name: 'Refresh', exact: true }).waitFor();
+          assert.equal(await list.getByRole('tab', { name: 'Full history', exact: true }).getAttribute('aria-selected'), 'true');
+          await page.waitForFunction(() => {
+            const list = document.querySelector('[role="tablist"][aria-label="Tabs with actions"]');
+            const selected = list?.querySelector('[aria-selected="true"]');
+            if (!list || !selected) return false;
+            const strip = list.getBoundingClientRect(), tab = selected.getBoundingClientRect();
+            return tab.left >= strip.left - 1 && tab.right <= strip.right + 1;
+          });
+          const empty = page.locator('good-tabs').filter({ has: page.getByRole('tablist', { name: 'Profile tabs', exact: true }) });
+          assert.equal(await empty.locator('.good-tabs-actions').evaluate(el => getComputedStyle(el).display), 'none');
+          assert(await empty.locator('.good-tabs-header').evaluate(el => Math.abs(el.getBoundingClientRect().height - el.querySelector('.good-tabs-bar').getBoundingClientRect().height) <= 1));
+          if (process.env.GOODUI_BROWSER_ARTIFACTS) {
+            await mkdir(process.env.GOODUI_BROWSER_ARTIFACTS, { recursive: true });
+            await list.scrollIntoViewIfNeeded();
+            await page.screenshot({ path: path.join(process.env.GOODUI_BROWSER_ARTIFACTS, `tabs-actions-${name}-${width}-${theme}.png`) });
+          }
+          console.log(`PASS ${name} tabs actions ${width} ${theme}: independent scrolling, button/dropdown/switch, active-tab state, keyboard and empty slot`);
         } finally { await page.close(); }
       }
     } finally { await browser.close(); }

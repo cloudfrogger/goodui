@@ -39,6 +39,20 @@
       "mainInstanceId": "0ed5326d-0eac-802a-8009-06f0dd1f85d5",
       "selector": "good-tab",
       "state": "page"
+    },
+    {
+      "name": "goodui.tabs.actions",
+      "id": "0ed5326d-0eac-802a-8009-0828de01ddf1",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0828ddb1f9c8",
+      "selector": "good-tabs",
+      "state": "actions"
+    },
+    {
+      "name": "goodui.tabs.actions-mobile",
+      "id": "0ed5326d-0eac-802a-8009-0828de506b83",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-0828de049156",
+      "selector": "good-tabs",
+      "state": "actions-mobile"
     }
   ],
   "runtime": {
@@ -57,7 +71,12 @@
       "fillpadded": "space.4 (16 px) inset on all sides at every width; filled children take remaining height and fixed controls retain height",
       "page": "space.4 inset; children retain natural height; bounded panel owns scrolling"
     },
-    "height": "Tabs fillHeight bounds the set independently of panel layout; unbounded panels grow naturally. Projected controls remain mounted across selection and layout changes."
+    "height": "Tabs fillHeight bounds the set independently of panel layout; unbounded panels grow naturally. Projected controls remain mounted across selection and layout changes.",
+    "actions": {
+      "projection": "Optional direct child [goodTabsActions], outside the tablist/scroller. No directive import. Existing Button/Dropdown/Switch controls and application-owned activeId state.",
+      "layout": "Compact actions remain right aligned beside independently scrolling tabs. Larger action groups wrap below when needed; no clipping or forced horizontal action scrolling. Empty projection has no extra space.",
+      "keyboard": "Controls keep native focus and keyboard behavior. Arrow navigation and drag belong only to the tablist."
+    }
   },
   "visualTokens": [
     "color.border",
@@ -69,7 +88,7 @@
     "space.4"
   ],
   "verification": {
-    "penpot": "Published linked Table and DetailList panel compositions; space.4 padding bindings, inset geometry and both theme bindings inspected. Native PNG exports previously time out and generated SVG omits text, so full exported visual parity remains unverified.",
-    "runtime": "Seven Tabs tests pass, including retained drafts across layout/selection changes. Twenty Firefox/Chromium cases cover five desktop/mobile viewport sizes in both themes: document bounds, 16 px insets, remaining-height document Table, retained file selection and reachable detail editing. Desktop/mobile screenshots inspected."
+    "penpot": "Published panel layouts and two linked Tabs/Button action compositions; stable IDs, inset/control token bindings and desktop/mobile geometry inspected in both themes. Existing native PNG export timeouts and generated SVG text omissions still prevent a full exported visual parity claim.",
+    "runtime": "Eight Tabs and seven Table mobile tests pass. Forty Firefox/Chromium cases cover seven workspace sizes plus desktop/390/320 px action examples in both themes: native desktop tables, 640/641 px boundary, document bounds, panel insets, retained inputs, independent tab scrolling, fixed action position, Button/Dropdown/Switch state, keyboard selection and empty action slots. Desktop/mobile screenshots inspected."
   }
 }

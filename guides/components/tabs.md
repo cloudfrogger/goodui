@@ -1,6 +1,6 @@
 # Tabs
 
-`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance="underline"` provides a quiet navigation strip. Choose `layout="fill"`, `"fillpadded"`, or `"page"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content.
+`good-tabs` displays a horizontal row of tabs and one content panel at a time. Put each panel in a `good-tab`. Give every tab a stable `value` and a visible `label`. Optional `fillHeight` supports bounded workspaces, and `appearance="underline"` provides a quiet navigation strip. Choose `layout="fill"`, `"fillpadded"`, or `"page"` independently per panel for edge-to-edge workspaces, inset workspaces, or natural-height content. Project section controls through the optional `goodTabsActions` slot.
 
 By default (`layout="fill"`), the active panel has no frame or inner padding. Place a `good-table`, `good-card`, or other complete component directly inside it; that component keeps its own surface and spacing. A quiet rule below the content marks the end of the tab set. The tab heading retains its selected underline and the rule below the tab row.
 
@@ -81,3 +81,28 @@ Panel insets use the shared `space.4` token in both themes and on desktop and mo
 Without `fillHeight`, all modes grow with their content. With `fillHeight`, keep a bounded ancestor such as MainView. In fill modes a child opts into the remaining space with its own `fillHeight`; other controls retain their height. In page mode, leave child `fillHeight` off so the panel owns scrolling. Switching tabs or changing layout preserves projected controls and their state. Existing applications need no migration: the default remains `fill`.
 
 The compiled agent example is [tab-layout.ts](../../ai/examples/tab-layout.ts) with its [template](../../ai/examples/tab-layout.html). The [patient records example](../../homepage/src/app/examples/patient-records/patient-records-page.html) demonstrates all three modes without application layout CSS.
+
+## Actions in the tab row
+
+Project existing controls directly into `good-tabs` with the `goodTabsActions` attribute. This is a projection slot, not a component or directive to import. It sits on the right, outside the tablist and its horizontal scroller. Use `good-action-group` when several controls share the slot. Import the Button, Dropdown, Switch, and ActionGroup components you use.
+
+```html
+<good-tabs ariaLabel="Workspace sections" [(activeId)]="activeTab">
+  <good-action-group goodTabsActions spacing="small" ariaLabel="Section controls">
+    @if (activeTab() === 'settings') {
+      <good-switch label="Alerts" [showLabel]="true" size="small" [(checked)]="alerts" />
+    } @else {
+      <good-button size="small" (click)="refresh()">Refresh</good-button>
+    }
+    <good-dropdown ariaLabel="Section actions" [items]="actions()" (itemSelected)="runAction($event)" />
+  </good-action-group>
+  <good-tab value="overview" label="Overview">Overview content</good-tab>
+  <good-tab value="settings" label="Settings">Settings content</good-tab>
+</good-tabs>
+```
+
+The application owns the active-tab actions, state, permissions, and handlers. Tabs does not infer actions from a panel or change selection when a control is used. Controls keep their native keyboard behavior and remain outside the tablist's arrow-key handling and drag gestures. Dropdown panels are not clipped by the tab scroller.
+
+On mobile, compact actions remain on the right while only the tabs scroll. The header reserves room for readable tab labels. Larger action groups wrap below the tab row when needed and remain reachable. Prefer a named icon-only Dropdown for many actions; supply `ariaLabel` and retain normal control hit areas. The slot does not automatically hide actions in a menu. If a section has no actions, conditionally remove the whole projected action group. With no projected actions, there is no action gap, inset, or additional header row. The slot works with either appearance and with filled or natural-height Tabs.
+
+The Tabs homepage demonstrates working Button, Dropdown and Switch controls, active-tab-specific menu items, and mobile overflow. The compiled [tab layout example](../../ai/examples/tab-layout.html) also uses the slot.
