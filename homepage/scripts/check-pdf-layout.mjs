@@ -80,12 +80,14 @@ try {
           await viewer.getByRole('button', { name: 'Zoom out', exact: true }).click(); await fit('full', 2);
           await viewer.getByRole('button', { name: 'Rotate clockwise', exact: true }).click();
           await ready(2); await fit('full', 2);
-          await viewer.locator('.good-pdf-text-layer span').first().waitFor();
-          assert(await viewer.locator('.good-pdf-text-layer').evaluate(el => {
-            const range = document.createRange(); range.selectNodeContents(el);
+          // Rotation can replace a previously visible text layer while rendering settles.
+          await page.waitForFunction(() => {
+            const layer = document.querySelector('[data-page-number="2"][data-rendered="true"] .good-pdf-text-layer');
+            if (!layer?.textContent?.trim()) return false;
+            const range = document.createRange(); range.selectNodeContents(layer);
             const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
             return selection.toString().length > 0;
-          }));
+          });
           if (width === 390 && theme === 'light') {
             const downloadEvent = page.waitForEvent('download');
             await viewer.getByRole('button', { name: 'Download PDF', exact: true }).click();
