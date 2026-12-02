@@ -1,0 +1,100 @@
+{
+  "family": "goodui.thumbnail",
+  "selector": "good-thumbnail",
+  "page": "13 Images",
+  "pageId": "c0c3286f-e4bf-804c-8008-d690d6087e3c",
+  "sizes": [
+    64,
+    96
+  ],
+  "defaultSize": 64,
+  "states": [
+    "loaded",
+    "loading",
+    "unavailable",
+    "error"
+  ],
+  "components": [
+    {
+      "name": "goodui.thumbnail.64.loaded",
+      "id": "0ed5326d-0eac-802a-8009-097cd261cd40",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd2076a1d",
+      "size": 64,
+      "state": "loaded"
+    },
+    {
+      "name": "goodui.thumbnail.64.loading",
+      "id": "0ed5326d-0eac-802a-8009-097cd2cb2536",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd265349c",
+      "size": 64,
+      "state": "loading"
+    },
+    {
+      "name": "goodui.thumbnail.64.unavailable",
+      "id": "0ed5326d-0eac-802a-8009-097cd33d171b",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd2cf1656",
+      "size": 64,
+      "state": "unavailable"
+    },
+    {
+      "name": "goodui.thumbnail.64.error",
+      "id": "0ed5326d-0eac-802a-8009-097cd3851302",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd33fb972",
+      "size": 64,
+      "state": "error"
+    },
+    {
+      "name": "goodui.thumbnail.96.loaded",
+      "id": "0ed5326d-0eac-802a-8009-097cd3aea4fb",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd3867af2",
+      "size": 96,
+      "state": "loaded"
+    },
+    {
+      "name": "goodui.thumbnail.96.loading",
+      "id": "0ed5326d-0eac-802a-8009-097cd3dd6873",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd3b03c3c",
+      "size": 96,
+      "state": "loading"
+    },
+    {
+      "name": "goodui.thumbnail.96.unavailable",
+      "id": "0ed5326d-0eac-802a-8009-097cd4285b86",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd3dee570",
+      "size": 96,
+      "state": "unavailable"
+    },
+    {
+      "name": "goodui.thumbnail.96.error",
+      "id": "0ed5326d-0eac-802a-8009-097cd4659c6b",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-097cd42a2092",
+      "size": 96,
+      "state": "error"
+    }
+  ],
+  "runtime": {
+    "fit": "The entire supplied image uses contain, centered in a fixed square with border and space.1 inset. No cropping or distortion.",
+    "sources": "Application-owned image URLs only. Null/empty sources are unavailable; external loading takes precedence. URL replacement resets state and stale events are ignored. No original-document fetching or thumbnail generation.",
+    "interaction": "Static by default. interactive=true renders a native button and emits activated<void> on click, Enter or Space. Disabled controls do not emit. Activation remains available for placeholders and is independent from Table selection. No dialog, navigation or preview behavior.",
+    "accessibility": "Required alt; empty is decorative. Interactive ariaLabel falls back to alt. Placeholder state describes the button without repeating the image alternative. Motion respects reduced-motion preference.",
+    "states": "Placeholders use linked Lucide loader-2, image-off and alert-circle. Angular names are LucideLoaderCircle, LucideImageOff and LucideCircleAlert."
+  },
+  "tokens": [
+    "thumbnail.size-small",
+    "thumbnail.size-large",
+    "thumbnail.disabled-opacity",
+    "color.selected",
+    "color.border",
+    "color.muted",
+    "color.error",
+    "color.accent",
+    "radius.compact",
+    "space.1"
+  ],
+  "tokenSync": "Captured from the live Penpot catalog. The complete layout (672 tokens) and layout-dark (64 tokens) names/types/values matched the JSON snapshot by normalized hash after adding the three thumbnail tokens.",
+  "verification": {
+    "runtime": "Four component tests and twelve Firefox/Chromium cases pass at 1440/390/320 px in both themes. Covers exact 64/96 sizing, wide/tall contain, all states/alt, native click/Enter/Space activation, focus, disabled controls, reduced motion, no opened preview, independent Table selection and readable 96 px mobile cards.",
+    "penpot": "Eight real published components with linked Lucide placeholders and supplied generic landscape artwork. Targeted live SVG exports for every specimen inspected in both themes; sizes, full-image containment, colors and stable IDs verified. Restored appearance/light and 02 Shell.",
+    "tokens": "Complete layout/layout-dark names/types/values matched the live catalog snapshot after adding the three tokens (672/64 tokens respectively); generated CSS and contrast checks pass."
+  }
+}

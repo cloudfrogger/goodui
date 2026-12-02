@@ -1,0 +1,43 @@
+<good-main-view layout="page">
+  <good-heading-1>Thumbnails</good-heading-1>
+  <good-summary>Small fitted images for tables and mobile cards, with application-owned activation.</good-summary>
+  <good-paragraph>Images keep their proportions and fit completely inside a 64 or 96 px square. Loading, unavailable, and failed images have distinct placeholders. Static images are the default. Interactive thumbnails use a native button: mouse, Enter and Space emit an event; your application decides what happens next.</good-paragraph>
+  @for (size of sizes; track size) {
+    <good-group [title]="size + ' px states'" appearance="plain">
+      <good-action-group spacing="small" [ariaLabel]="size + ' pixel thumbnail states'">
+        <good-thumbnail [src]="landscape" alt="Landscape example" [size]="size" />
+        <good-thumbnail [src]="portrait" alt="Portrait example" [size]="size" />
+        <good-thumbnail [loading]="true" alt="Loading example" [size]="size" />
+        <good-thumbnail alt="Unavailable example" [size]="size" />
+        <good-thumbnail [src]="broken" alt="Failed example" [size]="size" />
+      </good-action-group>
+    </good-group>
+  }
+  <good-group title="Optional activation" appearance="plain">
+    <good-action-group spacing="small" ariaLabel="Thumbnail activation examples">
+      <good-thumbnail [src]="portrait" alt="Portrait example" size="96" [interactive]="true"
+        ariaLabel="Select portrait example" (activated)="activateSample('portrait example')" />
+      <good-thumbnail alt="Unavailable example" [interactive]="true" ariaLabel="Select unavailable example"
+        (activated)="activateSample('unavailable example')" />
+      <good-thumbnail [src]="landscape" alt="Disabled example" [interactive]="true" [disabled]="true"
+        ariaLabel="Disabled thumbnail action" (activated)="activateSample('disabled example')" />
+    </good-action-group>
+    <good-paragraph>{{ message() }} · Activations: {{ activationCount() }}</good-paragraph>
+  </good-group>
+  <good-group title="One cell template for tables and mobile cards" appearance="plain">
+    <good-paragraph>The thumbnail occupies the card's leading column on mobile. Its activation is independent from row selection. No preview is opened by the component.</good-paragraph>
+    <good-switch label="96 px thumbnails" [showLabel]="true" [checked]="tableSize() === 96" (checkedChange)="tableSize.set($event ? 96 : 64)" />
+    <good-table label="Image records" [data]="rows" [columns]="columns" [getRowId]="rowId" mobileLayout="cards"
+      [reorderable]="false" selectable [(selectedRowId)]="selectedRowId">
+      <ng-template goodTableCell="thumbnail" let-row>
+        <good-thumbnail [src]="row.src" [size]="tableSize()" [loading]="row.loading" [alt]="row.name" [interactive]="true"
+          [ariaLabel]="'Select image for ' + row.name" (activated)="activate(row)" />
+      </ng-template>
+    </good-table>
+    <good-paragraph>Table selection: {{ selectedRowId() || 'None' }}</good-paragraph>
+  </good-group>
+  <good-group title="Working Angular source" appearance="plain">
+    <good-code-block [code]="htmlSource" language="html" title="thumbnails-page.html" />
+    <good-code-block [code]="typescriptSource" language="typescript" title="thumbnails-page.ts" />
+  </good-group>
+</good-main-view>

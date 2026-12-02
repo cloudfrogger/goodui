@@ -70,6 +70,7 @@ export const routes: Routes = [
   { path: 'components/date-inputs', loadComponent: () => import('./date-inputs-page').then(module => module.DateInputsPageComponent) },
   { path: 'components/calendar', loadComponent: () => import('./calendar-page').then(module => module.CalendarPageComponent) },
   { path: 'components/month-calendar', loadComponent: () => import('./month-calendars-page').then(module => module.MonthCalendarsPageComponent) },
+  { path: 'components/thumbnails', loadComponent: () => import('./examples/thumbnails/thumbnails-page').then(module => module.ThumbnailsPageComponent) },
   { path: 'components/image-inputs', loadComponent: () => import('./image-inputs-page').then(module => module.ImageInputsPageComponent) },
   { path: 'components/labels', loadComponent: () => import('./labels-page').then(module => module.LabelsPageComponent) },
   { path: 'components/dropdowns', loadComponent: () => import('./dropdowns-page').then(module => module.DropdownsPageComponent) },

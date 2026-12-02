@@ -131,7 +131,8 @@
       "ai/examples/tab-layout.html",
       "ai/examples/table-groups.html",
       "ai/examples/table-view.html",
-      "ai/examples/table-workspace.html"
+      "ai/examples/table-workspace.html",
+      "ai/examples/thumbnail.html"
     ]
   },
   "penpot": [

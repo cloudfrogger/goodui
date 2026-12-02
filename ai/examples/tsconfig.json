@@ -32,6 +32,7 @@
     "main-view-layout.ts",
     "pdf-reader.ts",
     "qr-code.ts",
-    "tab-layout.ts"
+    "tab-layout.ts",
+    "thumbnail.ts"
   ]
 }

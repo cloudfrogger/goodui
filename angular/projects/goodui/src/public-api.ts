@@ -79,3 +79,4 @@ export * from './lib/empty-state';
 export * from './lib/currency-input';
 
 export * from './lib/qr-code';
+export * from './lib/thumbnail';

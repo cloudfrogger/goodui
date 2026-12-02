@@ -664,6 +664,17 @@ for (const entry of pdfPreview.components) {
   if (mapped?.penpotId !== entry.id || mapped.angularSelector !== 'good-pdf-preview' || mapped.kind !== entry.kind || !/^[0-9a-f-]{36}$/.test(entry.mainInstanceId) || (entry.kind === 'internal-part' && mapped.owner !== 'goodui.pdf-preview')) throw new Error(`PDF preview mapping mismatch: ${entry.name}`);
 }
 
+const thumbnail = JSON.parse(readFileSync(resolve(root, 'design/thumbnail-contract.json'), 'utf8'));
+const thumbnailStates = new Set();
+if (thumbnail.family !== 'goodui.thumbnail' || thumbnail.selector !== 'good-thumbnail' || thumbnail.components.length !== 8) throw new Error('Invalid Thumbnail contract.');
+for (const entry of thumbnail.components) {
+  const key = `${entry.size}.${entry.state}`;
+  const mapped = map.componentMappings.find(item => item.penpotName === entry.name);
+  if (![64, 96].includes(entry.size) || !['loaded', 'loading', 'unavailable', 'error'].includes(entry.state) || thumbnailStates.has(key) ||
+      mapped?.penpotId !== entry.id || mapped.angularSelector !== 'good-thumbnail' || mapped.state !== key || !/^[0-9a-f-]{36}$/.test(entry.mainInstanceId)) throw new Error(`Thumbnail mapping mismatch: ${entry.name}`);
+  thumbnailStates.add(key);
+}
+
 const qrCode = JSON.parse(readFileSync(resolve(root, 'design/qr-code-contract.json'), 'utf8'));
 for (const entry of qrCode.components) {
   const mapped = map.componentMappings.find(item => item.penpotName === entry.name);

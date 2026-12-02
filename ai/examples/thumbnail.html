@@ -1,0 +1,6 @@
+<good-table label="Image records" [data]="rows" [columns]="columns" mobileLayout="cards">
+  <ng-template goodTableCell="thumbnail" let-row>
+    <good-thumbnail [src]="row.thumbnailUrl" [alt]="row.title" size="64"
+      [interactive]="true" [ariaLabel]="'Select image for ' + row.title" (activated)="selected.set(row)" />
+  </ng-template>
+</good-table>

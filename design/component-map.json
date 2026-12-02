@@ -118,7 +118,8 @@
     "empty-state",
     "currency-input",
     "sidebar-footer",
-    "qr-code"
+    "qr-code",
+    "thumbnail"
   ],
   "internalParts": {
     "alert-composition": "alert",
@@ -2667,6 +2668,70 @@
       "kind": "component",
       "state": "full-mobile",
       "runtimeContract": "design/pdf-preview-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.64.loaded",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd261cd40",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "64.loaded",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.64.loading",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd2cb2536",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "64.loading",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.64.unavailable",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd33d171b",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "64.unavailable",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.64.error",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd3851302",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "64.error",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.96.loaded",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd3aea4fb",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "96.loaded",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.96.loading",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd3dd6873",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "96.loading",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.96.unavailable",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd4285b86",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "96.unavailable",
+      "runtimeContract": "design/thumbnail-contract.json"
+    },
+    {
+      "penpotName": "goodui.thumbnail.96.error",
+      "penpotId": "0ed5326d-0eac-802a-8009-097cd4659c6b",
+      "angularSelector": "good-thumbnail",
+      "kind": "component",
+      "state": "96.error",
+      "runtimeContract": "design/thumbnail-contract.json"
     }
   ],
   "variantManifests": [
@@ -2713,7 +2778,8 @@
     "design/record-layout-contract.json",
     "design/currency-input-contract.json",
     "design/sidebar-footer-contract.json",
-    "design/input-email-contract.json"
+    "design/input-email-contract.json",
+    "design/thumbnail-contract.json"
   ],
   "angularSelectorOverrides": {
     "main-menu": "good-header-actions",

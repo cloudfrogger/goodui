@@ -669,6 +669,9 @@
   --good-header-search-shortcut-background: var(--good-color-surface);
   --good-header-search-shortcut-border: var(--good-color-border);
   --good-main-view-padding: var(--good-space-8);
+  --good-thumbnail-size-small: 64px;
+  --good-thumbnail-size-large: 96px;
+  --good-thumbnail-disabled-opacity: 0.55;
   --good-canvas: var(--good-color-canvas);
   --good-surface: var(--good-color-surface);
   --good-text: var(--good-color-text);

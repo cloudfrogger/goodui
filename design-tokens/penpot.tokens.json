@@ -3189,6 +3189,20 @@
         "$value": "{space.8}",
         "$type": "spacing"
       }
+    },
+    "thumbnail": {
+      "size-small": {
+        "$value": "64",
+        "$type": "sizing"
+      },
+      "size-large": {
+        "$value": "96",
+        "$type": "sizing"
+      },
+      "disabled-opacity": {
+        "$value": "0.55",
+        "$type": "opacity"
+      }
     }
   },
   "layout-dark": {

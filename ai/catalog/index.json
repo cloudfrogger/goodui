@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.101",
+  "version": "0.0.102",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1551,6 +1551,18 @@
       "usageGuide": "guides/components/textarea.md",
       "summary": "`good-textarea` is the multiline companion to [Input](input.md). Use it for notes, descriptions, or feedback inside a `good-form-field`. It fills its parent width, starts at four text rows, and uses the same input surface, border, focus, error, and required-field styling as `good-input`.",
       "penpotCount": 1
+    },
+    {
+      "selector": "good-thumbnail",
+      "className": "GoodThumbnailComponent",
+      "file": "components/good-thumbnail.json",
+      "import": {
+        "package": "@cloudfrogger/goodui",
+        "symbol": "GoodThumbnailComponent"
+      },
+      "usageGuide": "guides/components/thumbnail.md",
+      "summary": "`good-thumbnail` displays a supplied image in a 64 or 96 px square. It fits the complete image without cropping or stretching, provides loading, unavailable and load-error placeholders, and optionally emits application-owned activation. Use it in Table cell templates, mobile card leading fields, lists, and compact record summaries.",
+      "penpotCount": 8
     },
     {
       "selector": "good-timeline",

@@ -31,3 +31,4 @@ jobs:
         working-directory: homepage
       - run: npm --prefix homepage run test:browser
       - run: npm --prefix homepage run test:pdf
+      - run: npm --prefix homepage run test:thumbnail

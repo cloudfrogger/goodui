@@ -16,7 +16,8 @@
     "qr-examples:generate": "node scripts/generate-qr-examples.mjs",
     "qr-examples:check": "node scripts/generate-qr-examples.mjs --check",
     "test:browser": "node scripts/check-record-layout.mjs",
-    "test:pdf": "node scripts/check-pdf-layout.mjs"
+    "test:pdf": "node scripts/check-pdf-layout.mjs",
+    "test:thumbnail": "node scripts/check-thumbnail.mjs"
   },
   "private": true,
   "packageManager": "npm@9.2.0",
