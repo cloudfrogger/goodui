@@ -49,6 +49,18 @@
       "kind": "input"
     },
     {
+      "name": "layout",
+      "type": "GoodPdfLayout",
+      "required": false,
+      "default": "default",
+      "allowedValues": [
+        "default",
+        "full"
+      ],
+      "source": "angular/projects/goodui/src/lib/pdf-preview.ts",
+      "kind": "input"
+    },
+    {
       "name": "singlePage",
       "type": "boolean",
       "required": false,
@@ -151,6 +163,10 @@
     "frameAppearance": [
       "none",
       "default"
+    ],
+    "layout": [
+      "default",
+      "full"
     ]
   },
   "composition": {
@@ -167,7 +183,7 @@
   },
   "usageGuide": "guides/components/pdf-preview.md",
   "usage": {
-    "summary": "`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.",
+    "summary": "`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. Optional `layout=\"full\"` removes the outer frame and document padding for edge-to-edge reading. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.",
     "examples": [
       "ai/examples/pdf-reader.html"
     ]
@@ -207,6 +223,20 @@
       "kind": "internal-part",
       "state": null,
       "owner": "goodui.pdf-preview"
+    },
+    {
+      "penpotName": "goodui.pdf-preview.full",
+      "penpotId": "0ed5326d-0eac-802a-8009-09762eb6032b",
+      "kind": "component",
+      "state": "full",
+      "owner": null
+    },
+    {
+      "penpotName": "goodui.pdf-preview.full-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-09762f70dbfc",
+      "kind": "component",
+      "state": "full-mobile",
+      "owner": null
     }
   ],
   "missing": {

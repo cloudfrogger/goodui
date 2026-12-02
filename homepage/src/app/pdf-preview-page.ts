@@ -17,7 +17,7 @@ import { GoodCodeBlockComponent, GoodGroupComponent, GoodLinkComponent, GoodMain
         </good-group>
         <good-group title="Sizing and reading mode" appearance="plain">
           <good-paragraph>The viewer fills its bounded parent by default, including the toolbar, and keeps all pages in one scroll area. Distant pages retain placeholders while nearby canvases and selectable text are rendered. The Single page switch changes to the previous paged view; page buttons jump to a page in either mode.</good-paragraph>
-          <good-paragraph>Use <code>frameAppearance="none"</code> for a flush outer frame. <code>height</code> caps the entire viewer and defaults to 100% of the available height. This embedded preview explicitly uses 640 px; a filled MainView supplies a bounded workspace without a viewport calculation.</good-paragraph>
+          <good-paragraph>Use <code>layout="full"</code> to remove the outer frame, viewport padding and paper shadows. The page fits the entire document viewport width, including on mobile; toolbar controls and page separation stay readable. The default layout keeps the existing inset. <code>frameAppearance="none"</code> removes only the outer frame. <code>height</code> caps the entire viewer and defaults to 100% of the available height. This embedded preview explicitly uses 640 px; a filled MainView supplies a bounded workspace without a viewport calculation.</good-paragraph>
         </good-group>
         <good-group title="Angular usage" appearance="plain">
           <good-code-block [code]="usage" language="html" title="template.html" />
@@ -30,7 +30,7 @@ import { GoodCodeBlockComponent, GoodGroupComponent, GoodLinkComponent, GoodMain
 export class PdfPreviewPageComponent {
   readonly usage = `<good-main-view layout="fill" padding="none">
   <good-pdf-preview [source]="pdfUrl" title="Quarterly report"
-    frameAppearance="none" [(singlePage)]="singlePage"
+    layout="full" [(singlePage)]="singlePage"
     downloadName="quarterly-report.pdf"
     (loaded)="pageCount = $event" (loadError)="error = $event" />
 </good-main-view>`;

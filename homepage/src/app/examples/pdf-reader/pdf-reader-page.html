@@ -1,11 +1,12 @@
 <good-main-view layout="fill" padding="none">
   <good-action-bar goodMainViewToolbar appearance="compact" ariaLabel="PDF reader examples"
     [groups]="commands()" (commandSelected)="runCommand($event)">
+    <good-switch goodActionBarTools label="Full view" [showLabel]="true" size="small" [(checked)]="full" />
     <good-select goodActionBarTools label="Document" size="small" [options]="options"
       [value]="selected().file" (valueChange)="choose($event)" />
   </good-action-bar>
   <good-pdf-preview [source]="selected().file" [title]="selected().name" workerUrl="/pdf.worker.min.mjs"
-    [frameAppearance]="frame() ? 'default' : 'none'" [height]="limited() ? '520px' : '100%'"
+    [layout]="full() ? 'full' : 'default'" [frameAppearance]="frame() ? 'default' : 'none'" [height]="limited() ? '520px' : '100%'"
     [(singlePage)]="singlePage" [downloadName]="selected().file.split('/').at(-1) ?? 'document.pdf'" />
 </good-main-view>
 <good-modal [(open)]="sourceOpen" size="large" [scrollBody]="true">

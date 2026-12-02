@@ -1,17 +1,25 @@
 # PDF preview
 
-`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.
+`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. Optional `layout="full"` removes the outer frame and document padding for edge-to-edge reading. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.
 
 ```html
 <good-main-view layout="fill" padding="none">
   <good-pdf-preview [source]="pdfUrl" title="Quarterly report"
-    frameAppearance="none" [(singlePage)]="singlePage" />
+    layout="full" [(singlePage)]="singlePage" />
 </good-main-view>
 ```
 
 Set `singlePage = false` in the application for continuous reading; `true` shows one page. `singlePage` / `singlePageChange` are a two-way model. Applications can also supply `[singlePage]="true"` initially or control the mode without the toolbar. Hiding the toolbar does not change the selected reading mode.
 
-`frameAppearance="none"` removes the outer border and corner radius. It preserves the toolbar divider, page spacing, paper surfaces, and document scrolling. The default `frameAppearance="default"` retains the GoodUI frame. Frame appearance, reading mode, and sizing are independent.
+`frameAppearance="none"` removes the outer border and corner radius. It preserves the toolbar divider, page spacing, paper surfaces, and document scrolling. The default `frameAppearance="default"` retains the GoodUI frame. Frame appearance, reading mode, and sizing are independent in the default layout.
+
+## Full-width reading
+
+Set `layout="full"` to remove the viewer's outer border, corner radius, document viewport padding, and paper shadows. At 100% zoom, pages fit the entire document viewport's usable width, including on mobile. No space is reserved for an absent scrollbar; a native visible scrollbar still uses its normal width. The default `layout="default"` preserves the existing frame and responsive padding.
+
+Full layout takes precedence over `frameAppearance`. It keeps toolbar control spacing, the toolbar divider, page separation, navigation, text selection, and continuous or single-page reading. Changing layout refits the current PDF without reloading it. It does not enter browser fullscreen, change parent padding, or remove whitespace printed inside the PDF. For an edge-to-edge workspace, pair it with `good-main-view layout="fill" padding="none"` as shown above; in a modal or split pane, choose the parent's existing padding option too.
+
+The public type is `GoodPdfLayout = 'default' | 'full'`. Do not add application CSS or negative margins to remove the viewer's inset. The [PDF reader example](../../homepage/src/app/examples/pdf-reader/pdf-reader-page.html) starts in Full view and has a live Switch to compare both layouts.
 
 ## Height and scrolling
 
@@ -43,6 +51,7 @@ The component previews pages and selectable text. It does not edit PDF forms or 
 | `source` | `null` | URL, file, or PDF bytes |
 | `title` | `PDF preview` | Toolbar title and accessible document name |
 | `height` | `100%` | Maximum height of the whole viewer, including toolbar |
+| `layout` | `default` | `full` removes outer frame, viewport padding and paper shadows; preserves toolbar and reading behavior |
 | `frameAppearance` | `default` | `default` frame or `none` for no outer border/radius |
 | `singlePage` / `singlePageChange` | `false` | Two-way reading mode; true shows one page, false shows continuous pages |
 | `showToolbar` | `true` | Show reader controls |
@@ -64,7 +73,7 @@ Default reading changes from single-page to continuous. Set `[singlePage]="true"
 
 ## Design mapping
 
-The Penpot library publishes `goodui.pdf-preview` on `25 PDF Preview`. It maps directly to `good-pdf-preview`; the original library and main-instance IDs are preserved in [the PDF contract](../../design/pdf-preview-contract.json). The single-page, continuous-frameless, and mobile compositions map to the same selector. `goodui.pdf-page` is an internal part owned by that selector, not a public component to import. The displayed loaded page is a design specimen; loading, empty, error, pagination, zoom, rotation, download, and file contents are runtime states or data. The toolbar contains linked GoodUI Button instances; the frame and viewport use existing surface, border, spacing, text, and radius tokens. The component owns its toolbar, frame, page fitting, overflow, and responsive wrapping. Applications do not need custom layout for the reader.
+The Penpot library publishes `goodui.pdf-preview` on `25 PDF Preview`. It maps directly to `good-pdf-preview`; the original library and main-instance IDs are preserved in [the PDF contract](../../design/pdf-preview-contract.json). The single-page, continuous-frameless, mobile, and full-layout compositions map to the same selector. `goodui.pdf-page` is an internal part owned by that selector, not a public component to import. The displayed loaded page is a design specimen; loading, empty, error, pagination, zoom, rotation, download, and file contents are runtime states or data. The toolbar contains linked GoodUI Button instances; the frame and viewport use existing surface, border, spacing, text, and radius tokens. The component owns its toolbar, frame, page fitting, overflow, and responsive wrapping. Applications do not need custom layout for the reader.
 
 The toolbar's six Lucide instances have 14 px outer bounds **and** 14 px scaled internal paths. Their strokes bind to `button.ghost.foreground` in both themes. When replacing one of these icons in Penpot, check the child paths after `swapComponent()`; Penpot may keep the replacement's original 24 px path geometry even when the instance frame remains 14 px.
 

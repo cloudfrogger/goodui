@@ -20,6 +20,15 @@
     "height": {
       "default": "100%",
       "purpose": "Maximum height of the entire viewer, including toolbar, inside a bounded parent."
+    },
+    "layout": {
+      "type": "GoodPdfLayout",
+      "values": [
+        "default",
+        "full"
+      ],
+      "default": "default",
+      "purpose": "Full removes outer frame/radius, viewport padding and paper shadows. Toolbar spacing, inter-page gap and reading mode remain intact."
     }
   },
   "runtime": {
@@ -27,7 +36,8 @@
     "navigation": "Page controls scroll to the selected page in continuous mode. Reading position updates pageNumber/pageChange. Single-page mode preserves paged keyboard navigation.",
     "independence": "Frame appearance, reading mode, toolbar visibility, height cap, zoom and rotation are independent.",
     "sources": "Source changes cancel prior loading/rendering. Caller-owned bytes are copied. Errors are local to a failed page or global to document loading.",
-    "implementation": "The page renderer [goodPdfPage] is internal and is not a public selector/import; applications use good-pdf-preview."
+    "implementation": "The page renderer [goodPdfPage] is internal and is not a public selector/import; applications use good-pdf-preview.",
+    "full": "Full overrides frameAppearance without entering browser fullscreen, changing parent padding or cropping printed PDF margins. At 100% zoom the page fits viewport client width; layout changes refit without reloading the document. Default layout remains unchanged."
   },
   "tokens": [
     "color.surface",
@@ -86,15 +96,34 @@
       "kind": "internal-part",
       "state": null,
       "owner": "goodui.pdf-preview"
+    },
+    {
+      "name": "goodui.pdf-preview.full",
+      "id": "0ed5326d-0eac-802a-8009-09762eb6032b",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-09762e12a1df",
+      "kind": "component",
+      "state": "full",
+      "layout": "full",
+      "singlePage": false
+    },
+    {
+      "name": "goodui.pdf-preview.full-mobile",
+      "id": "0ed5326d-0eac-802a-8009-09762f70dbfc",
+      "mainInstanceId": "0ed5326d-0eac-802a-8009-09762ebd5195",
+      "kind": "component",
+      "state": "full-mobile",
+      "layout": "full",
+      "singlePage": false
     }
   ],
   "design": "Continuous specimens show a scrolled boundary between two linked page instances. PDF paper/text use fixed printable colors; UI surfaces, controls, dividers and text use semantic theme tokens. Six linked Buttons and scaled Lucide icons are preserved; the mode Switch is a linked brand/small variant.",
   "registryCorrection": "The former PDF mapping used the main shape ID as the component ID. The actual original library ID and its original main-instance ID are now recorded separately; neither live ID was changed.",
   "verification": {
     "status": "verified-with-export-limitation",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "liveDesign": "All five library IDs and main-instance IDs, linked Buttons/Switches/pages, frame variants, mobile control order, semantic light/dark UI colors and fixed printed paper colors inspected through MCP. Penpot restored to 02 Shell, appearance/light.",
     "nativeExports": "Targeted native PNG exports timed out. Generated SVG previews were inspected, but retain stale layout/color artifacts despite correct live bindings; native exported visual parity remains unverified.",
-    "runtime": "Nine automated tests; real desktop and mobile browsers in light and dark themes, continuous and single-page navigation, scrolling, sizing, lazy rendering, mixed page geometry, rotation, selection and exact download bytes. Embedded/narrow layouts and invalid-source recovery checked separately."
+    "runtime": "Ten PDF unit tests pass, including retained document/page/mode across layout changes. Twelve Firefox/Chromium cases pass at 1440/390/320 px in both themes: zero inset, exact fitted width, live refit, current-page retention, frame precedence, continuous/single-page reading, zoom overflow, rotation, text selection and exact download bytes. Browser regression is included in CI.",
+    "fullLayout": "Two new real compositions preserve linked toolbar/page instances. Full page tracks have zero side inset, matching viewport widths of 760/390 px, no page shadows and a retained 16 px gap. Semantic UI colors inspected in both themes; restored 02 Shell/light. Native export parity remains subject to the existing export limitation."
   }
 }

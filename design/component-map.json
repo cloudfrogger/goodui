@@ -2651,6 +2651,22 @@
       "kind": "component",
       "state": "actions-mobile",
       "runtimeContract": "design/tabs-contract.json"
+    },
+    {
+      "penpotName": "goodui.pdf-preview.full",
+      "penpotId": "0ed5326d-0eac-802a-8009-09762eb6032b",
+      "angularSelector": "good-pdf-preview",
+      "kind": "component",
+      "state": "full",
+      "runtimeContract": "design/pdf-preview-contract.json"
+    },
+    {
+      "penpotName": "goodui.pdf-preview.full-mobile",
+      "penpotId": "0ed5326d-0eac-802a-8009-09762f70dbfc",
+      "angularSelector": "good-pdf-preview",
+      "kind": "component",
+      "state": "full-mobile",
+      "runtimeContract": "design/pdf-preview-contract.json"
     }
   ],
   "variantManifests": [

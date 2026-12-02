@@ -1,7 +1,7 @@
 {
   "$schema": "index.schema.json",
   "package": "@cloudfrogger/goodui",
-  "version": "0.0.100",
+  "version": "0.0.101",
   "generatedFrom": "angular/projects/goodui/src/public-api.ts",
   "components": [
     {
@@ -1153,8 +1153,8 @@
         "symbol": "GoodPdfPreviewComponent"
       },
       "usageGuide": "guides/components/pdf-preview.md",
-      "summary": "`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.",
-      "penpotCount": 5
+      "summary": "`good-pdf-preview` fills the available height of a bounded parent and shows all PDF pages in one continuous scroll area by default. Optional `layout=\"full\"` removes the outer frame and document padding for edge-to-edge reading. It renders nearby pages and selectable text on demand and releases distant canvases while preserving page positions. The toolbar provides page navigation, zoom (50–300% of fitted width), rotation, download, and the existing GoodUI Switch labeled Single page. Turn it on for the previous one-page-at-a-time view.",
+      "penpotCount": 7
     },
     {
       "selector": "good-pin-input",

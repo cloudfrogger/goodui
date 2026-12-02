@@ -16,7 +16,7 @@ const required = new Set([
   'ai/guides/component-discovery.md', 'ai/guides/layout.md', 'ai/guides/page-patterns.md',
   'ai/guides/common-mistakes.md', 'guides/layout/screen-design.md',
   'angular/projects/goodui/package.json', 'angular/projects/goodui/src/public-api.ts',
-  'homepage/scripts/generate-qr-examples.mjs', 'homepage/scripts/check-record-layout.mjs', 'homepage/src/app/qr-code-large-example.generated.ts', 'homepage/public/qr/large-manifest.svg', 'homepage/src/app/sidebar-page.ts', 'homepage/src/app/tables-page.ts', 'homepage/src/app/getting-started/sidebar.html',
+  'homepage/scripts/generate-qr-examples.mjs', 'homepage/scripts/check-record-layout.mjs', 'homepage/scripts/check-pdf-layout.mjs', 'homepage/src/app/qr-code-large-example.generated.ts', 'homepage/public/qr/large-manifest.svg', 'homepage/src/app/sidebar-page.ts', 'homepage/src/app/tables-page.ts', 'homepage/src/app/getting-started/sidebar.html',
   'design/tabs-contract.json', 'design/component-map.json', 'design/sidebar-footer-contract.json', 'design/currency-input-contract.json', 'design/record-layout-contract.json', 'design/mobile-workspace-contract.json', 'design/table-variants.json', 'design/table-row-groups-contract.json', 'design/main-view-layout-contract.json', 'design/pdf-preview-contract.json', 'design/qr-code-contract.json',
 ]);
 for (const component of index.components) {

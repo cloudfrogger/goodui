@@ -27,3 +27,8 @@
   .good-pdf-toolbar-cluster:first-child, .good-pdf-toolbar-mode { grid-column: 1 / -1; }
   .good-pdf-viewport { padding: var(--good-space-2); }
 }
+
+/* Full uses the entire document area; toolbar spacing and page separation stay readable. */
+.good-pdf-preview[data-layout="full"] { border: 0; border-radius: 0; }
+.good-pdf-preview[data-layout="full"] .good-pdf-viewport { padding: 0; scrollbar-gutter: auto; }
+.good-pdf-preview[data-layout="full"] .good-pdf-page { box-shadow: none; }

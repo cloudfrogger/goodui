@@ -69,6 +69,23 @@ describe('PDF continuous reader', () => {
     expect(host.querySelectorAll('[goodPdfPage]').length).toBe(3);
     f.componentRef.setInput('singlePage', true); f.detectChanges(); expect(host.querySelectorAll('[goodPdfPage]').length).toBe(1);
   });
+  it('preserves the document, current page and reading mode when switching full layout', async () => {
+    const { f, host } = await setup();
+    const pdf = f.componentInstance.document();
+    expect(host.getAttribute('data-layout')).toBe('default');
+    f.componentInstance.goToPage(2); f.detectChanges();
+    f.componentRef.setInput('layout', 'full'); f.detectChanges();
+    expect(host.getAttribute('data-layout')).toBe('full');
+    expect(f.componentInstance.document()).toBe(pdf);
+    expect(f.componentInstance.pageNumber()).toBe(2);
+    expect(host.querySelectorAll('[goodPdfPage]').length).toBe(3);
+    f.componentInstance.singlePage.set(true); f.detectChanges();
+    f.componentRef.setInput('layout', 'default'); f.detectChanges();
+    expect(host.getAttribute('data-layout')).toBe('default');
+    expect(host.querySelectorAll('[goodPdfPage]').length).toBe(1);
+    expect(f.componentInstance.pageNumber()).toBe(2);
+    expect(mocks.getDocument).toHaveBeenCalledOnce();
+  });
   it('copies caller-owned bytes and cancels the previous document on replacement', async () => {
     const bytes = new Uint8Array([1, 2, 3]); const { f, task } = await setup(sampleDocument(), bytes);
     const supplied = mocks.getDocument.mock.calls[0][0].data;

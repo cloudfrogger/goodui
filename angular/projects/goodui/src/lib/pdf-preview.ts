@@ -6,6 +6,8 @@ import { GoodButtonComponent } from './button';
 import { GoodSwitchComponent } from './switch';
 import { GoodPdfPageComponent } from './pdf-page';
 
+export type GoodPdfLayout = 'default' | 'full';
+
 export type GoodPdfFrameAppearance = 'default' | 'none';
 
 /** URL, browser File, or PDF bytes. URLs must be same-origin or allow CORS. */
@@ -29,6 +31,7 @@ function bundledWorker(): Promise<string> {
     class: 'good-pdf-preview',
     '[style.--good-pdf-height]': 'height()',
     '[attr.data-frame-appearance]': 'frameAppearance()',
+    '[attr.data-layout]': 'layout()',
     '[attr.data-single-page]': 'singlePage()',
     '(keydown)': 'onKeydown($event)',
   },
@@ -86,6 +89,8 @@ export class GoodPdfPreviewComponent {
   /** Maximum height of the entire viewer, including its toolbar. Parent supplies available height. */
   readonly height = input('100%');
   readonly frameAppearance = input<GoodPdfFrameAppearance>('default');
+  /** Full uses the parent width without an outer frame, viewport padding or paper shadows. */
+  readonly layout = input<GoodPdfLayout>('default');
   /** Continuous pages by default; also controlled by the toolbar Switch. */
   readonly singlePage = model(false);
   readonly showToolbar = input(true);
