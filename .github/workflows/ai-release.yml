@@ -1,4 +1,4 @@
-name: GoodUI AI release assets
+name: GoodUI package release assets
 on:
   release:
     types: [published]
@@ -15,17 +15,13 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: angular/package-lock.json
-      - run: npm --prefix angular ci --legacy-peer-deps
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:all
       - run: npm run build:lib
-      - run: node ai/scripts/generate-catalog.mjs --check
-      - run: node ai/scripts/check-catalog.mjs
-      - run: node ai/scripts/check-catalog.mjs angular/dist/goodui
-      - run: node ai/scripts/check-npm.mjs
-      - run: node ai/scripts/build-examples.mjs
-      - run: node ai/scripts/package.mjs
-      - name: Attach both archives to the version release
+      - run: npm run check:package
+      - run: npm pack ./angular/dist/goodui --pack-destination ./angular/dist
+      - name: Attach the installable library to the version release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release upload "$GITHUB_REF_NAME" ai/artifacts/*.zip --clobber
+        run: gh release upload "$GITHUB_REF_NAME" angular/dist/*.tgz --clobber

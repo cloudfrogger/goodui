@@ -59,6 +59,19 @@ Die Tailwind-Verarbeitung der Homepage ist in `homepage/.postcssrc.json` konfigu
 
 Die Homepage verwendet weiterhin Hash-Routing für statisches Hosting. Bestehende Hosting-Identität und Audience werden nicht geändert.
 
+## Container und CI
+
+```sh
+docker build -f deploy/Dockerfile -t goodui:local .
+docker run --rm -p 127.0.0.1:8080:8080 goodui:local
+```
+
+Das Image enthält ausschließlich den Produktionsbuild der Homepage und läuft mit dem bisherigen nginx-Benutzer auf Port 8080. `/healthz` dient als Healthcheck. Der Docker-Kontext schließt lokale Alt-Kopien, Abhängigkeiten, Buildausgaben und npm-Zugangsdaten aus.
+
+Die lokale Library-Abhängigkeit der Homepage wird als Paket installiert. `homepage/.npmrc` setzt dafür `install-links=true`; CI-Befehle setzen `--install-links` ausdrücklich, damit npm 9 und die npm-Version des Node-22-Images dieselbe Lockfile-Semantik verwenden. `npm run check:all` führt alle bestehenden Struktur-/Verhaltensprüfungen einschließlich der Deployment-Skripttests aus.
+
+Der Push auf `master` startet wie zuvor den Drone-Imagebuild und den vorhandenen Kubernetes-Rollout. npm-Veröffentlichungen bleiben an einen stabilen Release-Tag mit passender Paketversion und veröffentlichter GitHub-Release gebunden; die aktuelle Vorschauversion wird nicht veröffentlicht. GitHub-Release-Assets enthalten das installierbare Library-Archiv statt der nicht mehr vorhandenen alten AI-Archive.
+
 ## Verhalten
 
 Workspace-Projekte lassen sich erstellen, bearbeiten, nach Status filtern, durchsuchen und als CSV exportieren. Projekte, Akzentfarbe, Dichte und Tabellenmodus bleiben lokal im Browser erhalten. Diagrammdaten sind ausdrücklich Beispieldaten. Es ist kein Backend angebunden.
@@ -83,7 +96,7 @@ MIT-Lizenz und Copyright: Cloudfrogger, Inc. Siehe `LICENSE-GoodUI`. Weitere mit
 
 ## Prüfung
 
-Library, Homepage und ein getrennt installierter Archiv-Consumer wurden nach der Strukturumstellung gebaut. Die Homepage wurde mit allen Beispielen bei Desktop, 390 und 320 px sowie Ink/dunkel/RTL geprüft. Prüfdetails und Grenzen stehen in [FRAMEWORK-REVIEW.md](FRAMEWORK-REVIEW.md). Die historischen Drone-/Deployment-Dateien sind nicht Teil dieses lokalen Buildpfads und müssen vor einer Veröffentlichung separat angepasst werden.
+Library, Homepage und ein getrennt installierter Archiv-Consumer wurden nach der Strukturumstellung gebaut. Die Homepage wurde mit allen Beispielen bei Desktop, 390 und 320 px sowie Ink/dunkel/RTL geprüft. Prüfdetails und Grenzen stehen in [FRAMEWORK-REVIEW.md](FRAMEWORK-REVIEW.md). Drone und GitHub Actions verwenden dieselben aktuellen Library-/Homepage-Befehle. Der Container-Build installiert die Root-Toolchain, baut die Library, installiert die Homepage mit `--install-links` und übernimmt `homepage/dist/` in das nginx-Image.
 
 
 Der Angular-Produktionsbuild kompiliert alle Komponenten und lazy geladenen Referenzseiten. `npm run check` gleicht alle öffentlichen Selektoren mit dem ursprünglichen Katalog ab und prüft die zugehörigen Routen. Manuell im Browser geprüft: Projektvalidierung, Anlage und Bearbeitung, Projekt- und Komponentensuche, Select-Auswahl, Hell-/Dunkelmodus sowie die Darstellung bei Desktop- und 390-Pixel-Viewportbreite.
