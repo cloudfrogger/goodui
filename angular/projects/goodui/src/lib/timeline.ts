@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, PLATFORM_ID, booleanAttribute, computed, contentChildren, inject, input, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import {
@@ -89,7 +90,7 @@ export class GoodTimelineStepComponent {
 @Component({
   selector: 'good-timeline',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'good-timeline',
@@ -131,9 +132,9 @@ export class GoodTimelineStepComponent {
           </span>
           <div class="good-timeline-content">
             @if (step.eyebrow) { <span class="good-timeline-eyebrow">{{ step.eyebrow }}</span> }
-            <span class="good-timeline-title">{{ step.title }}</span>
-            @if (stateOf(step, index) === 'deactivated') { <span class="good-timeline-sr-only">Deactivated</span> }
-            @if (step.description) { <span class="good-timeline-description">{{ step.description }}</span> }
+            <span class="good-timeline-title">{{(step.title) | goodT}}</span>
+            @if (stateOf(step, index) === 'deactivated') { <span class="good-timeline-sr-only">{{'Deactivated' | goodT}}</span> }
+            @if (step.description) { <span class="good-timeline-description">{{(step.description) | goodT}}</span> }
           </div>
           @if (!last) {
             <span class="good-timeline-connector" [attr.data-completed]="stateOf(step, index) === 'completed'" aria-hidden="true">

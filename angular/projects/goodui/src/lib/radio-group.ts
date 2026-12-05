@@ -1,19 +1,23 @@
+import { GoodTranslatePipe } from './locale';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {GoodButtonIcon} from './models';
 import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, model, signal } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator, Validators } from '@angular/forms';
 
 export type GoodRadioSize = 'small' | 'default' | 'large';
-export type GoodRadioAppearance = 'brand' | 'mono';
+export type GoodRadioAppearance = 'brand' | 'mono' | 'segmented' | 'cards';
 
 export interface GoodRadioOption {
   value: string;
   label: string;
   description?: string;
   disabled?: boolean;
+  icon?: GoodButtonIcon;
 }
 
 let nextRadioGroupId = 0;
 
-@Component({
+@Component({imports:[GoodTranslatePipe,LucideDynamicIcon],
   selector: 'good-radio-group',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +30,7 @@ let nextRadioGroupId = 0;
     <fieldset class="good-radio-fieldset" [disabled]="isDisabled()" [attr.data-size]="size()"
       [attr.data-appearance]="appearance()" [attr.data-orientation]="orientation()"
       [attr.aria-describedby]="describedBy() || null" [attr.aria-labelledby]="labelledBy() || null">
-      <legend class="good-radio-legend" [class.good-radio-visually-hidden]="!showLabel() || !!labelledBy()">{{ label() }}@if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only"> required</span> }</legend>
+      <legend class="good-radio-legend" [class.good-radio-visually-hidden]="!showLabel() || !!labelledBy()">{{(label()) | goodT}}@if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only">  {{'required' | goodT}}</span> }</legend>
       <div class="good-radio-options">
         @for (option of options(); track option.value) {
           <label class="good-radio-option" [attr.data-disabled]="option.disabled ? 'true' : null">
@@ -34,8 +38,9 @@ let nextRadioGroupId = 0;
               [checked]="value() === option.value" [disabled]="option.disabled || isDisabled()"
               [required]="effectiveRequired()" (change)="select(option.value)" (blur)="onBlur()" />
             <span class="good-radio-indicator" aria-hidden="true"><span class="good-radio-dot"></span></span>
-            <span class="good-radio-copy"><span class="good-radio-option-label">{{ option.label }}</span>
-              @if (option.description) { <span class="good-radio-description">{{ option.description }}</span> }
+            <span class="good-radio-copy"><span class="good-radio-option-label">{{(option.label) | goodT}}</span>
+              @if (option.description) { <span class="good-radio-description">{{(option.description) | goodT}}</span> }
+              @if (appearance()==='cards' && option.icon) {<svg class="good-radio-card-icon" [lucideIcon]="option.icon" [size]="32" aria-hidden="true" />}
             </span>
           </label>
         }

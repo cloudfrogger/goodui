@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { resolveChartColor } from './chart-colors';
 import { GoodChartAggregation, GoodChartAxisType, GoodChartDataSource, GoodChartTimeGroup, resolveChartSeries } from './chart-data';
@@ -11,7 +12,7 @@ const dimensions: Record<GoodSparklineSize, { width: number; height: number; pad
 };
 
 /** A compact single-series trend built from the shared typed chart source. */
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-sparkline', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-sparkline', '[attr.data-size]': 'size()', '[style.width.px]': 'chartWidth()', '[style.height.px]': 'chartHeight()' },
   templateUrl: './sparkline.html',

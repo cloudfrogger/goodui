@@ -1,0 +1,240 @@
+{
+  "name": "Fresh Edition workspace extension",
+  "components": [
+    {
+      "selector": "[goodFillHost]",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-workspace",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-workspace-header",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-workspace-pane",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-workspace-body",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-workspace-footer",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-pane-header",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-scroll-area",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-stack",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-nav-list",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-info-card",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-example-grid",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-example-source",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-onboarding-aside",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/showcase/registration"
+    },
+    {
+      "selector": "good-onboarding-content",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/showcase/registration"
+    },
+    {
+      "selector": "good-onboarding",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/showcase/registration"
+    },
+    {
+      "selector": "good-step-indicator",
+      "file": "angular/projects/goodui/src/lib/workspace.ts",
+      "route": "/showcase/registration"
+    },
+    {
+      "selector": "good-message-list",
+      "file": "angular/projects/goodui/src/lib/mail.ts",
+      "route": "/showcase/mail"
+    },
+    {
+      "selector": "good-message-reader",
+      "file": "angular/projects/goodui/src/lib/mail.ts",
+      "route": "/showcase/mail"
+    },
+    {
+      "selector": "good-route-map",
+      "file": "angular/projects/goodui/src/lib/route-map.ts",
+      "route": "/showcase/navigation"
+    },
+    {
+      "selector": "good-route-option",
+      "file": "angular/projects/goodui/src/lib/route-map.ts",
+      "route": "/showcase/navigation"
+    },
+    {
+      "selector": "good-route-steps",
+      "file": "angular/projects/goodui/src/lib/route-map.ts",
+      "route": "/showcase/navigation"
+    },
+    {
+      "selector": "good-theme",
+      "file": "angular/projects/goodui/src/lib/theme-registry.ts",
+      "route": "/components/themes"
+    },
+    {
+      "selector": "good-theme-picker",
+      "file": "angular/projects/goodui/src/lib/theme-picker.ts",
+      "route": "/components/themes"
+    },
+    {
+      "selector": "good-workspace-commandbar",
+      "file": "angular/projects/goodui/src/lib/workspace-commandbar.ts",
+      "route": "/components/workspaces"
+    },
+    {
+      "selector": "good-select-locale",
+      "file": "angular/projects/goodui/src/lib/select-locale.ts",
+      "route": "/components/locales"
+    },
+    {
+      "selector": "good-field-messages",
+      "file": "angular/projects/goodui/src/lib/field-accessibility.ts",
+      "route": "/components/accessibility"
+    },
+    {
+      "selector": "good-metric",
+      "file": "angular/projects/goodui/src/lib/metric.ts",
+      "route": "/components/composition"
+    },
+    {
+      "selector": "good-metric-group",
+      "file": "angular/projects/goodui/src/lib/metric.ts",
+      "route": "/components/composition"
+    },
+    {
+      "selector": "good-form",
+      "file": "angular/projects/goodui/src/lib/form.ts",
+      "route": "/components/composition"
+    },
+    {
+      "selector": "good-detail-item",
+      "file": "angular/projects/goodui/src/lib/typography.ts",
+      "route": "/components/composition"
+    },
+    {
+      "selector": "good-input-password",
+      "file": "angular/projects/goodui/src/lib/input-password.ts",
+      "route": "/components/password"
+    },
+    {
+      "selector": "good-basic-table",
+      "file": "angular/projects/goodui/src/lib/basic-table.ts",
+      "route": "/components/table-composition"
+    },
+    {
+      "selector": "good-advanced-table",
+      "file": "angular/projects/goodui/src/lib/table.ts",
+      "route": "/components/table-composition"
+    },
+    {
+      "selector": "good-table-content",
+      "file": "angular/projects/goodui/src/lib/table-content.ts",
+      "route": "/components/table-composition"
+    },
+    {
+      "selector": "good-mobile-navigation",
+      "file": "angular/projects/goodui/src/lib/mobile-navigation.ts",
+      "route": "/components/mobile-navigation"
+    },
+    {
+      "selector": "good-mobile-navigation-item",
+      "file": "angular/projects/goodui/src/lib/mobile-navigation.ts",
+      "route": "/components/mobile-navigation"
+    },
+    {
+      "selector": "good-record-markers",
+      "file": "angular/projects/goodui/src/lib/record-markers.ts",
+      "route": "/components/record-markers"
+    },
+    {
+      "selector": "good-mail-composer",
+      "file": "angular/projects/goodui/src/lib/mail-composer.ts",
+      "route": "/components/attachments"
+    },
+    {
+      "selector": "good-attachment-picker",
+      "file": "angular/projects/goodui/src/lib/attachments.ts",
+      "route": "/components/attachments"
+    },
+    {
+      "selector": "good-attachment-list",
+      "file": "angular/projects/goodui/src/lib/attachments.ts",
+      "route": "/components/attachments"
+    },
+    {
+      "selector": "good-chat-layout",
+      "file": "angular/projects/goodui/src/lib/chat.ts",
+      "route": "/components/chat"
+    },
+    {
+      "selector": "good-chat-thread",
+      "file": "angular/projects/goodui/src/lib/chat.ts",
+      "route": "/components/chat"
+    },
+    {
+      "selector": "good-chat-message",
+      "file": "angular/projects/goodui/src/lib/chat.ts",
+      "route": "/components/chat"
+    },
+    {
+      "selector": "good-chat-composer",
+      "file": "angular/projects/goodui/src/lib/chat.ts",
+      "route": "/components/chat"
+    },
+    {
+      "selector": "good-message-content",
+      "file": "angular/projects/goodui/src/lib/chat.ts",
+      "route": "/components/chat"
+    },
+    {
+      "selector": "good-message-inline",
+      "file": "angular/projects/goodui/src/lib/chat.ts",
+      "route": "/components/chat"
+    }
+  ]
+}

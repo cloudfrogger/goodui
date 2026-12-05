@@ -1,0 +1,97 @@
+<good-workspace [label]="'GoodUI Chat' | goodT" navigation="commandbar">
+  <good-chat-layout
+    [title]="'GoodUI Chat' | goodT"
+    [appearance]="layout()==='messenger'?'messenger':'assistant'"
+    [(sidebarOpen)]="sidebarOpen"
+  >
+    <good-stack goodChatSidebar gap="large">
+      <good-button
+        variant="outline"
+        [icon]="icons.plus"
+        (click)="newConversation()"
+        >{{'Neuer Chat' | goodT}}</good-button
+      >
+      <good-input
+        [label]="'Unterhaltungen suchen' | goodT"
+        [placeholder]="'Unterhaltungen suchen' | goodT"
+        type="search"
+        [startIcon]="icons.search"
+        [(value)]="search"
+      />
+      <good-nav-list
+        [label]="'Unterhaltungen' | goodT"
+        [items]="history()"
+        [value]="active()"
+        (activated)="select($event)"
+      />
+      <good-hint
+        >{{'Lokale Demo · Verlauf bleibt nur in dieser Ansicht erhalten' |
+        goodT}}</good-hint
+      >
+    </good-stack>
+    <good-stack goodChatHeaderActions direction="row" gap="small"
+      ><good-select
+        [label]="'Chatdarstellung' | goodT"
+        [options]="appearanceOptions"
+        [(value)]="layout" /><good-button
+        variant="ghost"
+        [icon]="icons.code"
+        [iconOnly]="true"
+        [ariaLabel]="'Quellcode ansehen' | goodT"
+        (click)="sourceView.open.set(true)"
+    /></good-stack>
+    <good-chat-thread [announcement]="announcement() | goodT">
+      @if(!current().messages.length){<good-stack gap="large"
+        ><good-heading-2
+          >{{'Womit möchtest du anfangen?' | goodT}}</good-heading-2
+        ><good-paragraph
+          >{{'Text schreiben, Code besprechen oder Bilder und Dateien anhängen.'
+          | goodT}}</good-paragraph
+        ><good-action-group orientation="responsive"
+          ><good-button
+            variant="outline"
+            (click)="usePrompt('Erkläre die GoodUI-Chatbausteine.')"
+            >{{'Komponenten entdecken' | goodT}}</good-button
+          ><good-button
+            variant="outline"
+            (click)="usePrompt('Zeige mir ein Angular-Beispiel.')"
+            >{{'Code besprechen' | goodT}}</good-button
+          ></good-action-group
+        ></good-stack
+      >} @for(message of current().messages;track message.id){<good-chat-message
+        [author]="(message.role==='user'?'Du':layout()==='messenger'?'Mila · Demo':'GoodUI Assistent') | goodT"
+        [role]="message.role"
+        [text]="message.text"
+        [quote]="message.quote||''"
+        [attachments]="message.attachments"
+        [time]="time(message)"
+        [dateTime]="message.at.toISOString()"
+        [streaming]="streamingId()===message.id"
+        [appearance]="layout()==='messenger'?'bubble':'assistant'"
+        [delivery]="layout()==='messenger'&&message.role==='user'?'read':undefined"
+        [actions]="actions(message)"
+        [feedback]="message.feedback||null"
+        (actionSelected)="action(message,$event)"
+      />}
+    </good-chat-thread>
+    <good-chat-composer
+      [(value)]="draft"
+      [(attachments)]="attachments"
+      [replyTo]="quote()"
+      [busy]="busy()"
+      [appearance]="layout()==='messenger'?'messenger':'assistant'"
+      [hint]="composerHint() | goodT"
+      (replyDismissed)="quote.set('')"
+      (filesAdded)="addFiles($event)"
+      (attachmentRemoved)="removeFile($event)"
+      (submitted)="submit($event)"
+      (stopped)="stop()"
+    />
+  </good-chat-layout>
+</good-workspace>
+<good-example-source
+  #sourceView
+  [title]="'GoodUI Chat' | goodT"
+  [templateCode]="source.template"
+  [logicCode]="source.logic"
+/>

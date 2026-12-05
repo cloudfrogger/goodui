@@ -1,0 +1,62 @@
+/* Optional presentation contract, scoped to contrast:'high' on a GoodUI theme. */
+:root[data-good-contrast='high']{
+ --good-typography-font-size:1rem;--good-typography-line-height:1.6;
+ --good-typography-label-font-size:1rem;--good-typography-field-label-font-size:1rem;
+ --good-color-error:var(--good-color-text);
+ --good-button-destructive-background:var(--good-color-text);--good-button-destructive-hover:var(--good-color-text);--good-button-destructive-foreground:var(--good-color-surface);
+ --good-switch-off-background:var(--good-color-surface);--good-switch-on-background:var(--good-color-text);--good-switch-thumb-background:var(--good-color-surface);
+ --good-calendar-gutter-width:4rem;
+ color:var(--good-color-text);line-height:1.6;color-scheme:light dark;
+}
+:root[data-good-contrast='high'] :is(p,small,label,dt,dd,td,th,time,summary,.good-paragraph,.good-field-label,.good-select-trigger,.good-select-option,.good-dropdown-item,.good-button-control,.good-message-list-copy strong,.good-message-list-copy h3,.good-nav-list button,.good-route-step,.good-calendar-event){font-size:max(1rem,1em)!important;line-height:1.5!important}
+:root[data-good-contrast='high'] :is(.good-button-control,.good-input-shell,.good-select-control,.good-select-trigger,.good-dropdown-item){min-height:2.75rem!important;height:auto!important}
+:root[data-good-contrast='high'] :is(.good-input-native,textarea,.good-select-trigger){font-size:1rem!important;line-height:1.5!important}
+:root[data-good-contrast='high'] :is(.good-input-shell,.good-select-control,.good-select-popup,.good-dropdown-popup,.good-modal-dialog,.good-theme-choice){border:2px solid var(--good-color-border)!important}
+:root[data-good-contrast='high'] :is(.good-button-control[data-variant='outline'],.good-button-control[data-variant='secondary']){border:2px solid var(--good-color-border)!important}
+:root[data-good-contrast='high'] :is(input,textarea)::placeholder{color:var(--good-color-muted)!important;opacity:1!important}
+:root[data-good-contrast='high'] a{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:.2em}
+:root[data-good-contrast='high'] :is(button,a,input,select,textarea,summary,[tabindex]){scroll-margin:1rem}
+:root[data-good-contrast='high'] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--good-color-accent)!important;outline-offset:3px!important;box-shadow:0 0 0 3px var(--good-color-surface)!important}
+:root[data-good-contrast='high'] .good-switch-control{min-height:2.75rem;min-width:2.75rem}
+:root[data-good-contrast='high'] .good-switch-track{border:2px solid var(--good-color-text)!important}
+:root[data-good-contrast='high'] .good-switch-control[data-state='off'] .good-switch-thumb{background:var(--good-color-text)!important}
+:root[data-good-contrast='high'] .good-switch-control:has(input:focus-visible){outline:3px solid var(--good-color-accent);outline-offset:3px}
+:root[data-good-contrast='high'] :is(button[aria-pressed='true'],[role='option'][aria-selected='true'],a[aria-current='page']){border:3px double currentColor!important;text-decoration:underline!important;text-decoration-thickness:2px!important}
+:root[data-good-contrast='high'] :is([aria-invalid='true']:not(.good-input-native),.good-input-shell[data-invalid='true']){border:3px dashed var(--good-color-text)!important}
+:root[data-good-contrast='high'] :is(button:disabled,[aria-disabled='true']){opacity:1!important;color:var(--good-color-muted)!important;background:var(--good-color-surface)!important;border:2px dashed var(--good-color-border)!important}
+:root[data-good-contrast='high'] :is(.good-badge,.good-hint,.good-error-text,.good-notification){color:var(--good-color-text);opacity:1}
+:root[data-good-contrast='high'] :is(.good-message-list-copy h3,.good-message-list-copy p,.good-nav-list button span,.good-theme-choice p){white-space:normal!important;text-overflow:clip!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+:root[data-good-contrast='high'] .good-message-open{height:auto;align-items:flex-start}
+:root[data-good-contrast='high'] .good-calendar-event{background:var(--good-color-surface)!important;color:var(--good-color-text)!important;border:2px solid var(--good-color-border)!important;border-left:6px solid var(--good-calendar-marker-color,var(--good-color-text))!important}
+:root[data-good-contrast='high'] :is(.good-calendar-hour-rail span,.good-calendar-time-heading,.good-calendar-all-day-label,.good-calendar-weekday){font-size:1rem!important;color:var(--good-color-text)!important}
+:root[data-good-contrast='high'] .good-calendar-time-day{background-size:100% var(--good-calendar-hour-height);border-color:var(--good-color-border)}
+:root[data-good-contrast='high'] .good-route-option{border:2px solid var(--good-color-border)!important}
+:root[data-good-contrast='high'] .good-route-map-canvas:focus-visible{outline-offset:-6px!important}
+:root[data-good-contrast='high'] .good-map-route-alternative{stroke-dasharray:12 8}
+:root[data-good-contrast='high'] .good-map-labels text{fill:var(--good-color-text)!important;font-size:16px!important;font-weight:650}
+:root[data-good-contrast='high'] .good-map-road-outline{stroke:var(--good-color-border)!important}
+:root[data-good-contrast='high'] .good-map-street{stroke:var(--good-color-border)!important}
+:root[data-good-contrast='high'] .good-map-origin text,:root[data-good-contrast='high'] .good-map-destination text{fill:#000!important;font-size:15px!important}
+@media(prefers-reduced-motion:reduce){:root[data-good-contrast='high'] *,:root[data-good-contrast='high'] *::before,:root[data-good-contrast='high'] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){
+ :root[data-good-contrast='high']{--good-color-canvas:Canvas!important;--good-color-surface:Canvas!important;--good-color-text:CanvasText!important;--good-color-muted:CanvasText!important;--good-color-border:CanvasText!important;--good-color-accent:LinkText!important;--good-color-brand:Highlight!important;--good-color-selected:Canvas!important;--good-button-default-foreground:HighlightText!important;--studio-canvas:Canvas!important;--studio-surface:Canvas!important;--studio-subtle:Canvas!important;--studio-text:CanvasText!important;--studio-muted:CanvasText!important;--studio-border:CanvasText!important;--studio-accent:LinkText!important;--studio-accent-soft:Canvas!important;--precision-petrol:LinkText!important;--precision-copper:CanvasText!important}
+ :root[data-good-contrast='high'] *{forced-color-adjust:auto!important}
+ :root[data-good-contrast='high'] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:Highlight!important}
+ :root[data-good-contrast='high'] :is([aria-selected='true'],[aria-pressed='true'],[aria-current='page']){border-color:Highlight!important}
+}
+:root[data-good-contrast='high'][data-theme='light']{color-scheme:light}
+:root[data-good-contrast='high'][data-theme='dark']{color-scheme:dark}
+
+:root[data-good-contrast='high'] :is(.good-input-label,.good-select-label,.good-textarea-label){font-size:1rem!important;line-height:1.5!important}
+:root[data-good-contrast='high'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']){font-size:1rem!important;line-height:1.5!important}
+:root[data-good-contrast='high'] :is(.good-button-label,.good-select-trigger-text){white-space:normal!important;overflow-wrap:anywhere;line-height:1.5!important}
+:root[data-good-contrast='high'] .good-button-control.good-button-icon-only{width:44px!important;min-width:44px!important;min-height:44px!important}
+:root[data-good-contrast='high'] .good-input-field[data-status='error'] .good-input-shell{border-style:dashed!important;border-width:3px!important}
+:root[data-good-contrast='high'] :is(.good-prose,.good-message-body){max-width:70ch;text-align:start}
+:root[data-good-contrast='high'] .good-month-calendar-day{min-height:2rem}
+
+:root[data-good-contrast='high'] .good-form-field>good-hint~good-error-text{grid-row:auto!important;margin-top:.5rem!important}
+:root[data-good-contrast='high'] h1{font-size:max(1.75rem,1em)!important;line-height:1.3!important}
+:root[data-good-contrast='high'] h2{font-size:max(1.375rem,1em)!important;line-height:1.4!important}
+:root[data-good-contrast='high'] h3{font-size:max(1.125rem,1em)!important;line-height:1.4!important}
+:root[data-good-contrast='high'] .good-calendar-resize-handle span{background:var(--good-color-text)!important;opacity:1!important}

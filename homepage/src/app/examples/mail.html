@@ -1,0 +1,84 @@
+<good-workspace [label]="'GoodUI Mailclient' | goodT" [(activePane)]="pane" navigation="commandbar">
+ <good-workspace-commandbar #commandbar [title]="'Mail' | goodT" [contextLabel]="(folderLabel() | goodT) + ' · ' + locale.number(visible().length)"
+  [primaryAction]="primaryAction" [actions]="actions"
+  (actionSelected)="onAction($event)"
+  [toolsLabel]="'Suche &amp; Filter' | goodT" [toolsSummary]="'Suche in Absender, Betreff und Nachricht.' | goodT" [activeTools]="activeTools()" (toolsReset)="resetTools()" (toolsApplied)="pane.set('messages')"
+  [toolsDoneLabel]="(visible().length===1?'1 Nachricht anzeigen':visible().length + ' Nachrichten anzeigen') | goodT">
+  <good-stack goodWorkspaceTools gap="large">
+   <good-input shortcut="Alt+Shift+F" [helpText]="'Tastenkürzel: Alt + Umschalt + F' | goodT" [label]="'E-Mails durchsuchen' | goodT" [showLabel]="true" type="search" [startIcon]="icons.search" [placeholder]="'Nachrichten suchen …' | goodT" [(value)]="search" />
+   <good-select [label]="'Nachrichten filtern' | goodT" [showLabel]="true" [options]="filters" [(ngModel)]="filter" />
+  </good-stack>
+ </good-workspace-commandbar>
+ <good-workspace-body layout="mail">
+  <good-workspace-pane value="folders" [label]="'Ordner' | goodT" size="navigation">
+   <good-scroll-area padding="compact" [label]="'Postfachordner' | goodT">
+    <good-stack gap="large">
+     <good-nav-list [label]="'Dein Postfach' | goodT" [items]="folders()" [value]="folder()" (activated)="changeFolder($event)" />
+    </good-stack>
+   </good-scroll-area>
+  </good-workspace-pane>
+  <good-resizable #mailSplit appearance="workspace" [fillHeight]="true" [stackBelow]="1280" breakpointSource="viewport" handle="line" [minSplit]="0" [maxSplit]="90" [(split)]="split" [(stackedSplit)]="stackedSplit" [ariaLabel]="'Nachrichtenliste' | goodT">
+   <good-resizable-pane side="start" padding="none">
+  <good-workspace-pane value="messages" [label]="(folderLabel() | goodT) + ' · ' + locale.number(visible().length)" size="list">
+   <good-message-list [messages]="visible()" [density]="'compact'" [(selectedId)]="selectedId" (messageOpened)="openMessage($event)" (starToggled)="star($event)" />
+  </good-workspace-pane>
+   </good-resizable-pane>
+   <good-resizable-pane side="end" padding="none">
+  <good-workspace-pane value="reader" [label]="'Lesen' | goodT" size="main">
+   <good-message-reader [message]="selected()">
+    <good-action-group goodMessageTools spacing="small">
+     <good-button variant="ghost" size="small" [icon]="icons.read" [iconOnly]="true" [ariaLabel]="'Als ungelesen markieren' | goodT" [disabled]="!selected()" (click)="markUnread()" />
+     <good-button variant="ghost" size="small" [icon]="icons.archive" [iconOnly]="true" [ariaLabel]="'E-Mail archivieren' | goodT" [disabled]="!selected()" (click)="move('archive')" />
+     <good-button variant="ghost" size="small" [icon]="icons.trash" [iconOnly]="true" [ariaLabel]="'E-Mail in den Papierkorb verschieben' | goodT" [disabled]="!selected()" (click)="move('trash')" />
+    </good-action-group>
+    @if(folder()==='trash'){<good-button variant="outline" [icon]="icons.inbox" (click)="move('inbox')">{{'Wiederherstellen' | goodT}}</good-button>}
+    @else{<good-button [icon]="icons.reply" keyShortcuts="Alt+Shift+R" (click)="compose(true)">{{'Antworten' | goodT}}</good-button><good-button variant="outline" [icon]="icons.star" (click)="star(selected()!.id)">{{(selected()?.starred?'Markierung entfernen':'Markieren') | goodT}}</good-button>}
+   </good-message-reader>
+  </good-workspace-pane>
+   </good-resizable-pane>
+  </good-resizable>
+  @if(inspector()){
+  <good-workspace-pane value="context" [label]="'Details' | goodT" size="inspector">
+   <good-pane-header [title]="'Nachrichtendetails' | goodT" />
+   <good-scroll-area padding="compact" [label]="'Nachrichtendetails' | goodT">
+    @if(selected();as message){
+    <good-stack gap="large">
+     <good-stack gap="small"><good-heading-3>{{'Kontakt' | goodT}}</good-heading-3><good-detail-list>
+      <good-detail-item [label]="'Absender' | goodT">{{message.sender}}</good-detail-item>
+      <good-detail-item [label]="'E-Mail' | goodT">{{message.email}}</good-detail-item>
+      <good-detail-item [label]="'Empfänger' | goodT">{{message.recipient}}</good-detail-item>
+     </good-detail-list></good-stack>
+     <good-stack gap="small"><good-heading-3>{{'Organisation' | goodT}}</good-heading-3><good-detail-list>
+      <good-detail-item [label]="'Datum' | goodT">{{message.date}}</good-detail-item>
+      <good-detail-item [label]="'Status' | goodT">{{(message.read?'Gelesen':'Ungelesen') | goodT}}</good-detail-item>
+      <good-detail-item [label]="'Markierung' | goodT">{{(message.starred?'Mit Stern':'Keine') | goodT}}</good-detail-item>
+      <good-detail-item [label]="'Anhänge' | goodT">{{message.attachments?.length||0}}</good-detail-item>
+     </good-detail-list></good-stack>
+     <good-hint>{{'Lokale Demo · Keine externen Kontaktdaten werden abgefragt.' | goodT}}</good-hint>
+    </good-stack>
+    }
+   </good-scroll-area>
+  </good-workspace-pane>
+  }
+ </good-workspace-body>
+</good-workspace>
+<good-example-source #source [title]="'Mailclient' | goodT" [templateCode]="sources.template" [logicCode]="sources.logic" />
+
+<good-modal [restoreFocusTo]="commandbar.actionMenuTrigger()" [(open)]="layoutOpen" size="small" mobilePresentation="dialog">
+ <good-modal-header [title]="'Bereiche anpassen' | goodT" [description]="'Die Nachrichtenliste lässt sich auch ohne Ziehen vergrößern oder verkleinern.' | goodT" />
+ <good-stack gap="default"><good-number-input [label]="'Anteil der Nachrichtenliste in Prozent' | goodT" [showLabel]="true" [min]="0" [max]="90" [step]="5" [value]="mailSplit.effectiveSplit()" (valueChange)="setSplit($event)" />
+ <good-action-group orientation="responsive"><good-button variant="outline" (click)="setSplit(35)">{{'Ausgewogen' | goodT}}</good-button><good-button variant="outline" (click)="setSplit(0)">{{'Vorschau maximieren' | goodT}}</good-button></good-action-group></good-stack>
+ <good-modal-footer><good-button (click)="layoutOpen.set(false)">{{'Anwenden' | goodT}}</good-button></good-modal-footer>
+</good-modal>
+<good-modal [restoreFocusTo]="commandbar.actionMenuTrigger()" [(open)]="keyboardOpen" size="small" mobilePresentation="dialog">
+ <good-modal-header [title]="'Tastaturhilfe' | goodT" />
+ <good-detail-list>
+  <good-detail-item label="F6 / Shift + F6">{{'Zwischen Ordnern, Liste und Vorschau wechseln' | goodT}}</good-detail-item>
+  <good-detail-item label="↑ / ↓ · Home / End">{{'In der Nachrichtenliste navigieren' | goodT}}</good-detail-item>
+  <good-detail-item label="Enter / Space">{{'Fokussierte Nachricht öffnen' | goodT}}</good-detail-item>
+  <good-detail-item label="Alt + Shift + N">{{'Neue Nachricht verfassen' | goodT}}</good-detail-item>
+  <good-detail-item label="Alt + Shift + R">{{'Auf die ausgewählte Nachricht antworten' | goodT}}</good-detail-item>
+  <good-detail-item [label]="'Trennlinie' | goodT">{{'Pfeiltasten ändern die Größe. Umschalt beschleunigt. Pos1/Ende wählen Minimum/Maximum.' | goodT}}</good-detail-item>
+ </good-detail-list>
+ <good-modal-footer><good-button (click)="keyboardOpen.set(false)">{{'Schließen' | goodT}}</good-button></good-modal-footer>
+</good-modal>

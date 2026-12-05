@@ -1,0 +1,38 @@
+<good-main-view layout="page">
+  <good-heading-1>WCAG 2.2 · ISO/IEC 40500</good-heading-1>
+  <details>
+    <summary>High Contrast: Beiträge für Menschen mit Sehbeeinträchtigungen</summary>
+    <good-prose>
+      <good-paragraph>Das High-Contrast-Theme ersetzt Aubergine. Es bietet starke Textkontraste, sichtbare Konturen, unterstrichene Links und eine 3-Pixel-Fokusmarkierung. Gespeicherte Aubergine-Auswahlen werden auf High Contrast aufgelöst.</good-paragraph>
+      <good-paragraph>Der automatische Farbtest prüft die definierten Text-/Flächenpaare auf mindestens 7:1 (1.4.6) und die definierten Kontur-, Grafik- und Fokuspaare auf mindestens 3:1 (1.4.11, 2.4.13). <good-link href="/high-contrast-report.json" target="_blank">Farbpaar-Testbericht öffnen</good-link></good-paragraph>
+      <good-paragraph>Zusätzlich unterstützt das Theme anpassbare Schriftgrößen, deutliche Auswahlformen, reduzierte Bewegung nach Systempräferenz und CSS-Systemfarben bei forced-colors. Das ist keine Zertifizierung: vollständige Tastatur-, Zoom-, Screenreader- und Prozessprüfungen bleiben erforderlich. Die folgende Tabelle dokumentiert den separaten Unterstützungsstand der Komponentenbasis.</good-paragraph>
+    </good-prose>
+  </details>
+  <good-table label="ISO/IEC 40500 framework support review" [data]="rows" [columns]="columns"
+    [getRowId]="rowId" [searchable]="true" searchPlaceholder="Find a criterion or responsibility"
+    frameAppearance="none" density="compact" [reorderable]="false">
+    <ng-template goodTableCell="criterion" let-row>
+      <details>
+        <summary>{{ row.id.includes('.') ? row.id + ' · ' : '' }}{{ row.title }}</summary>
+        <good-prose>
+          <good-paragraph><strong>{{ row.basis }}</strong>@if (row.introduced !== '—') { · Level {{ row.level }} · WCAG {{ row.introduced }} }</good-paragraph>
+          <good-paragraph>{{ row.explanation }}</good-paragraph>
+          @if (row.standardUrl) {
+            <good-paragraph><good-link underline="always" [href]="row.standardUrl" target="_blank">W3C criterion {{ row.id }}</good-link></good-paragraph>
+          }
+          @for (link of row.links ?? []; track link.url) {
+            <good-paragraph><good-link underline="always" [href]="link.url" target="_blank">{{ link.label }}</good-link></good-paragraph>
+          }
+          @for (path of row.evidence; track path) {
+            <good-paragraph><good-link underline="always" [href]="'https://github.com/cloudfrogger/goodui/blob/master/' + path" target="_blank">Implementation reference: {{ path }}</good-link></good-paragraph>
+          }
+        </good-prose>
+      </details>
+    </ng-template>
+    <ng-template goodTableCell="status" let-row>
+      @if (row.status === 'OK' || row.status === 'Not okay') {
+        <good-badge [color]="row.status === 'OK' ? 'success' : 'destructive'" variant="light" [label]="row.status" />
+      } @else { <span>—</span> }
+    </ng-template>
+  </good-table>
+</good-main-view>

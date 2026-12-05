@@ -1,0 +1,242 @@
+/* Three chromatic accents, plus independent neutral surfaces. */
+/* Chrome is a quiet frame; information carries the hierarchy. */
+.sidebar { width: 204px; background: var(--studio-subtle); }
+.brand { height: 66px; padding: 0 20px; gap: 10px; }
+.brand > span:nth-child(2) { font-size: 23px; letter-spacing: -1px; }
+.brand small { font-size: 10px; letter-spacing: 1.8px; margin-top: 5px; }
+.brand-mark { width: 26px; height: 26px; transform: none; gap: 3px; }
+.brand-mark span { border-radius: 3px; }
+.brand-mark span:first-child { background: var(--studio-accent); }
+.brand-mark span:nth-child(2) { background: var(--precision-petrol); }
+.brand-mark span:nth-child(3) { background: var(--precision-copper); }
+.edition-dot { display: none; }
+.workspace-switch { margin: 0 12px 22px; border: 0; border-radius: 6px; padding: 8px; background: transparent; }
+.workspace-switch:hover { background: var(--studio-border); }
+.workspace-switch strong { font-size: 13px; }
+.workspace-switch small { font-size: 12px; margin-top: 1px; }
+.workspace-avatar { height: 29px; width: 29px; font-size: 13px; border-radius: 6px; }
+.sidebar-scroll { padding: 0 10px 14px; }
+.nav-label { padding: 0 10px 7px; font-size: 10px; letter-spacing: 1px; }
+.main-nav { gap: 2px; }
+.main-nav > a { height: 34px; padding: 0 10px; border-radius: 5px; font-size: 13px; }
+.main-nav a.active { font-weight: 600; }
+.category-label { margin-top: 22px; }
+.category-nav { gap: 1px; }
+.category-nav a { height: 30px; padding: 0 10px; gap: 9px; font-size: 12px; border-radius: 5px; }
+.category-nav a > ui-icon:last-child { display: none; }
+.examples-nav a { height: 34px; font-size: 13px; }
+.sidebar-footer { height: 60px; padding: 0 17px; gap: 9px; }
+.sidebar-footer strong { font-size: 12px; }
+.sidebar-footer small { font-size: 11px; }
+.app-main { margin-left: 204px; }
+.topbar { height: 52px; padding: 0 24px; }
+.topbar-left { gap: 13px; }
+.topbar-breadcrumb { gap: 10px; font-size: 12px; }
+.topbar-actions { gap: 8px; }
+.global-search { width: 190px; font-size: 12px; }
+.global-search kbd { font-size: 10px; }
+.icon-btn { width: 30px; height: 30px; border-radius: 5px; }
+.topbar-divider { height: 18px; }
+.topbar good-avatar { height: 27px; width: 27px; font-size: 10px; background: var(--studio-accent-soft); color: var(--studio-accent); }
+.page { padding: 26px 28px; max-width: 1680px; }
+.page-heading { margin-bottom: 20px; gap: 16px; }
+.page h1 { font-size: 28px; letter-spacing: -.9px; margin-top: 5px; }
+.page-heading p { font-size: 14px; margin-top: 7px; }
+.eyebrow { font-size: 10px; letter-spacing: 1.2px; }
+.heading-actions { margin-top: 0; gap: 7px; }
+.workspace-tabs { height: 36px; margin-bottom: 18px; }
+.workspace-tabs > button { height: 36px; font-size: 13px; }
+.workspace-tabs > a { font-size: 12px; }
+.tiny-tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+.metrics-grid { gap: 0; border: 1px solid var(--studio-border); border-radius: 8px; overflow: hidden; background: var(--studio-surface); margin-bottom: 18px; }
+.metric-card { border: 0; border-right: 1px solid var(--studio-border); border-radius: 0; padding: 16px 20px; background: transparent; }
+.metric-card:last-child { border-right: 0; }
+.metric-card.metric-highlight { background: var(--studio-subtle); color: var(--studio-text); }
+[data-theme] .metric-card.metric-highlight { background: var(--studio-subtle); }
+[data-theme] .metric-icon, [data-theme] .project-symbol,
+[data-theme] .focus-spark { background: var(--studio-accent-soft); color: var(--studio-accent); }
+[data-theme] .change.positive { color: var(--studio-muted); background: transparent; padding-left: 0; }
+[data-theme] .task.done .task-check { background: var(--studio-accent-soft); border-color: var(--studio-border); color: var(--studio-accent); }
+[data-theme] .focus-footer > span:last-child { color: var(--studio-muted); }
+.metric-top { font-size: 12px; }
+.metric-icon { height: 25px; width: 25px; border-radius: 5px; }
+.metric-icon, .project-symbol, .violet, .blue, .green, .orange, .pink, .cyan, .lime {
+  background: var(--studio-accent-soft); color: var(--studio-accent);
+}
+.metric-value { font-size: 30px; margin-top: 9px; gap: 9px; letter-spacing: -1px; }
+.metric-caption { font-size: 11px; }
+.metric-bottom { margin-top: 12px; font-size: 11px; }
+.change, .change.positive, .change.review { color: var(--studio-muted); font-size: 11px; }
+.mini-segments { height: 3px; margin-top: 16px; }
+.mini-segments i.filled { background: var(--studio-accent); }
+.insights-grid { gap: 18px; margin-bottom: 18px; }
+.panel { border-radius: 8px; box-shadow: none; }
+.panel-heading { padding: 17px 19px 0; }
+.panel-heading h2 { font-size: 14px; font-weight: 600; letter-spacing: -.2px; }
+.panel-heading p { font-size: 12px; margin-top: 4px; }
+.chart-summary { padding: 12px 19px 0; }
+.chart-summary > strong { font-size: 27px; }
+.dashboard-chart .good-chart-plot svg { max-height: 180px; }
+.focus-panel { background: var(--studio-surface); color: var(--studio-text); }
+.focus-panel .eyebrow, .focus-panel .task small { color: var(--studio-muted); }
+.focus-spark { background: var(--studio-accent-soft); color: var(--studio-accent); width: 30px; height: 30px; border-radius: 6px; }
+.task-list { padding: 8px 19px; }
+.task { font-size: 13px; padding: 12px 0; border-color: var(--studio-border); }
+.task small { font-size: 11px; margin-top: 3px; }
+.task-check { border-color: var(--studio-border); background: transparent; color: var(--studio-muted); }
+.task.done .task-check { background: var(--studio-accent); border-color: var(--studio-accent); color: var(--studio-surface); }
+.focus-footer { color: var(--studio-muted); border-color: var(--studio-border); padding: 12px 19px; font-size: 11px; }
+.project-toolbar { padding: 12px 18px; }
+.filter-tabs button { font-size: 12px; padding: 6px 9px; }
+.table-search { padding: 7px 9px; border-radius: 5px; }
+.table-search input { font-size: 12px; }
+.project-symbol { width: 28px; height: 28px; border-radius: 5px; }
+.project-name strong { font-size: 13px; }
+.project-name small { font-size: 11px; margin-top: 2px; }
+.owner-cell, .date-cell { font-size: 12px; }
+.project-table good-avatar { background: var(--studio-subtle); color: var(--studio-muted); }
+.project-table .good-badge { --good-badge-success-light-background: var(--studio-subtle); --good-badge-success-light-foreground: var(--studio-text); --good-badge-warning-light-background: var(--studio-accent-soft); --good-badge-warning-light-foreground: var(--studio-accent); }
+.table-bottom, .workspace-bottom { font-size: 11px; }
+.table-progress .good-progress-indicator { background: var(--studio-accent); }
+.app-examples-section { margin: 28px 0 22px; }
+.app-examples-heading { margin-bottom: 16px; }
+.app-examples-heading h2 { font-size: 20px; }
+.catalog-intro { border-radius: 8px; padding: 25px; background: var(--studio-surface); }
+.catalog-intro h2 { font-size: 25px; }
+.catalog-intro p { font-size: 14px; }
+.family-card { border-radius: 7px; padding: 13px 14px 0; }
+.family-icon { background: var(--studio-accent-soft); color: var(--studio-accent); width: 29px; height: 29px; border-radius: 5px; }
+.family-card h3 { font-size: 13px; }
+.selector-preview { font-size: 11px; margin: 6px 0 13px; }
+.family-footer { padding: 9px 0; font-size: 11px; }
+.family-card:hover { transform: translateY(-2px); box-shadow: 0 3px 12px #24252d08; }
+.palette-swatches { display: flex; padding: 5px; border: 1px solid var(--studio-border); border-radius: 7px; gap: 5px; }
+.palette-swatches span { width: 23px; height: 23px; border-radius: 4px; background: var(--studio-accent); }
+.palette-swatches span:nth-child(2) { background: var(--precision-petrol); }
+.palette-swatches span:nth-child(3) { background: var(--precision-copper); }
+/* Every workspace uses the same compact, predictable panel rhythm. */
+/* Mail: more messages, a clear selection, and a readable document. */
+/* Planner: shared colors distinguish team, design, and focus categories. */
+/* Navigation: schematic cartography follows the same three-color system. */
+/* Onboarding shares the quiet typography and the graphite brand plane. */
+/* Indigo owns primary actions, petrol organization, copper attention. */
+[data-theme] .main-nav a.active,
+[data-theme] .examples-nav a.active,
+[data-theme] .category-nav a.active,
+[data-theme] .good-nav-list button[aria-current='page'],
+[data-theme] .good-workspace-pane-tabs button[aria-pressed='true'] {
+  color: var(--precision-petrol-ink);
+  background: var(--precision-petrol-soft);
+}
+[data-theme] .metric-icon.orange,
+[data-theme] .project-symbol.orange,
+[data-theme] .project-symbol.pink,
+[data-theme] .focus-spark {
+  color: var(--precision-copper-ink);
+  background: var(--precision-copper-soft);
+}
+[data-theme] .metric-icon.lime,
+[data-theme] .project-symbol.green,
+[data-theme] .project-symbol.cyan {
+  color: var(--precision-petrol-ink);
+  background: var(--precision-petrol-soft);
+}
+.metric-card:nth-child(2) .metric-value { color: var(--studio-accent); }
+.metric-card:nth-child(3) .metric-value { color: var(--precision-copper-ink); }
+.metric-card:nth-child(4) .metric-value { color: var(--precision-petrol-ink); }
+[data-theme] .task:first-child:not(.done) .task-check { color: var(--precision-copper-ink); background: var(--precision-copper-soft); border-color: transparent; }
+[data-theme] .task:first-child:not(.done) small { color: var(--precision-copper-ink); }
+[data-theme] .task.done .task-check { color: var(--precision-petrol-ink); background: var(--precision-petrol-soft); border-color: transparent; }
+[data-theme] .focus-footer > span:last-child { color: var(--precision-petrol-ink); }
+.project-table .good-badge {
+  --good-badge-success-light-background: var(--precision-petrol-soft);
+  --good-badge-success-light-foreground: var(--precision-petrol-ink);
+  --good-badge-warning-light-background: var(--precision-copper-soft);
+  --good-badge-warning-light-foreground: var(--precision-copper-ink);
+}
+.chart-legend i.previous { background: var(--precision-petrol); }
+
+/* Keep dark overlays, decorative previews, and browser scrollbars on this palette. */
+
+/* Narrow navigation mode keeps application switching available. */
+@media (min-width: 761px) {
+  .sidebar.is-collapsed { width: 64px; }
+  .app-main.is-focused { margin-left: 64px; }
+  .sidebar.is-collapsed .brand { padding: 0; justify-content: center; }
+  .sidebar.is-collapsed .brand > span:nth-child(2),
+  .sidebar.is-collapsed .workspace-switch,
+  .sidebar.is-collapsed .nav-label,
+  .sidebar.is-collapsed .sidebar-footer > span,
+  .sidebar.is-collapsed .sidebar-footer > button,
+  .sidebar.is-collapsed .category-nav:not(.examples-nav),
+  .sidebar.is-collapsed .nav-count, .sidebar.is-collapsed .nav-shortcut { display: none; }
+  .sidebar.is-collapsed .sidebar-scroll { padding: 0 9px; }
+  .sidebar.is-collapsed .main-nav > a, .sidebar.is-collapsed .examples-nav > a { font-size: 0; width: 44px; height: 39px; padding: 0; gap: 0; justify-content: center; }
+  .sidebar.is-collapsed .examples-nav { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--studio-border); }
+  .sidebar.is-collapsed .sidebar-footer { padding: 0; justify-content: center; }
+}
+@media (max-width: 760px) {
+  .sidebar { width: 240px; }
+  .app-main, .app-main.is-focused { margin-left: 0; }
+  .desktop-focus { display: none; }
+  .topbar { height: 49px; padding: 0 14px; }
+  .topbar-actions { gap: 6px; }
+  .global-search { width: 30px; }
+  .topbar-breadcrumb { font-size: 13px; }
+  .page { padding: 22px 16px 83px; }
+  .page h1 { font-size: 25px; }
+  .page-heading p { max-width: 230px; font-size: 13px; }
+  .metrics-grid { gap: 0; }
+  .metric-card { padding: 13px 14px; }
+  .metric-card:nth-child(-n+2) { border-bottom: 1px solid var(--studio-border); }
+  .metric-card:nth-child(2) { border-right: 0; }
+  .metric-top { font-size: 11px; }
+  .metric-value { font-size: 27px; }
+  .metric-caption { display: none; }
+  .metric-icon { width: 22px; height: 22px; }
+  .metric-bottom { font-size: 10px; }
+  .panel-heading { padding: 15px 15px 0; }
+  .app-main.is-client { padding-bottom: var(--studio-mobile-nav-height,56px); }
+}
+
+.theme-settings-section{padding:20px 0;border-bottom:1px solid var(--studio-border)}
+.theme-settings-section>strong{font-size:14px;font-weight:600}
+.theme-settings-section>p{font-size:13px;line-height:1.6;color:var(--studio-muted);margin:5px 0 16px}
+
+/* A visible theme choice, without an extra header row. */
+.theme-selector{display:flex;align-items:center;gap:2px;min-width:0}
+.theme-selector>good-select{width:128px;min-width:0}
+.theme-selector .good-select-trigger{height:34px;min-height:34px;background:var(--studio-subtle);font-size:12px;border-color:var(--studio-border);border-radius:8px}
+@media(max-width:760px){
+ .theme-selector>good-select{width:110px}
+ .theme-selector .good-select-trigger{font-size:12px;height:36px;min-height:36px}
+ .theme-selector .palette-toggle{width:30px}
+ .topbar-actions{gap:3px}
+ .topbar-breadcrumb{max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .topbar-breadcrumb>ui-icon{display:none}
+ .topbar-breadcrumb{font-size:0}
+ .topbar-breadcrumb strong{font-size:12px;overflow:hidden;text-overflow:ellipsis}
+ .topbar .global-search{display:none}
+}
+@media(max-width:390px){.topbar .account-btn{display:none}.topbar{padding-inline:10px}.topbar-left{gap:6px}}
+.theme-selector .good-select-control{min-height:36px;height:36px;padding:0 9px;border-radius:8px;background:var(--studio-subtle)}
+.theme-selector .good-select-trigger{height:34px;min-height:34px;border:0;background:transparent}
+@media(max-width:760px){
+ .topbar{gap:8px}
+ .topbar-left{flex:1;min-width:0}
+ .topbar-actions{flex:none}
+ .topbar-breadcrumb>strong{display:block}
+}
+
+/* Full-client routes own their scroll areas; the outer document must stay stationary. */
+html:has(.app-main.is-client), body:has(.app-main.is-client) { overflow:hidden; }
+/* Fixed full-client root prevents browser focus scrolling the outer document. */
+good-theme:has(> .app-main.is-client) { position:fixed; inset:0; overflow:clip; }
+
+.topbar .good-avatar-button { width:36px; height:36px; border-radius:50%; font-size:12px; }
+@media(max-width:760px){.topbar-breadcrumb{max-width:180px!important}.topbar-actions{gap:4px}}
+:root[dir="rtl"] .sidebar { left:auto;right:0;border-right:0;border-left:1px solid var(--studio-border); }
+:root[dir="rtl"] .app-main { margin-left:0;margin-right:204px; }
+:root[dir="rtl"] .app-main.is-focused { margin-left:0;margin-right:64px; }
+:root[dir="rtl"] .topbar-breadcrumb ui-icon,:root[dir="rtl"] .category-nav>a>ui-icon:last-child { transform:rotate(180deg); }
+@media(max-width:760px){:root[dir="rtl"] .app-main,:root[dir="rtl"] .app-main.is-focused{margin:0}:root[dir="rtl"] .sidebar{transform:translateX(100%)}:root[dir="rtl"] .sidebar.is-open{transform:translateX(0)}}

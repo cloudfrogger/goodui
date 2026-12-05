@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, forwardRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -61,13 +62,14 @@ interface TableResizeState {
 
 @Component({
   selector: 'good-rich-text-editor', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, GoodColorPickerComponent, GoodDropdownComponent, GoodInputComponent, GoodSelectFontComponent, LucideDynamicIcon,
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodColorPickerComponent, GoodDropdownComponent, GoodInputComponent, GoodSelectFontComponent, LucideDynamicIcon,
     GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, GoodNumberInputComponent],
   host: { class: 'good-rich-text-editor', '[attr.data-disabled]': 'isDisabled()', '[attr.data-fill-height]': 'fillHeight()' },
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodRichTextEditorComponent), multi: true }],
   templateUrl: './rich-text-editor.html',
 })
 export class GoodRichTextEditorComponent implements ControlValueAccessor, GoodRichTextCommandContext {
+  plainText():string{return this.editor()?.nativeElement.textContent?.trim() || '';}
   private readonly document = inject(DOCUMENT);
   private readonly editor = viewChild<ElementRef<HTMLElement>>('editor');
   private readonly tableActionButton = viewChild('tableActionTrigger', { read: ElementRef<HTMLElement> });

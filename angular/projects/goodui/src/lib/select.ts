@@ -1,3 +1,4 @@
+import { GoodTranslatePipe, GoodLocaleService } from './locale';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import {
@@ -13,6 +14,8 @@ export interface GoodSelectOption {
   label: string;
   /** Compact text in the closed trigger; the full label remains the accessible name. */
   triggerLabel?: string;
+  /** Full accessible name when the visual language/locale label is deliberately compact. */
+  ariaLabel?: string;
   description?: string;
   icon?: GoodButtonIcon;
   iconSrc?: string;
@@ -27,7 +30,7 @@ let nextSelectId = 0;
 @Component({
   selector: 'good-select',
   standalone: true,
-  imports: [GoodBadgeComponent, LucideDynamicIcon],
+  imports: [GoodTranslatePipe,GoodBadgeComponent, LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodSelectComponent), multi: true },
@@ -36,17 +39,17 @@ let nextSelectId = 0;
   host: { class: 'good-select', '(focusout)': 'onFocusOut($event)' },
   template: `
     @if (showLabel()) {
-      <label class="good-select-label" [for]="triggerId">{{ label() }}
-        @if (required()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only"> required</span> }
+      <label class="good-select-label" [for]="triggerId">{{(label()) | goodT}}
+        @if (required()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only">  {{'required' | goodT}}</span> }
       </label>
     }
     <div class="good-select-control" [attr.data-size]="size()" [attr.data-disabled]="isDisabled()"
       [attr.data-open]="open()" [attr.data-invalid]="error()">
       @if (multiple()) {
         @for (option of selectedOptions(); track option.value) {
-          <good-badge class="good-select-chip" [label]="option.label" [icon]="option.icon" [iconSrc]="option.iconSrc"
+          <good-badge class="good-select-chip" [label]="(option.label) | goodT" [icon]="option.icon" [iconSrc]="option.iconSrc"
             color="secondary" variant="light" [size]="size() === 'large' ? 'default' : 'small'"
-            [removable]="!isDisabled() && !option.disabled" [removeLabel]="'Remove ' + option.label"
+            [removable]="!isDisabled() && !option.disabled" [removeLabel]="('Remove' | goodT) + ' ' + (option.label | goodT)"
             (removed)="remove(option.value)" />
         }
       }
@@ -54,14 +57,14 @@ let nextSelectId = 0;
         <div class="good-select-trigger good-select-filter-trigger">
           <input #trigger class="good-select-filter-input" type="text" role="combobox" [id]="triggerId"
             autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox"
-            [value]="filterText()" [placeholder]="open() ? searchPlaceholder() : placeholder()" [disabled]="isDisabled()"
-            [attr.aria-label]="label()" [attr.aria-controls]="open() ? listId : null"
+            [value]="filterText()" [placeholder]="(open() ? searchPlaceholder() : placeholder()) | goodT" [disabled]="isDisabled()"
+            [attr.aria-label]="(label()) | goodT" [attr.aria-controls]="open() ? listId : null"
             [attr.aria-expanded]="open()" [attr.aria-activedescendant]="activeOptionId()"
             [attr.aria-required]="required() ? 'true' : null" [attr.aria-invalid]="error() ? 'true' : null"
             [attr.aria-describedby]="describedBy() || null" (focus)="show()" (click)="show()"
             (input)="onFilterInput($event)" (keydown)="onKeydown($event)" />
           <button type="button" class="good-select-filter-toggle" tabindex="-1" [disabled]="isDisabled()"
-            [attr.aria-label]="'Toggle ' + label()" (mousedown)="$event.preventDefault()" (click)="toggle()">
+            [attr.aria-label]="('Toggle' | goodT) + ' ' + (label() | goodT)" (mousedown)="$event.preventDefault()" (click)="toggle()">
             <svg class="good-select-chevron" [lucideIcon]="chevronIcon" [size]="iconSize()" aria-hidden="true"></svg>
           </button>
         </div>
@@ -74,11 +77,11 @@ let nextSelectId = 0;
         @if (!multiple() && selectedOptions()[0]; as selected) {
           @if (selected.icon; as icon) { <svg class="good-select-trigger-icon" [lucideIcon]="icon" [size]="iconSize()" aria-hidden="true"></svg> }
           @else if (selected.iconSrc; as source) { <img class="good-select-option-image" [src]="source" alt="" /> }
-          <span class="good-select-trigger-text">{{ selected.triggerLabel ?? selected.label }}</span>
+          <span class="good-select-trigger-text">{{ (selected.triggerLabel ?? selected.label) | goodT }}</span>
         } @else if (!multiple() || !selectedOptions().length) {
-          <span class="good-select-placeholder">{{ placeholder() }}</span>
+          <span class="good-select-placeholder">{{(placeholder()) | goodT}}</span>
         } @else {
-          <span class="good-select-add-more">Add more</span>
+          <span class="good-select-add-more">{{'Add more' | goodT}}</span>
         }
         <svg class="good-select-chevron" [lucideIcon]="chevronIcon" [size]="iconSize()" aria-hidden="true"></svg>
       </button>
@@ -92,26 +95,26 @@ let nextSelectId = 0;
         @if (searchable() && !filterable()) {
           <div class="good-select-search">
             <svg [lucideIcon]="searchIcon" [size]="16" aria-hidden="true"></svg>
-            <input #searchInput type="search" [value]="query()" [placeholder]="searchPlaceholder()"
-              [attr.aria-label]="'Search ' + label()" [attr.aria-controls]="listId"
+            <input #searchInput type="search" [value]="query()" [placeholder]="searchPlaceholder() | goodT"
+              [attr.aria-label]="('Search' | goodT) + ' ' + (label() | goodT)" [attr.aria-controls]="listId"
               [attr.aria-activedescendant]="activeOptionId()"
               (input)="onSearch($event)" (keydown)="onKeydown($event)" />
           </div>
         }
-        <div #list class="good-select-list" role="listbox" [id]="listId" [attr.aria-label]="label()"
+        <div #list class="good-select-list" role="listbox" [id]="listId" [attr.aria-label]="(label()) | goodT"
           [attr.aria-multiselectable]="multiple() ? 'true' : null"
           [attr.aria-activedescendant]="activeOptionId()" tabindex="0"
           (keydown)="onKeydown($event)">
           @for (option of filteredOptions(); track option.value; let index = $index) {
-            <div class="good-select-option" role="option" [id]="optionId(index)"
+            <div class="good-select-option" role="option" [attr.aria-label]="option.ariaLabel || null" [id]="optionId(index)"
               [attr.aria-selected]="isSelected(option.value)" [attr.aria-disabled]="isOptionDisabled(option)"
               [attr.data-active]="activeIndex() === index" [attr.data-selected]="isSelected(option.value)"
               (pointerenter)="activeIndex.set(index)" (mousedown)="$event.preventDefault()" (click)="choose(option)">
               @if (option.icon; as icon) { <svg class="good-select-option-icon" [lucideIcon]="icon" [size]="optionIconSize()" aria-hidden="true"></svg> }
               @else if (option.iconSrc; as source) { <img class="good-select-option-image" [src]="source" alt="" /> }
               <span class="good-select-option-copy">
-                <span class="good-select-option-label">{{ option.label }}</span>
-                @if (option.description) { <span class="good-select-option-description">{{ option.description }}</span> }
+                <span class="good-select-option-label">{{(option.label) | goodT}}</span>
+                @if (option.description) { <span class="good-select-option-description">{{(option.description) | goodT}}</span> }
               </span>
               @if (option.tags?.length) {
                 <span class="good-select-option-tags" aria-hidden="true">
@@ -123,13 +126,14 @@ let nextSelectId = 0;
           } @empty { <div class="good-select-empty" role="status">{{ emptyMessage() }}</div> }
         </div>
         @if (multiple() && maxSelected() !== null) {
-          <div class="good-select-limit" role="status">{{ selectedValues().length }} / {{ maxSelected() }} selected</div>
+          <div class="good-select-limit" role="status">{{ selectedValues().length }} / {{ maxSelected() }} {{'selected' | goodT}}</div>
         }
       </div>
     }
   `,
 })
 export class GoodSelectComponent implements ControlValueAccessor, Validator, OnDestroy {
+  private readonly localeService=inject(GoodLocaleService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly document = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -186,7 +190,7 @@ export class GoodSelectComponent implements ControlValueAccessor, Validator, OnD
   readonly filteredOptions = computed(() => {
     const query = this.query().trim().toLowerCase();
     return query ? this.options().filter(option =>
-      [option.label, option.description, option.value, ...(option.tags ?? [])]
+      [option.label, this.localeService.t(option.label), option.description, this.localeService.t(option.description), option.value, ...(option.tags ?? [])]
         .filter(Boolean).some(text => text!.toLowerCase().includes(query))) : this.options();
   });
   readonly filterText = computed(() => this.open() ? this.query() : this.multiple() ? '' :
@@ -196,8 +200,8 @@ export class GoodSelectComponent implements ControlValueAccessor, Validator, OnD
   readonly triggerLabel = computed(() => {
     const values = this.selectedOptions();
     return this.multiple()
-      ? `${this.label()}: ${values.length ? values.map(option => option.label).join(', ') : this.placeholder()}`
-      : `${this.label()}: ${values[0]?.label ?? this.placeholder()}`;
+      ? `${this.localeService.t(this.label())}: ${values.length ? values.map(option => option.ariaLabel ?? this.localeService.t(option.label)).join(', ') : this.localeService.t(this.placeholder())}`
+      : `${this.localeService.t(this.label())}: ${values[0]?.ariaLabel ?? this.localeService.t(values[0]?.label ?? this.placeholder())}`;
   });
 
   private readonly scrollHandler = (event: Event): void => {

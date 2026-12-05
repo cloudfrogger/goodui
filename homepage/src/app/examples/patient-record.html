@@ -1,0 +1,56 @@
+<good-workspace activePane="history" [label]="'Patientenakte' | goodT" navigation="commandbar">
+ <good-workspace-commandbar #commandbar [title]="'Patientenakte' | goodT" [contextAction]="filterAction()" [contextExpanded]="commandbar.toolsOpen()" contextPopup="dialog" [showToolsTrigger]="false" [activeTools]="activeFilters()" [primaryAction]="primaryAction" [actions]="actions"
+  (actionSelected)="$event==='filters'?commandbar.toolsOpen.set(true):$event==='new'?newEntry():$event==='patient'?patientOpen.set(true):$event==='columns'?table().openColumnChooser():source.open.set(true)" [toolsLabel]="'Verlauf filtern' | goodT" [toolsDoneLabel]="'Verlauf anzeigen' | goodT" (toolsReset)="resetFilters()">
+  <good-button goodWorkspaceQuickActions variant="ghost" [icon]="icons.patient" [iconOnly]="true" [ariaLabel]="'Patientendetails' | goodT" (click)="patientOpen.set(true)" />
+  <good-stack goodWorkspaceTools gap="default">
+   <good-input [label]="'Akteninhalt durchsuchen' | goodT" [showLabel]="true" type="search" [(value)]="search" />
+   <good-select [label]="'Eintragsart' | goodT" [showLabel]="true" [options]="kinds" [(value)]="kind" />
+   <good-stack direction="responsive"><good-date-input [label]="'Von Datum' | goodT" [showLabel]="true" [value]="from()" (valueChange)="setDateFilter('from',$event)" [disabledWeekdays]="[]" [locale]="locale.locale()" /><good-date-input [label]="'Bis Datum' | goodT" [showLabel]="true" [value]="to()" (valueChange)="setDateFilter('to',$event)" [disabledWeekdays]="[]" [locale]="locale.locale()" /></good-stack>
+   @if(rangeError()){<good-error-text>{{rangeError()}}</good-error-text>}
+   <good-select [label]="'Statusfilter' | goodT" [showLabel]="true" [options]="statuses" [(value)]="status" />
+   <good-select [label]="'Reihenfolge' | goodT" [showLabel]="true" [options]="orders" [value]="order()" (valueChange)="setOrder($event)" />
+   <good-select [label]="'Gruppierung' | goodT" [showLabel]="true" [options]="groups" [(value)]="grouping" />
+   <good-record-markers [items]="markerLegend" [showLabels]="true" direction="vertical" />
+  </good-stack>
+ </good-workspace-commandbar>
+ <good-workspace-body><good-workspace-pane value="history" [label]="'Patientenverlauf' | goodT" size="main">
+  <good-advanced-table [data]="visible()" [columns]="columns" [label]="'Patientenverlauf' | goodT" [fillHeight]="true" frameAppearance="none" density="compact" mobileLayout="records" [resizableColumns]="true" [showMobileSorting]="false" [reorderable]="false" [groupBy]="groupBy()" [getRowId]="rowId" [selectable]="true" [(selectedRowId)]="selectedId" (rowSelected)="openEntry($event)" [rowActionLabel]="'Eintrag öffnen' | goodT" (rowActivated)="openEntry($event)" [emptyMessage]="'Keine Einträge für diese Filter gefunden.' | goodT">
+   <ng-template goodTableCell="kind" let-entry><good-badge [label]="kindLabel(entry)" [color]="entry.kind==='treatment'?'primary':entry.kind==='conversation'?'secondary':'text'" variant="light" size="small" /></ng-template>
+   <ng-template goodTableCell="content" let-entry><good-stack direction="row" gap="small" align="start"><good-record-markers [items]="markers(entry)" direction="vertical" [reserveSpace]="true" /><good-table-content [title]="entry.title" [description]="entry.text" [meta]="entry.invoiceId || entry.id" /></good-stack></ng-template>
+   <ng-template goodTableCell="status" let-entry><good-badge [label]="stateLabel(entry)" [color]="entry.status==='draft'||(entry.kind==='billing' && balanceFor(entry.invoiceId)>0)?'warning':'text'" variant="light" size="small" /></ng-template>
+  </good-advanced-table>
+ </good-workspace-pane></good-workspace-body>
+ <good-workspace-footer [text]="footer()">@if(activeFilters()){<good-button size="small" variant="ghost" (click)="resetFilters()">{{'Filter zurücksetzen' | goodT}}</good-button>}</good-workspace-footer>
+</good-workspace>
+<good-modal [(open)]="patientOpen" size="small" [scrollBody]="true"><good-modal-header title="Mila Beispiel" [description]="'Fiktive Patientin · P-2048' | goodT" />
+ <good-detail-list><good-detail-item [label]="'Geburtsdatum' | goodT" [value]="locale.date('1990-06-15')" /><good-detail-item [label]="'Behandelnde Person' | goodT" value="Dr. Nora Demo" /><good-detail-item [label]="'Versicherung' | goodT" [value]="'Selbstzahlerin · Demo' | goodT" /></good-detail-list>
+ <good-metric-group [label]="'Abrechnungsübersicht' | goodT"><good-metric [value]="balance().billed/100" unit="EUR" [precision]="2" [label]="'Berechnet' | goodT" /><good-metric [value]="balance().paid/100" unit="EUR" [precision]="2" [label]="'Bezahlt' | goodT" /><good-metric [value]="balance().open/100" unit="EUR" [precision]="2" [label]="'Offen' | goodT" emphasis="primary" /></good-metric-group>
+ <good-hint>{{'Reine Demo. Keine echten Patientendaten, keine Zahlungsabwicklung. Neue Einträge bleiben nur bis zum Verlassen dieser Ansicht erhalten.' | goodT}}</good-hint>
+</good-modal>
+<good-modal [(open)]="detailsOpen" size="large" [scrollBody]="true">
+ <good-modal-header [title]="selected()?.title || ''" [description]="selectedDescription()" />
+ @if(selected();as entry){
+  <good-stack gap="large"><good-record-markers [items]="markers(entry)" [showLabels]="true" /><good-detail-list [columns]="3" layout="grid"><good-detail-item [label]="'Status' | goodT" [value]="stateLabel(entry)" /><good-detail-item [label]="'Verantwortlich' | goodT" [value]="entry.author" /><good-detail-item [label]="'Referenz' | goodT" [value]="entry.invoiceId || entry.id" /></good-detail-list>
+   <good-paragraph>{{entry.text}}</good-paragraph>
+   @if(entry.lines?.length){<good-basic-table [data]="entry.lines || []" [columns]="lineColumns" [label]="'Abrechnungspositionen' | goodT" mobileLayout="cards" />}
+   @if(entry.kind==='billing'){<good-detail-list><good-detail-item [label]="'Rechnungsbetrag' | goodT" [value]="money(entry.amountCents || 0)" /><good-detail-item [label]="'Restbetrag' | goodT" [value]="money(balanceFor(entry.invoiceId))" /></good-detail-list>}
+   <good-hint>{{'Dokumentierte Einträge bleiben in dieser Demo unverändert. Entwürfe können bearbeitet werden.' | goodT}}</good-hint>
+  </good-stack>
+ }
+ <good-modal-footer>@if(selected();as entry){@if(entry.status==='draft'){<good-button (click)="newEntry(entry)">{{'Entwurf bearbeiten' | goodT}}</good-button>}@if(entry.kind==='billing' && balanceFor(entry.invoiceId)>0){<good-button (click)="recordPayment(entry)">{{'Demozahlung erfassen' | goodT}}</good-button>}<good-button variant="outline" (click)="detailsOpen.set(false)">{{'Schließen' | goodT}}</good-button>}</good-modal-footer>
+</good-modal>
+<good-modal [(open)]="editorOpen" size="default" [scrollBody]="true"><good-modal-header [title]="(editingId()?'Entwurf bearbeiten':'Neuen Eintrag anlegen') | goodT" [description]="'Mila Beispiel · Lokale Akten-Demo' | goodT" />
+ <good-form #entryForm [formGroup]="editor" [focusInvalidOnSubmit]="true" (ngSubmit)="save()">
+  <good-select [label]="'Eintragsart' | goodT" [showLabel]="true" [options]="entryKinds" formControlName="kind" (valueChange)="changeEditorKind($event)" />
+  <good-date-input [label]="'Datum' | goodT" [showLabel]="true" formControlName="date" [disabledWeekdays]="[]" [locale]="locale.locale()" />
+  <good-input [label]="'Titel' | goodT" [showLabel]="true" [required]="true" formControlName="title" [errorText]="submitted() && editor.controls.title.invalid ? ('Bitte einen Titel eingeben.' | goodT) : ''" />
+  <good-textarea [label]="'Dokumentation' | goodT" [showLabel]="true" [required]="true" formControlName="text" [rows]="5" [errorText]="submitted() && editor.controls.text.invalid ? ('Bitte die Dokumentation ergänzen.' | goodT) : ''" />
+  @if(editorKind()==='billing'||editorKind()==='payment'){<good-number-input [label]="'Betrag in EUR' | goodT" [showLabel]="true" formControlName="amount" [min]="0" [step]="0.01" />}
+  @if(editorKind()==='payment'){<good-select [label]="'Offene Rechnung' | goodT" [showLabel]="true" [options]="invoices()" formControlName="invoice" />}
+  @if(editorKind()==='treatment'||editorKind()==='conversation'){<good-checkbox [label]="'Als Entwurf speichern' | goodT" [showLabel]="true" formControlName="draft" />}
+  @if(error()){<good-error-text>{{error()}}</good-error-text>}
+  <good-hint>{{'Nur fiktive Angaben verwenden. Diese Demo ist keine medizinische Dokumentation oder Abrechnung.' | goodT}}</good-hint>
+  <good-stack direction="row" justify="end"><good-button variant="ghost" (click)="editorOpen.set(false)">{{'Abbrechen' | goodT}}</good-button><good-button type="submit">{{'Eintrag übernehmen' | goodT}}</good-button></good-stack>
+ </good-form>
+</good-modal>
+<good-example-source #source [title]="'Patientenakte' | goodT" [templateCode]="sources.template" [logicCode]="sources.logic" />

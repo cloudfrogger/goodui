@@ -1,18 +1,19 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import type { PDFDocumentProxy, RenderTask, TextLayer } from 'pdfjs-dist';
 import { loadPdfEngine } from './pdf-engine';
 
 /** Internal page renderer owned by good-pdf-preview; not a public selector. */
-@Component({ selector: '[goodPdfPage]', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
+@Component({imports:[GoodTranslatePipe], selector: '[goodPdfPage]', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-pdf-page', '[style.width.px]': 'size().width', '[style.height.px]': 'size().height',
     '[attr.data-page-number]': 'number()', '[attr.data-rendered]': 'rendered()' },
   template: `
     @if (active()) {
       <canvas #canvas class="good-pdf-canvas" aria-hidden="true"></canvas>
       <div #textLayer class="good-pdf-text-layer" [style.--total-scale-factor]="scale()"
-        role="document" [attr.aria-label]="title() + ', page ' + number() + ' of ' + pdf().numPages"></div>
+        role="document" [attr.aria-label]="(title() + ', page ' + number() + ' of ' + pdf().numPages) | goodT"></div>
     } @else {
-      <div class="good-pdf-page-placeholder" aria-hidden="true">Page {{ number() }}</div>
+      <div class="good-pdf-page-placeholder" aria-hidden="true">{{'Page' | goodT}} {{ number() }}</div>
     }
     @if (error()) { <div class="good-pdf-page-error" role="alert">{{ error() }}</div> }
   `,

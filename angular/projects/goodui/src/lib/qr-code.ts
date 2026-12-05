@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, effect, input, output, signal } from '@angular/core';
 import { encode, QrCodeDataType } from 'uqr';
 
@@ -18,7 +19,7 @@ function hex(value: string): string | null {
   return null;
 }
 /** Local matrix encoding and SVG rendering; optional icons use native SVG images. */
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-qr-code', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-qr-code', '[style.--good-qr-size]': 'displaySize() + "px"',
     '[attr.data-appearance]': 'appearance()', '[attr.data-transparent]': 'transparent()', '[attr.data-module-shape]': 'moduleShape()',
@@ -37,7 +38,7 @@ function hex(value: string): string | null {
             [attr.clip-path]="'url(#' + iconClipId + ')'" (error)="onIconError($event)" />
         }
       </svg>
-      @if (iconFailed()) { <span class="good-qr-code-message" role="status">The QR icon could not be loaded. Showing the code without an icon.</span> }
+      @if (iconFailed()) { <span class="good-qr-code-message" role="status">{{'The QR icon could not be loaded. Showing the code without an icon.' | goodT}}</span> }
     } @else {
       <span class="good-qr-code-message" [attr.role]="errorMessage() ? 'alert' : 'status'">{{ errorMessage() || 'No QR code data.' }}</span>
     }

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { LucideChevronDown, LucideDynamicIcon, LucidePaintBucket, LucidePalette, LucidePipette, LucideType } from '@lucide/angular';
 import { GoodButtonComponent } from './button';
@@ -18,20 +19,20 @@ export const GOOD_CLASSIC_COLORS: readonly string[] = [
 
 @Component({
   selector: 'good-color-picker', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, GoodColorControlsComponent, GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, LucideDynamicIcon],
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodColorControlsComponent, GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, LucideDynamicIcon],
   host: { class: 'good-color-picker' },
   template: `
     <button #trigger type="button" class="good-color-picker-trigger" [attr.data-size]="size()" [disabled]="disabled()"
-      [attr.aria-label]="label() + ': ' + value()" aria-haspopup="dialog" [attr.aria-expanded]="open()"
+      [attr.aria-label]="(label() + ': ' + value()) | goodT" aria-haspopup="dialog" [attr.aria-expanded]="open()"
       (click)="toggle()" (keydown.escape)="open.set(false)">
       @if (resolvedIcon(); as pickerIcon) { <svg class="good-color-picker-icon" [lucideIcon]="pickerIcon" [size]="iconSize()" aria-hidden="true"></svg> }
       <span class="good-color-picker-current" [style.background-color]="value()" aria-hidden="true"></span>
       <svg class="good-color-picker-chevron" [lucideIcon]="chevronIcon" [size]="iconSize()" aria-hidden="true"></svg>
     </button>
     @if (open()) {
-      <div class="good-color-picker-popup" role="dialog" [attr.aria-label]="label() + ' palette'"
+      <div class="good-color-picker-popup" role="dialog" [attr.aria-label]="(label() + ' palette') | goodT"
         [style.left.px]="position().left" [style.top.px]="position().top" (keydown.escape)="open.set(false)">
-        <p>Classic colors</p>
+        <p>{{'Classic colors' | goodT}}</p>
         <div class="good-color-picker-grid">
           @for (color of palette; track color) {
             <button type="button" class="good-color-picker-swatch" [style.background-color]="color"
@@ -39,13 +40,13 @@ export const GOOD_CLASSIC_COLORS: readonly string[] = [
           }
         </div>
         @if (allowCustomColors()) {
-          <p>Custom colors</p>
+          <p>{{'Custom colors' | goodT}}</p>
           <div class="good-color-picker-custom">
             @for (slot of slots; track slot) {
               <div>
                 <button type="button" class="good-color-picker-swatch" [class.good-color-picker-empty]="!customColors()[slot]"
                   [style.background-color]="customColors()[slot] || null"
-                  [attr.aria-label]="customColors()[slot] ? 'Use custom color ' + (slot + 1) + ': ' + customColors()[slot] : 'Define custom color ' + (slot + 1)"
+                  [attr.aria-label]="(customColors()[slot] ? 'Use custom color ' + (slot + 1) + ': ' + customColors()[slot] : 'Define custom color ' + (slot + 1)) | goodT"
                   (click)="customColors()[slot] ? select(customColors()[slot]) : edit(slot)"></button>
                 <button type="button" class="good-color-picker-edit" [attr.aria-label]="'Edit custom color ' + (slot + 1)"
                   (click)="edit(slot)">⋯</button>
@@ -56,11 +57,11 @@ export const GOOD_CLASSIC_COLORS: readonly string[] = [
       </div>
     }
     <good-modal [(open)]="pickerOpen" size="small">
-      <good-modal-header [title]="'Custom ' + label().toLowerCase()" />
+      <good-modal-header [title]="('Custom ' + label().toLowerCase()) | goodT" />
       <good-color-controls [(value)]="draft" />
       <good-modal-footer>
-        <good-button variant="outline" size="small" (click)="pickerOpen.set(false)">Cancel</good-button>
-        <good-button size="small" (click)="saveCustom()">Save color</good-button>
+        <good-button variant="outline" size="small" (click)="pickerOpen.set(false)">{{'Cancel' | goodT}}</good-button>
+        <good-button size="small" (click)="saveCustom()">{{'Save color' | goodT}}</good-button>
       </good-modal-footer>
     </good-modal>
   `,

@@ -1,0 +1,747 @@
+{
+  "theme": "high-contrast",
+  "standard": "WCAG 2.2",
+  "scope": "Declared palette pairs only; not a whole-application conformance assessment.",
+  "textPairs": 56,
+  "textMinimum": 9.919,
+  "uiPairs": 36,
+  "uiMinimum": 6.369,
+  "pairs": [
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#ffffff",
+      "ratio": 21,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#ffffff",
+      "ratio": 21,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#f4f4f4",
+      "ratio": 19.093,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#f0f3ff",
+      "ratio": 18.969,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#eefaf8",
+      "ratio": 19.665,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#faf0ff",
+      "ratio": 18.973,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#333333",
+      "background": "#ffffff",
+      "ratio": 12.635,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#333333",
+      "background": "#ffffff",
+      "ratio": 12.635,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#333333",
+      "background": "#f4f4f4",
+      "ratio": 11.487,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#333333",
+      "background": "#f0f3ff",
+      "ratio": 11.413,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#333333",
+      "background": "#eefaf8",
+      "ratio": 11.832,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#333333",
+      "background": "#faf0ff",
+      "ratio": 11.415,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#00296e",
+      "background": "#ffffff",
+      "ratio": 13.616,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#00296e",
+      "background": "#ffffff",
+      "ratio": 13.616,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#00296e",
+      "background": "#f4f4f4",
+      "ratio": 12.379,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#00296e",
+      "background": "#f0f3ff",
+      "ratio": 12.299,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#00338d",
+      "ratio": 11.302,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#00296e",
+      "ratio": 13.616,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#00338d",
+      "background": "#ffffff",
+      "ratio": 11.302,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#00338d",
+      "background": "#ffffff",
+      "ratio": 11.302,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#00338d",
+      "background": "#f4f4f4",
+      "ratio": 10.275,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#003c35",
+      "background": "#ffffff",
+      "ratio": 12.369,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#003c35",
+      "background": "#ffffff",
+      "ratio": 12.369,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#003c35",
+      "background": "#f4f4f4",
+      "ratio": 11.246,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#003c35",
+      "background": "#eefaf8",
+      "ratio": 11.583,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#004c44",
+      "ratio": 9.919,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#004c44",
+      "background": "#ffffff",
+      "ratio": 9.919,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#004c44",
+      "background": "#ffffff",
+      "ratio": 9.919,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#004c44",
+      "background": "#f4f4f4",
+      "ratio": 9.018,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#4b125e",
+      "background": "#ffffff",
+      "ratio": 13.572,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#4b125e",
+      "background": "#ffffff",
+      "ratio": 13.572,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#4b125e",
+      "background": "#f4f4f4",
+      "ratio": 12.34,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#4b125e",
+      "background": "#faf0ff",
+      "ratio": 12.262,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#5b186f",
+      "ratio": 11.634,
+      "threshold": 7
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#5b186f",
+      "background": "#ffffff",
+      "ratio": 11.634,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#5b186f",
+      "background": "#ffffff",
+      "ratio": 11.634,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "non-text",
+      "foreground": "#5b186f",
+      "background": "#f4f4f4",
+      "ratio": 10.578,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "boundary",
+      "foreground": "#595959",
+      "background": "#ffffff",
+      "ratio": 7.005,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "boundary",
+      "foreground": "#595959",
+      "background": "#ffffff",
+      "ratio": 7.005,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "boundary",
+      "foreground": "#595959",
+      "background": "#f4f4f4",
+      "ratio": 6.369,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "focus",
+      "foreground": "#00338d",
+      "background": "#ffffff",
+      "ratio": 11.302,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "focus",
+      "foreground": "#00338d",
+      "background": "#ffffff",
+      "ratio": 11.302,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "focus",
+      "foreground": "#00338d",
+      "background": "#f4f4f4",
+      "ratio": 10.275,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "focus",
+      "foreground": "#00338d",
+      "background": "#f0f3ff",
+      "ratio": 10.209,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "focus",
+      "foreground": "#00338d",
+      "background": "#eefaf8",
+      "ratio": 10.583,
+      "threshold": 3
+    },
+    {
+      "mode": "light",
+      "kind": "focus",
+      "foreground": "#00338d",
+      "background": "#faf0ff",
+      "ratio": 10.211,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "ratio": 21,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#0b0b0b",
+      "ratio": 19.683,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#151515",
+      "ratio": 18.261,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#171717",
+      "ratio": 17.928,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#171717",
+      "ratio": 17.928,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffffff",
+      "background": "#171717",
+      "ratio": 17.928,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#dddddd",
+      "background": "#000000",
+      "ratio": 15.461,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#dddddd",
+      "background": "#0b0b0b",
+      "ratio": 14.491,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#dddddd",
+      "background": "#151515",
+      "ratio": 13.445,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#dddddd",
+      "background": "#171717",
+      "ratio": 13.199,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#dddddd",
+      "background": "#171717",
+      "ratio": 13.199,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#dddddd",
+      "background": "#171717",
+      "ratio": 13.199,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffdf00",
+      "background": "#000000",
+      "ratio": 15.807,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffdf00",
+      "background": "#0b0b0b",
+      "ratio": 14.815,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffdf00",
+      "background": "#151515",
+      "ratio": 13.746,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#ffdf00",
+      "background": "#171717",
+      "ratio": 13.495,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#ffdf00",
+      "ratio": 15.807,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#fff185",
+      "ratio": 18.173,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#ffdf00",
+      "background": "#000000",
+      "ratio": 15.807,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#ffdf00",
+      "background": "#0b0b0b",
+      "ratio": 14.815,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#ffdf00",
+      "background": "#151515",
+      "ratio": 13.746,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#00e5ff",
+      "background": "#000000",
+      "ratio": 13.652,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#00e5ff",
+      "background": "#0b0b0b",
+      "ratio": 12.795,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#00e5ff",
+      "background": "#151515",
+      "ratio": 11.871,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#00e5ff",
+      "background": "#171717",
+      "ratio": 11.655,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#00e5ff",
+      "ratio": 13.652,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#00e5ff",
+      "background": "#000000",
+      "ratio": 13.652,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#00e5ff",
+      "background": "#0b0b0b",
+      "ratio": 12.795,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#00e5ff",
+      "background": "#151515",
+      "ratio": 11.871,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#e5bdff",
+      "background": "#000000",
+      "ratio": 13.055,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#e5bdff",
+      "background": "#0b0b0b",
+      "ratio": 12.236,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#e5bdff",
+      "background": "#151515",
+      "ratio": 11.352,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#e5bdff",
+      "background": "#171717",
+      "ratio": 11.145,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "text",
+      "foreground": "#000000",
+      "background": "#e5bdff",
+      "ratio": 13.055,
+      "threshold": 7
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#e5bdff",
+      "background": "#000000",
+      "ratio": 13.055,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#e5bdff",
+      "background": "#0b0b0b",
+      "ratio": 12.236,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "non-text",
+      "foreground": "#e5bdff",
+      "background": "#151515",
+      "ratio": 11.352,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "boundary",
+      "foreground": "#aaaaaa",
+      "background": "#000000",
+      "ratio": 9.04,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "boundary",
+      "foreground": "#aaaaaa",
+      "background": "#0b0b0b",
+      "ratio": 8.472,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "boundary",
+      "foreground": "#aaaaaa",
+      "background": "#151515",
+      "ratio": 7.861,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "focus",
+      "foreground": "#ffdf00",
+      "background": "#000000",
+      "ratio": 15.807,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "focus",
+      "foreground": "#ffdf00",
+      "background": "#0b0b0b",
+      "ratio": 14.815,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "focus",
+      "foreground": "#ffdf00",
+      "background": "#151515",
+      "ratio": 13.746,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "focus",
+      "foreground": "#ffdf00",
+      "background": "#171717",
+      "ratio": 13.495,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "focus",
+      "foreground": "#ffdf00",
+      "background": "#171717",
+      "ratio": 13.495,
+      "threshold": 3
+    },
+    {
+      "mode": "dark",
+      "kind": "focus",
+      "foreground": "#ffdf00",
+      "background": "#171717",
+      "ratio": 13.495,
+      "threshold": 3
+    }
+  ]
+}

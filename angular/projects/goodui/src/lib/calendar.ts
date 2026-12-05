@@ -1,3 +1,4 @@
+import { GoodTranslatePipe, GoodLocaleService } from './locale';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostListener, LOCALE_ID, afterNextRender, computed, effect, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { LucideChevronLeft, LucideChevronRight } from '@lucide/angular';
 import { GoodButtonComponent } from './button';
@@ -42,12 +43,13 @@ interface CalendarTarget { key: string; minute: number | null; }
 @Component({
   selector: 'good-calendar',
   standalone: true,
-  imports: [GoodButtonComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './calendar.html',
   host: { class: 'good-calendar', '[attr.data-view]': 'view()', '[attr.data-disabled]': 'disabled()', '[attr.data-fill-height]': 'fillHeight()' },
 })
 export class GoodCalendarComponent {
+  readonly localeService=inject(GoodLocaleService);
   readonly calendar = inject(GoodCalendarService);
   readonly view = model<GoodCalendarView>('week');
   readonly hoveredSlot = signal<{ day: string; minute: number } | null>(null);
@@ -66,6 +68,10 @@ export class GoodCalendarComponent {
   readonly nonWorkingLabels = input<readonly GoodCalendarNonWorkingLabel[]>(GOOD_CALENDAR_DEFAULT_NON_WORKING_LABELS);
   readonly maxMonthEvents = input(3);
   readonly showCurrentTime = input(true);
+  /** Keep date/view state externally when a surrounding commandbar owns the controls. */
+  readonly showToolbar = input(true);
+  /** Keep empty all-day creation slots by default; collapse them in compact external layouts. */
+  readonly showEmptyAllDay = input(true);
   /** Show a compact seven-day picker above the day grid in narrow containers. */
   readonly showDayStrip = input(false);
   readonly editable = input(true);
@@ -99,8 +105,7 @@ export class GoodCalendarComponent {
   readonly nowDayKey = computed(() => goodCalendarDayKey(this.now()));
   readonly todayDay = computed(() => goodCalendarStartOfDay(this.now()).getTime());
   private readonly angularLocale = inject(LOCALE_ID);
-  readonly effectiveLocale = computed(() => this.locale() || (this.angularLocale !== 'en-US' ? this.angularLocale : undefined)
-    || (typeof navigator !== 'undefined' ? navigator.language : 'en-US'));
+  readonly effectiveLocale = computed(() => this.locale() || this.localeService.locale());
   readonly holidayNames = computed(() => {
     const result = new Map<string, string[]>();
     for (const holiday of this.holidays()) {
@@ -151,6 +156,7 @@ export class GoodCalendarComponent {
     const start = this.view() === 'week' ? goodCalendarStartOfWeek(this.date(), this.weekStartsOn()) : this.currentDay();
     return Array.from({ length: this.view() === 'week' ? 7 : 1 }, (_, index) => this.makeDay(goodCalendarAddDays(start, index)));
   });
+  readonly showAllDayRow = computed(() => this.showEmptyAllDay() || this.timeDays().some(day => day.allDay.length > 0));
   readonly dayStripDays = computed(() => {
     const start = goodCalendarStartOfWeek(this.date(), this.weekStartsOn());
     return Array.from({ length: 7 }, (_, index) => goodCalendarAddDays(start, index));
@@ -256,11 +262,11 @@ export class GoodCalendarComponent {
       const lastDay = goodCalendarAddDays(goodCalendarStartOfDay(event.end), -1);
       const start = format.format(event.start);
       const end = format.format(lastDay);
-      return `${event.title}, all day, ${start}${start === end ? '' : ` through ${end}`}`;
+      return this.localeService.t('{title}, all day, {start} through {end}',{title:event.title,start,end});
     }
-    const setup = [event.setupBeforeMinutes ? `setup before: ${event.setupBeforeMinutes} minutes` : '',
-      event.setupAfterMinutes ? `cleanup after: ${event.setupAfterMinutes} minutes` : ''].filter(Boolean);
-    return `${event.title}, ${format.format(event.start)} to ${format.format(event.end)}${setup.length ? ', ' + setup.join(', ') : ''}`;
+    const setup = [event.setupBeforeMinutes ? this.localeService.t('setup before: {minutes} minutes',{minutes:this.localeService.number(event.setupBeforeMinutes)}) : '',
+      event.setupAfterMinutes ? this.localeService.t('cleanup after: {minutes} minutes',{minutes:this.localeService.number(event.setupAfterMinutes)}) : ''].filter(Boolean);
+    return this.localeService.t('{title}, {start} to {end}',{title:event.title,start:format.format(event.start),end:format.format(event.end)})+(setup.length?', '+setup.join(', '):'');
   }
   eventTone(event: GoodCalendarEvent): string { return event.tone ?? 'brand'; }
   top(placement: GoodCalendarTimedPlacement): number { return placement.startMinute / 60 * this.effectiveHourHeight(); }

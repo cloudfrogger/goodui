@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, OnDestroy, computed, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { GoodNavigationState, GoodShellContext, GOOD_SHELL_DEFAULTS } from './shell-context';
 import { RouterLink } from '@angular/router';
@@ -9,15 +10,15 @@ let nextDropdownId = 0;
 
 export type GoodTopbarMobileMenuMode = 'hidden' | 'popup';
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-brand-icon',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (src()) {
       <span class="good-brand-icon-art" [class.good-has-dark-logo]="!!darkSrc()">
-        <img class="good-brand-logo good-brand-logo-light" [src]="src()" [alt]="label()" />
-        @if (darkSrc()) { <img class="good-brand-logo good-brand-logo-dark" [src]="darkSrc()" [alt]="label()" /> }
+        <img class="good-brand-logo good-brand-logo-light" [src]="src()" [alt]="(label()) | goodT" />
+        @if (darkSrc()) { <img class="good-brand-logo good-brand-logo-dark" [src]="darkSrc()" [alt]="(label()) | goodT" /> }
       </span>
     } @else { <span class="good-brand-mark" aria-hidden="true"></span> }
     <ng-content />
@@ -75,10 +76,10 @@ export class GoodHeaderDropdownItemComponent {
 @Component({
   selector: 'good-header-dropdown-menu',
   standalone: true,
-  imports: [GoodHeaderDropdownItemComponent, forwardRef(() => GoodHeaderSubmenuComponent)],
+  imports: [GoodTranslatePipe,GoodHeaderDropdownItemComponent, forwardRef(() => GoodHeaderSubmenuComponent)],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="good-dropdown-panel" role="group" [attr.aria-label]="label()">
+    <div class="good-dropdown-panel" role="group" [attr.aria-label]="(label()) | goodT">
       @for (item of items(); track item.id) {
         <div class="good-dropdown-entry" [class.good-dropdown-separated]="item.separatorBefore">
           <good-header-dropdown-item [item]="item" [activeRoute]="routeState()"
@@ -86,7 +87,7 @@ export class GoodHeaderDropdownItemComponent {
             (hover)="onHover(item)" (focused)="onFocus(item)" (toggle)="onToggle(item)" (navigate)="onNavigate()" />
           @if (item.children?.length && openChildId() === item.id) {
             <good-header-submenu [id]="panelId(item)" [items]="item.children!" [activeRoute]="routeState()"
-              [label]="item.label" (navigate)="onNavigate()" />
+              [label]="(item.label) | goodT" (navigate)="onNavigate()" />
           }
         </div>
       }
@@ -163,9 +164,9 @@ export class GoodHeaderDropdownMenuComponent {
 @Component({
   selector: 'good-header-submenu',
   standalone: true,
-  imports: [GoodHeaderDropdownMenuComponent],
+  imports: [GoodTranslatePipe,GoodHeaderDropdownMenuComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<good-header-dropdown-menu [items]="items()" [label]="label()" [activeRoute]="routeState()" (navigate)="navigate.emit()" />`,
+  template: `<good-header-dropdown-menu [items]="items()" [label]="(label()) | goodT" [activeRoute]="routeState()" (navigate)="navigate.emit()" />`,
   host: { class: 'good-header-submenu', '[class.good-submenu-flipped]': 'flipped()' },
 })
 export class GoodHeaderSubmenuComponent {
@@ -306,15 +307,15 @@ export class GoodHeaderMenuItemComponent implements OnDestroy {
 @Component({
   selector: 'good-header-menu',
   standalone: true,
-  imports: [GoodIconComponent, GoodHeaderMenuItemComponent],
+  imports: [GoodTranslatePipe,GoodIconComponent, GoodHeaderMenuItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button #mobileTrigger type="button" class="good-topbar-mobile-trigger good-action-button"
-      [attr.aria-label]="mobileOpen() ? 'Close header menu' : 'Open header menu'"
+      [attr.aria-label]="(mobileOpen() ? 'Close header menu' : 'Open header menu') | goodT"
       aria-haspopup="true" [attr.aria-expanded]="mobileOpen()" [attr.aria-controls]="mobilePanelId"
       (click)="toggleMobileMenu()"><good-icon name="grid" /></button>
     <div class="good-header-menu-items" [id]="mobilePanelId" [class.good-header-menu-popup-open]="mobileOpen()"
-      [attr.role]="mobileMode() === 'popup' ? 'navigation' : null" [attr.aria-label]="mobileMode() === 'popup' ? 'Header menu' : null">
+      [attr.role]="mobileMode() === 'popup' ? 'navigation' : null" [attr.aria-label]="(mobileMode() === 'popup' ? 'Header menu' : null) | goodT">
       @for (item of items(); track item.id) { <good-header-menu-item [item]="item" [activeRoute]="routeState()" /> }
       <ng-content />
     </div>
@@ -363,11 +364,11 @@ export class GoodHeaderMenuComponent {
 @Component({
   selector: 'good-app-header',
   standalone: true,
-  imports: [GoodIconComponent, GoodBrandIconComponent, GoodHeaderActionsComponent],
+  imports: [GoodTranslatePipe,GoodIconComponent, GoodBrandIconComponent, GoodHeaderActionsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="good-topbar-left">
-      @if (!shell || shell.hasSidebar()) { <button type="button" class="good-mobile-menu-button good-action-button" aria-label="Open sidebar" (click)="openSidebar()"><good-icon name="menu" /></button> }
+      @if (!shell || shell.hasSidebar()) { <button type="button" class="good-mobile-menu-button good-action-button" [aria-label]="'Open sidebar' | goodT" (click)="openSidebar()"><good-icon name="menu" /></button> }
       @if (config().showMobileBrand) {
         @if (config().brandMarkSrc) {
           <good-brand-icon class="good-mobile-brand-icon" [src]="config().brandMarkSrc" [darkSrc]="config().brandMarkDarkSrc" [label]="config().brand" />

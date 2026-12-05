@@ -1,0 +1,40 @@
+<good-workspace [label]="'GoodUI Navigation' | goodT" [(activePane)]="pane" navigation="commandbar">
+ <good-workspace-commandbar #commandbar [title]="'Navigation' | goodT" [contextAction]="routeAction()" [contextExpanded]="commandbar.toolsOpen()" contextPopup="dialog" [primaryAction]="primaryAction()" [actions]="actions"
+  (actionSelected)="$event==='plan'?commandbar.toolsOpen.set(true):$event==='start'?start():$event==='reset'?reset():source.open.set(true)"
+  [toolsLabel]="'Route planen' | goodT" [showToolsTrigger]="false" [toolsDoneLabel]="'Route anzeigen' | goodT" [activeTools]="activeTools()" (toolsReset)="resetPlan()" (toolsApplied)="pane.set('map')">
+  <good-button goodWorkspaceQuickActions variant="ghost" [icon]="icons.list" [iconOnly]="true" [ariaLabel]="'Routen und Wegbeschreibung öffnen' | goodT" (click)="routesPanel.open()" />
+  <good-stack goodWorkspaceTools gap="large">
+    <good-action-group spacing="small" [ariaLabel]="'Verkehrsmittel' | goodT">
+     <good-button size="small" [variant]="mode()==='car'?'default':'outline'" [ariaPressed]="mode()==='car'" [icon]="icons.car" (click)="mode.set('car');change()">{{'Auto' | goodT}}</good-button>
+     <good-button size="small" [variant]="mode()==='bike'?'default':'outline'" [ariaPressed]="mode()==='bike'" [icon]="icons.bike" (click)="mode.set('bike');change()">{{'Rad' | goodT}}</good-button>
+     <good-button size="small" [variant]="mode()==='walk'?'default':'outline'" [ariaPressed]="mode()==='walk'" [icon]="icons.walk" (click)="mode.set('walk');change()">{{'Zu Fuß' | goodT}}</good-button>
+    </good-action-group>
+    <good-select [label]="'Startpunkt' | goodT" [showLabel]="true" [options]="origins" [(ngModel)]="origin" (ngModelChange)="change()" />
+    <good-select [label]="'Dein Ziel' | goodT" [showLabel]="true" [options]="destinations" [(ngModel)]="destination" (ngModelChange)="change()" />
+  </good-stack>
+ </good-workspace-commandbar>
+ <good-workspace-body layout="split">
+  <good-resizable appearance="workspace" [fillHeight]="true" orientation="horizontal" [collapseStartBelow]="761" handle="line" [minSplit]="24" [maxSplit]="55" [(split)]="split" [ariaLabel]="'Routen &amp; Wegbeschreibung' | goodT">
+   <good-resizable-pane side="start" padding="none">
+  <good-workspace-pane #routesPanel value="route" [label]="'Routen &amp; Wegbeschreibung' | goodT" size="list" mobilePresentation="sheet" [sheetDoneLabel]="'Karte anzeigen' | goodT">
+   <good-scroll-area padding="compact" [label]="'Routen und Wegbeschreibung' | goodT">
+    <good-stack gap="default">
+     @for(route of routes();track route.id){<good-route-option [route]="route" [selected]="selectedId()===route.id" (chosen)="selectRoute($event)" />}
+
+     @if(progress()>0){<good-progress [title]="'Demofahrt' | goodT" [value]="progress()" [showPercent]="true" />}
+     <good-heading-3>{{'Wegbeschreibung' | goodT}}</good-heading-3>
+     <good-route-steps [steps]="steps()" [active]="activeStep()" />
+    </good-stack>
+   </good-scroll-area>
+  </good-workspace-pane>
+   </good-resizable-pane>
+   <good-resizable-pane side="end" padding="none">
+  <good-workspace-pane value="map" [label]="'Karte' | goodT" size="main">
+   <good-route-map [routes]="routes()" [selectedId]="selectedId()" (selectedIdChange)="selectRoute($event)" [origin]="originName()" [destination]="destinationName()" [progress]="progress()" />
+  </good-workspace-pane>
+   </good-resizable-pane>
+  </good-resizable>
+ </good-workspace-body>
+
+</good-workspace>
+<good-example-source #source [title]="'Navigation' | goodT" [templateCode]="sources.template" [logicCode]="sources.logic" />

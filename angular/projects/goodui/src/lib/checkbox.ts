@@ -1,10 +1,11 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, model, signal } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator, Validators } from '@angular/forms';
 
 export type GoodCheckboxSize = 'small' | 'default' | 'large';
 export type GoodCheckboxAppearance = 'brand' | 'mono';
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-checkbox',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,7 +20,7 @@ export type GoodCheckboxAppearance = 'brand' | 'mono';
       [attr.data-disabled]="isDisabled() ? 'true' : null">
       <input class="good-checkbox-input" type="checkbox" [checked]="checked()" [indeterminate]="indeterminate()"
         [disabled]="isDisabled()" [required]="effectiveRequired()" [name]="name()" [id]="inputId() || null"
-        [attr.aria-label]="showLabel() ? null : label()" [attr.aria-checked]="indeterminate() ? 'mixed' : checked()"
+        [attr.aria-label]="(showLabel() ? null : label()) | goodT" [attr.aria-checked]="indeterminate() ? 'mixed' : checked()"
         [attr.aria-describedby]="describedBy() || null" (change)="onInputChange($event)" (blur)="onBlur()" />
       <span class="good-checkbox-box" aria-hidden="true">
         @if (indeterminate()) {
@@ -28,7 +29,7 @@ export type GoodCheckboxAppearance = 'brand' | 'mono';
           <svg class="good-checkbox-mark" viewBox="0 0 24 24" fill="none"><path d="m4 12 5 5L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
         }
       </span>
-      @if (showLabel()) { <span class="good-checkbox-label">{{ label() }}@if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only"> required</span> }</span> }
+      @if (showLabel()) { <span class="good-checkbox-label">{{(label()) | goodT}}@if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only">  {{'required' | goodT}}</span> }</span> }
     </label>
   `,
 })

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
 import { GOOD_MARKER_COLORS, GoodMarkerColor } from './marker-colors';
 
@@ -19,7 +20,7 @@ function validCustomColor(value: string): boolean {
   return /^(?:#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})|(?:rgb|rgba|hsl|hsla)\([\d.%\s,/+-]+\)|var\(--[\w-]+\))$/i.test(value);
 }
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-progress',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,12 +35,12 @@ function validCustomColor(value: string): boolean {
   template: `
     @if (title() || (showPercent() && mode() !== 'indeterminate')) {
       <div class="good-progress-label">
-        @if (title()) { <span class="good-progress-title" [id]="titleId">{{ title() }}</span> }
+        @if (title()) { <span class="good-progress-title" [id]="titleId">{{(title()) | goodT}}</span> }
         @if (showPercent() && mode() !== 'indeterminate') { <span class="good-progress-value">{{ roundedValue() }}%</span> }
       </div>
     }
     <div class="good-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
-      [attr.aria-label]="title() ? null : ariaLabel()"
+      [attr.aria-label]="(title() ? null : ariaLabel()) | goodT"
       [attr.aria-labelledby]="title() ? titleId : null"
       [attr.aria-valuenow]="mode() === 'indeterminate' ? null : roundedValue()"
       [attr.aria-valuetext]="mode() === 'indeterminate' ? 'In progress' : null">

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, PLATFORM_ID, computed, effect, inject, input, output, signal } from '@angular/core';
 import { LucideEllipsis } from '@lucide/angular';
@@ -7,6 +8,7 @@ import { GoodDropdownComponent, GoodDropdownItem } from './dropdown';
 import { GoodButtonIcon, GoodButtonSize, GoodButtonVariant } from './models';
 
 export interface GoodActionBarCommand {
+  keyShortcuts?:string;
   id: string;
   label: string;
   icon?: GoodButtonIcon;
@@ -32,7 +34,7 @@ interface Entry extends GoodActionBarSelection { command: GoodActionBarCommand; 
 @Component({
   selector: 'good-action-bar',
   standalone: true,
-  imports: [GoodActionGroupComponent, GoodButtonComponent, GoodDropdownComponent],
+  imports: [GoodTranslatePipe,GoodActionGroupComponent, GoodButtonComponent, GoodDropdownComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="good-action-bar-commands" role="group" [attr.aria-label]="ariaLabel()">
@@ -55,7 +57,7 @@ interface Entry extends GoodActionBarSelection { command: GoodActionBarCommand; 
         <good-dropdown class="good-action-bar-more" [icon]="moreIcon"
           [ariaLabel]="'More actions'" menuLabel="More actions" [showChevron]="false"
           variant="ghost" [size]="size()" [items]="overflowItems()" (itemSelected)="onMore($event)">
-          <span goodDropdownTrigger>More</span>
+          <span goodDropdownTrigger>{{'More' | goodT}}</span>
         </good-dropdown>
       }
     </div>
@@ -67,7 +69,7 @@ interface Entry extends GoodActionBarSelection { command: GoodActionBarCommand; 
             [variant]="entry.command.variant ?? 'ghost'" [size]="size()">{{ entry.command.label }}</good-button>
         </span>
       }
-      <span class="good-action-bar-measure-more"><good-button [icon]="moreIcon" variant="ghost" [size]="size()">More</good-button></span>
+      <span class="good-action-bar-measure-more"><good-button [icon]="moreIcon" variant="ghost" [size]="size()">{{'More' | goodT}}</good-button></span>
     </div>
   `,
   host: { class: 'good-action-bar', '[attr.data-size]': 'size()', '[attr.data-appearance]': 'appearance()', '[attr.data-stacked]': 'stacked()' },

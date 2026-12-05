@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, PLATFORM_ID, computed, effect, forwardRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -71,20 +72,20 @@ let nextFontSelectId = 0;
 
 @Component({
   selector: 'good-select-font', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodSelectFontComponent), multi: true }],
   host: { class: 'good-select-font' },
   template: `
     <button #trigger type="button" class="good-select-font-trigger" role="combobox" aria-haspopup="listbox"
-      [attr.data-size]="size()" [attr.aria-label]="label() + ': ' + (selected()?.label ?? 'Choose font')"
+      [attr.data-size]="size()" [attr.aria-label]="(label() + ': ' + (selected()?.label ?? 'Choose font')) | goodT"
       [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? listId : null" [disabled]="isDisabled()"
       (click)="toggle()" (keydown)="onKeydown($event)">
-      <span class="good-select-font-current" [style.font-family]="selectedCss()">{{ selected()?.label ?? 'Choose font' }}</span>
+      <span class="good-select-font-current" [style.font-family]="selectedCss()">{{(selected()?.label ?? 'Choose font') | goodT}}</span>
       <svg [lucideIcon]="chevronIcon" [size]="16" aria-hidden="true"></svg>
     </button>
     @if (open()) {
       <div class="good-select-font-popup" [style.left.px]="position().left" [style.top.px]="position().top">
-        <div class="good-select-font-list" role="listbox" [id]="listId" [attr.aria-label]="label()"
+        <div class="good-select-font-list" role="listbox" [id]="listId" [attr.aria-label]="(label()) | goodT"
           [attr.aria-activedescendant]="optionId(activeIndex())" tabindex="0" (keydown)="onKeydown($event)">
           @for (font of availableFonts(); track font.value; let index = $index) {
             <div class="good-select-font-option" role="option" [id]="optionId(index)"

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injectable, effect, inject, input, model, output, viewChild } from '@angular/core';
 import { LucideX } from '@lucide/angular';
@@ -82,6 +83,8 @@ export class GoodModalComponent {
   readonly blurBackground = input(true);
   readonly scrollBody = input(false);
   readonly closeOnBackdrop = input(true);
+  /** Stable return target for dialogs opened by transient menus. */
+  readonly restoreFocusTo=input<HTMLElement|null>(null);
   readonly dismissed = output<GoodModalDismissReason>();
 
   constructor() {
@@ -127,8 +130,8 @@ export class GoodModalComponent {
   }
 
   restoreOrigin(): void {
-    const origin = this.returnFocus;
-    queueMicrotask(() => { if (origin?.isConnected) origin.focus(); });
+    const origin = this.restoreFocusTo() ?? this.returnFocus;
+    queueMicrotask(() => { if (origin?.isConnected && origin.getClientRects().length && !origin.closest('[inert]')) origin.focus(); });
   }
 
   close(reason: GoodModalDismissReason = 'close-button'): void {
@@ -165,19 +168,19 @@ export class GoodModalComponent {
 @Component({
   selector: 'good-modal-header',
   standalone: true,
-  imports: [GoodButtonComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-modal-header' },
   template: `
     <header class="good-modal-header-content">
       <div class="good-modal-header-copy">
-        <h2 class="good-modal-title" [id]="modal.titleId">{{ title() }}</h2>
-        @if (description()) { <p class="good-modal-description">{{ description() }}</p> }
+        <h2 class="good-modal-title" [id]="modal.titleId">{{(title()) | goodT}}</h2>
+        @if (description()) { <p class="good-modal-description">{{(description()) | goodT}}</p> }
       </div>
       <ng-content select="[goodModalHeaderActions]" />
       @if (closable()) {
         <good-button class="good-modal-close" variant="ghost" size="small" [icon]="closeIcon" [iconOnly]="true"
-          ariaLabel="Close dialog" (click)="modal.close('close-button')" />
+          [ariaLabel]="'Close dialog' | goodT" (click)="modal.close('close-button')" />
       }
     </header>
   `,

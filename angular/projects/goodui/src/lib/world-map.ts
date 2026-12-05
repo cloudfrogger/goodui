@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, contentChild, contentChildren, effect, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { LucideMinus, LucidePlus, LucideScan } from '@lucide/angular';
@@ -85,7 +86,7 @@ interface ResolvedMapScale {
 
 @Component({
   selector: 'good-world-map', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, DecimalPipe], host: { class: 'good-world-map' }, templateUrl: './world-map.html',
+  imports: [GoodTranslatePipe,GoodButtonComponent, DecimalPipe], host: { class: 'good-world-map' }, templateUrl: './world-map.html',
 })
 export class GoodWorldMapComponent {
   readonly title = input('World map');

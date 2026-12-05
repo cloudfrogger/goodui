@@ -1,10 +1,11 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, forwardRef, input, model, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type GoodSwitchSize = 'small' | 'default' | 'large';
 export type GoodSwitchAppearance = 'brand' | 'mono';
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-switch',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,10 +15,10 @@ export type GoodSwitchAppearance = 'brand' | 'mono';
       [attr.data-status]="status()">
       <input class="good-switch-input" type="checkbox" role="switch" [checked]="checked()"
         [disabled]="isDisabled()" [required]="required()" [name]="name()" [id]="inputId() || null"
-        [attr.aria-label]="showLabel() ? null : label()" [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-label]="(showLabel() ? null : label()) | goodT" [attr.aria-invalid]="error() ? 'true' : null"
         [attr.aria-describedby]="describedBy() || null" (change)="onInputChange($event)" (blur)="onBlur()" />
       <span class="good-switch-track" aria-hidden="true"><span class="good-switch-thumb"></span></span>
-      @if (showLabel()) { <span class="good-switch-label">{{ label() }}</span> }
+      @if (showLabel()) { <span class="good-switch-label">{{(label()) | goodT}}</span> }
     </label>
   `,
   host: { class: 'good-switch' },

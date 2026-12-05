@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, signal, viewChild } from '@angular/core';
 import { LucideChartColumn, LucideTable2 } from '@lucide/angular';
 import { GoodButtonComponent } from './button';
@@ -25,7 +26,7 @@ interface ChartBar { id: string; x: number; y: number; width: number; height: nu
 
 @Component({
   selector: 'good-bar-chart', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
   host: { class: 'good-bar-chart' }, templateUrl: './bar-chart.html',
 })
 export class GoodBarChartComponent {

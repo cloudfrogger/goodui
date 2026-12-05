@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideChevronRight, LucideDynamicIcon } from '@lucide/angular';
@@ -14,7 +15,7 @@ type BreadcrumbNode = { kind: 'item'; item: GoodBreadcrumbItem; index: number } 
 @Component({
   selector: 'good-breadcrumbs',
   standalone: true,
-  imports: [RouterLink, LucideDynamicIcon, GoodDropdownComponent],
+  imports: [GoodTranslatePipe,RouterLink, LucideDynamicIcon, GoodDropdownComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-breadcrumbs', '[class.good-breadcrumbs-card]': 'card()' },
   template: `
@@ -34,16 +35,16 @@ type BreadcrumbNode = { kind: 'item'; item: GoodBreadcrumbItem; index: number } 
                 <span goodDropdownTrigger>…</span>
               </good-dropdown>
             } @else if (node.index === items().length - 1) {
-              <span class="good-breadcrumbs-current" aria-current="page">{{ node.item.label }}</span>
+              <span class="good-breadcrumbs-current" aria-current="page">{{(node.item.label) | goodT}}</span>
             } @else if (node.item.route) {
-              <a class="good-breadcrumbs-link" [routerLink]="node.item.route" [attr.aria-label]="node.index === 0 && homeIcon() ? node.item.label : null">
+              <a class="good-breadcrumbs-link" [routerLink]="node.item.route" [attr.aria-label]="(node.index === 0 &amp;&amp; homeIcon() ? node.item.label : null) | goodT">
                 @if (node.index === 0 && homeIcon(); as icon) { <svg [lucideIcon]="icon" [size]="16" aria-hidden="true"></svg> }
-                @else { {{ node.item.label }} }
+                @else { {{(node.item.label) | goodT}} }
               </a>
             } @else {
-              <span class="good-breadcrumbs-label" [attr.aria-label]="node.index === 0 && homeIcon() ? node.item.label : null">
+              <span class="good-breadcrumbs-label" [attr.aria-label]="(node.index === 0 &amp;&amp; homeIcon() ? node.item.label : null) | goodT">
                 @if (node.index === 0 && homeIcon(); as icon) { <svg [lucideIcon]="icon" [size]="16" aria-hidden="true"></svg> }
-                @else { {{ node.item.label }} }
+                @else { {{(node.item.label) | goodT}} }
               </span>
             }
           </li>

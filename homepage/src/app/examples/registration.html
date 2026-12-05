@@ -1,0 +1,45 @@
+<good-workspace [label]="'GoodUI Registrierungsformular' | goodT">
+ <good-workspace-header [title]="'Konto erstellen' | goodT" [eyebrow]="'GOODUI ONBOARDING' | goodT" [icon]="icons.user" badge="Formular-Demo">
+  <good-button variant="outline" [icon]="icons.code" [iconOnly]="true" [ariaLabel]="'Registrierungsformular-Quellcode ansehen' | goodT" (click)="source.open.set(true)" />
+ </good-workspace-header>
+ <good-onboarding>
+  <good-onboarding-aside [title]="'Gute Arbeit beginnt hier.' | goodT" [description]="'Deine Ideen verdienen einen Ort, an dem sie wachsen können. Gestalte deinen Workspace so, wie du arbeiten möchtest.' | goodT" [features]="['Klarer Fokus statt voller Bildschirm','Ein System für dein ganzes Team','Auf jedem Gerät zu Hause']" />
+  <good-onboarding-content>
+   <good-step-indicator [steps]="['Über dich','Workspace','Bereit']" [current]="step()" />
+   @if(step()===0){
+    <good-stack gap="large">
+     <good-stack gap="small"><good-eyebrow>{{'WILLKOMMEN IM WORKSPACE' | goodT}}</good-eyebrow><good-heading-2>{{'Schön, dass du da bist.' | goodT}}</good-heading-2><good-paragraph>{{'Ein paar Angaben, dann kann es losgehen.' | goodT}}</good-paragraph></good-stack>
+     <good-form [formGroup]="account" (ngSubmit)="next()">
+      <good-form-field><good-field-label forId="registration-name" [required]="true">{{'Wie dürfen wir dich nennen?' | goodT}}</good-field-label><good-input inputId="registration-name" [label]="'Dein Name' | goodT" [placeholder]="'Dein Name' | goodT" formControlName="name" autocomplete="name" [error]="invalid(account,'name')" />@if(invalid(account,'name')){<good-error-text>{{'Bitte gib mindestens zwei Zeichen ein.' | goodT}}</good-error-text>}</good-form-field>
+      <good-form-field><good-field-label forId="registration-email" [required]="true">{{'Deine E-Mail-Adresse' | goodT}}</good-field-label><good-input inputId="registration-email" [label]="'Deine E-Mail-Adresse' | goodT" type="email" [placeholder]="'du@example.test' | goodT" formControlName="email" autocomplete="email" [error]="invalid(account,'email')" />@if(invalid(account,'email')){<good-error-text>{{'Bitte gib eine gültige E-Mail-Adresse ein.' | goodT}}</good-error-text>}</good-form-field>
+      <good-form-field><good-field-label forId="registration-password" [required]="true">{{'Ein sicheres Passwort' | goodT}}</good-field-label><good-input-password inputId="registration-password" [label]="'Ein sicheres Passwort' | goodT" [rules]="{minLength:15}" [revealAllowed]="true" formControlName="password" autocomplete="new-password" [error]="invalid(account,'password')" [helpText]="'Nur zur Formularprüfung. Dein Passwort wird weder gespeichert noch gesendet.' | goodT" /></good-form-field>
+      <good-action-group orientation="responsive"><good-button type="submit">{{'Weiter zum Workspace' | goodT}}</good-button></good-action-group>
+     </good-form>
+     <good-hint>{{'Interaktive Demo · Es wird kein echtes Konto angelegt.' | goodT}}</good-hint>
+    </good-stack>
+   }
+   @if(step()===1){
+    <good-stack gap="large">
+     <good-stack gap="small"><good-eyebrow>{{'DEIN RAUM FÜR GUTE ARBEIT' | goodT}}</good-eyebrow><good-heading-2>{{'Mach es zu deinem.' | goodT}}</good-heading-2><good-paragraph>{{'Hallo' | goodT}} {{displayName()}}{{'. Gib deinem Workspace einen Namen.' | goodT}}</good-paragraph></good-stack>
+     <good-form [formGroup]="workspace" (ngSubmit)="create()">
+      <good-form-field><good-field-label forId="registration-workspace" [required]="true">{{'Workspace-Name' | goodT}}</good-field-label><good-input inputId="registration-workspace" [label]="'Workspace-Name' | goodT" [placeholder]="'z. B. Studio Morgen' | goodT" formControlName="name" [error]="invalid(workspace,'name')" />@if(invalid(workspace,'name')){<good-error-text>{{'Bitte gib einen Workspace-Namen ein.' | goodT}}</good-error-text>}</good-form-field>
+      <good-form-field><good-field-label>{{'Was machst du hauptsächlich?' | goodT}}</good-field-label><good-select [label]="'Deine Rolle' | goodT" [options]="roles" formControlName="role" /></good-form-field>
+      <good-form-field><good-field-label>{{'Dein Land' | goodT}}</good-field-label><good-select-country [label]="'Dein Land' | goodT" formControlName="country" [filterable]="true" /></good-form-field>
+      <good-switch [label]="'Gelegentlich Produktneuigkeiten erhalten' | goodT" [showLabel]="true" formControlName="updates" />
+      <good-checkbox [label]="'Ich habe verstanden, dass dies eine lokale Demo ist.' | goodT" [showLabel]="true" formControlName="demo" />@if(invalid(workspace,'demo')){<good-error-text>{{'Bitte bestätige den Demo-Hinweis.' | goodT}}</good-error-text>}
+      <good-action-group justify="between"><good-button variant="outline" (click)="step.set(0)">{{'Zurück' | goodT}}</good-button><good-button type="submit">{{'Demo abschließen' | goodT}}</good-button></good-action-group>
+     </good-form>
+    </good-stack>
+   }
+   @if(step()===2){
+    <good-stack gap="large">
+     <good-badge [label]="'Alles bereit' | goodT" color="success" variant="light" [icon]="icons.check" />
+     <good-stack gap="small"><good-eyebrow>{{'DEIN NÄCHSTES KAPITEL' | goodT}}</good-eyebrow><good-heading-2>{{'Das fühlt sich nach Anfang an.' | goodT}}</good-heading-2><good-paragraph>{{displayName()}}{{', dein Beispiel-Workspace „' | goodT}}{{workspaceName()}}{{'“ ist bereit.' | goodT}}</good-paragraph></good-stack>
+     <good-info-card [title]="'Alle Schritte erfolgreich geprüft.' | goodT" [description]="'Dies war eine Formular-Demo. Es wurde kein Konto angelegt. Deine Angaben bleiben nur bis zum Verlassen oder Zurücksetzen dieser Ansicht im Arbeitsspeicher.' | goodT" [icon]="icons.shield" tone="accent" />
+     <good-button (click)="restart()">{{'Formular erneut ausprobieren' | goodT}}</good-button>
+    </good-stack>
+   }
+  </good-onboarding-content>
+ </good-onboarding>
+</good-workspace>
+<good-example-source #source [title]="'Registrierung' | goodT" [templateCode]="sources.template" [logicCode]="sources.logic" />

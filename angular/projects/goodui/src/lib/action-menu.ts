@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { GoodButtonComponent } from './button';
@@ -9,19 +10,19 @@ let nextActionMenuId = 0;
 @Component({
   selector: 'good-action-menu',
   standalone: true,
-  imports: [GoodButtonComponent, RouterLink],
+  imports: [GoodTranslatePipe,GoodButtonComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <good-button [icon]="icon()" [iconOnly]="true" [variant]="variant()" [size]="size()" [ariaLabel]="label()"
+    <good-button [icon]="icon()" [iconOnly]="true" [variant]="variant()" [size]="size()" [ariaLabel]="(label()) | goodT"
       [ariaExpanded]="open()" [ariaControls]="panelId" hasPopup="menu"
       (click)="toggle()" (keydown.arrowdown)="openAndFocus($event)" />
     @if (open()) {
-      <div class="good-action-menu-panel" [id]="panelId" role="menu" [attr.aria-label]="label()" (keydown)="onKeydown($event)">
+      <div class="good-action-menu-panel" [id]="panelId" role="menu" [attr.aria-label]="(label()) | goodT" (keydown)="onKeydown($event)">
         @for (item of items(); track item.id) {
           @if (item.route) {
-            <a role="menuitem" [routerLink]="item.route" (click)="close()">{{ item.label }}</a>
+            <a role="menuitem" [routerLink]="item.route" (click)="close()">{{(item.label) | goodT}}</a>
           } @else {
-            <button type="button" role="menuitem" (click)="activate(item)">{{ item.label }}</button>
+            <button type="button" role="menuitem" (click)="activate(item)">{{(item.label) | goodT}}</button>
           }
         }
       </div>

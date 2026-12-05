@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, forwardRef, input, model, output, signal, viewChild } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import { LucideDynamicIcon } from '@lucide/angular';
@@ -35,7 +36,7 @@ function filterPin(value: string, allowed: ReadonlySet<string>, length: number):
 @Component({
   selector: 'good-pin-input',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-pin-input' },
   providers: [
@@ -45,8 +46,8 @@ function filterPin(value: string, allowed: ReadonlySet<string>, length: number):
   ],
   template: `
     @if (showLabel()) {
-      <label class="good-pin-label" [for]="fieldId()">{{ label() }}
-        @if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only"> required</span> }
+      <label class="good-pin-label" [for]="fieldId()">{{(label()) | goodT}}
+        @if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only">  {{'required' | goodT}}</span> }
       </label>
     }
     <div class="good-pin-control" [attr.data-size]="size()" [attr.data-appearance]="appearance()"
@@ -55,7 +56,7 @@ function filterPin(value: string, allowed: ReadonlySet<string>, length: number):
         [type]="masked() ? 'password' : 'text'" [attr.inputmode]="inputMode()" [autocomplete]="autocomplete()"
         autocapitalize="off" autocorrect="off" [spellcheck]="false"
         [disabled]="isDisabled()" [required]="effectiveRequired()"
-        [attr.aria-label]="label()" [attr.aria-describedby]="describedBy() || null"
+        [attr.aria-label]="(label()) | goodT" [attr.aria-describedby]="describedBy() || null"
         [attr.aria-invalid]="invalid() ? 'true' : null"
         (input)="onInput($event)" (focus)="onFocus()" (blur)="onBlur()" (click)="onSelectionChange()"
         (keyup)="onSelectionChange()" (select)="onSelectionChange()" />

@@ -1,3 +1,7 @@
+import {GoodModalComponent,GoodModalHeaderComponent,GoodModalFooterComponent} from './modal';
+import {GoodCheckboxComponent} from './checkbox';
+import {formatGoodTableValue,goodTableValueEmpty,GoodTableValueOptions,goodTableColumnBounds,goodTableColumnKey} from './table-values';
+import { GoodTranslatePipe, GoodLocaleService } from './locale';
 import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, effect, inject, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { LucideArrowDown, LucideArrowDownUp, LucideArrowUp, LucideChevronLeft, LucideChevronRight, LucideGripVertical, LucideSearch, LucideSearchX } from '@lucide/angular';
@@ -32,13 +36,16 @@ export type GoodTableStyle = 'default' | 'bordered' | 'striped' | 'compact';
 export type GoodTableColumnBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type GoodTableColumn<TData extends RowData> = ColumnDef<typeof goodTableFeatures, TData>;
 
-export interface GoodTableColumnMeta {
+export interface GoodTableColumnMeta extends GoodTableValueOptions {
+  width?:number;minWidth?:number;maxWidth?:number;
   align?: 'start' | 'center' | 'end';
   noWrap?: boolean;
   /** Optional plain-text label in mobile cards; defaults to a string header or column ID. */
   mobileLabel?: string;
   /** Omit auxiliary columns from cards without changing desktop column visibility. */
   mobileHidden?: boolean;
+  /** Optional omission of absent values in mobile records; zero and false remain visible. */
+  mobileHideEmpty?:boolean;
   /** Optional card field treatment; leading is intended for a compact icon or marker. */
   mobileRole?: 'leading' | 'primary' | 'detail' | 'actions';
   /** Minimum table width tier for this column; omitted columns are visible from xs. */
@@ -90,44 +97,44 @@ export interface GoodTableRequest {
 }
 
 @Component({
-  selector: 'good-table',
+  selector: 'good-table,good-advanced-table',
   standalone: true,
-  imports: [FlexRender, NgTemplateOutlet, GoodButtonComponent, GoodInputComponent, LucideArrowDown, LucideArrowDownUp,
-    LucideArrowUp, LucideChevronLeft, LucideChevronRight, LucideGripVertical, LucideSearchX],
+  imports: [GoodModalComponent,GoodModalHeaderComponent,GoodModalFooterComponent,GoodCheckboxComponent,GoodTranslatePipe,FlexRender, NgTemplateOutlet, GoodButtonComponent, GoodInputComponent, LucideArrowDown, LucideArrowDownUp,
+    LucideArrowUp, LucideGripVertical, LucideSearchX],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'good-table', '[attr.data-mobile-layout]': 'cardsActive() ? "cards" : null', '[attr.data-fill-height]': 'fillHeight() ? "true" : null', '[attr.data-column-dragging]': 'dragSourceId() ? "true" : null', '[attr.data-responsive-columns]': 'hasResponsiveColumns() ? "true" : null' },
+  host: { class: 'good-table', '[attr.data-mobile-layout]': 'cardsActive() ? mobileLayout() : null', '[attr.data-fill-height]': 'fillHeight() ? "true" : null', '[attr.data-column-dragging]': 'dragSourceId() ? "true" : null', '[attr.data-responsive-columns]': 'hasResponsiveColumns() ? "true" : null', '[attr.data-resizable-columns]':'resizableColumns()' },
   template: `
     <ng-content select="ng-template[goodTableCell]" />
     <ng-template #builtInEmptyState>
-      @if (loading()) { <span class="good-table-loading-indicator" aria-hidden="true"></span><span>Loading records...</span> }
-      @else { <svg lucideSearchX [size]="24" aria-hidden="true"></svg><strong>{{ emptyMessage() }}</strong> }
+      @if (loading()) { <span class="good-table-loading-indicator" aria-hidden="true"></span><span>{{'Loading records...' | goodT}}</span> }
+      @else { <svg lucideSearchX [size]="24" aria-hidden="true"></svg><strong>{{(emptyMessage()) | goodT}}</strong> }
     </ng-template>
     <div #frame class="good-table-frame" [attr.data-style]="tableStyle() ?? style()" [attr.data-frame]="frameAppearance()" [attr.data-density]="density() ?? ((tableStyle() ?? style()) === 'compact' ? 'compact' : 'default')" [attr.aria-busy]="loading() ? 'true' : null">
       <div class="good-table-heading">
-        @if (title()) { <h2 class="good-table-title">{{ title() }}</h2> }
+        @if (title()) { <h2 class="good-table-title">{{(title()) | goodT}}</h2> }
         @if (searchable()) {
           <div class="good-table-toolbar">
-            <good-input label="Search records" type="search" size="small" [startIcon]="searchIcon" [placeholder]="searchPlaceholder()"
+            <good-input [label]="'Search records' | goodT" type="search" size="small" [startIcon]="searchIcon" [placeholder]="searchPlaceholder()"
               [value]="search()" (valueChange)="setSearch($event)" />
           </div>
         }
-        <div class="good-table-heading-actions"><ng-content select="[goodTableActions]" /></div>
+        <div class="good-table-heading-actions"><ng-content select="[goodTableActions]" />@if(columnChooser()){<good-button size="small" variant="outline" (click)="openColumnChooser()">{{'Spalten' | goodT}}</good-button>}</div>
       </div>
       @if (table.getRowModel().rows.length || loading() || !emptyContent()) {
       @if (cardsActive()) {
-        <div class="good-table-card-sorting" aria-label="Sort records">
+        @if(showMobileSorting()){<div class="good-table-card-sorting" [aria-label]="'Sort records' | goodT">
           @for (column of table.getVisibleLeafColumns(); track column.id) {
             @if (column.getCanSort() && !columnMeta(column).mobileHidden) {
               <button type="button" [attr.aria-label]="sortLabel(column)" (click)="column.toggleSorting()">
-                {{ cardLabel(column) }} <span aria-hidden="true">{{ column.getIsSorted() === 'asc' ? '↑' : column.getIsSorted() === 'desc' ? '↓' : '↕' }}</span>
+                {{ cardLabel(column) | goodT }} <span aria-hidden="true">{{(column.getIsSorted() === 'asc' ? '↑' : column.getIsSorted() === 'desc' ? '↓' : '↕') | goodT}}</span>
               </button>
             }
           }
-        </div>
-        <div class="good-table-card-scroll" role="region" tabindex="0" [attr.aria-label]="label() + '. Scroll for more records when needed.'">
+        </div>}
+        <div class="good-table-card-scroll" role="region" tabindex="0" [attr.aria-label]="(label() | goodT)+('. Scroll for more records when needed.' | goodT)">
           @for (section of rowSections(); track section.id) {
             @if (section.group; as group) { <h3 class="good-table-card-group">{{ group.label }}</h3> }
-            <ul class="good-table-cards" [attr.aria-label]="section.group?.label || label()">
+            <ul class="good-table-cards" [attr.aria-label]="(section.group?.label || label()) | goodT">
               @for (row of section.rows; track row.id) {
                 <li class="good-table-record" [attr.data-row-id]="selectable() ? row.id : null"
                   [attr.data-selected]="selectable() && selectedRowId() === row.id ? 'true' : null"
@@ -139,19 +146,19 @@ export interface GoodTableRequest {
                   @if (emphasisLabel() && emphasizeRow()(row.original)) { <span class="good-sr-only">{{ emphasisLabel() }}. </span> }
                   <dl>
                     @for (cell of row.getVisibleCells(); track cell.id) {
-                      @if (!columnMeta(cell.column).mobileHidden) {
+                      @if (cardCellVisible(cell.column,cell.getValue())) {
                         <div class="good-table-card-field" [attr.data-role]="columnMeta(cell.column).mobileRole || null" [style.grid-row]="columnMeta(cell.column).mobileRole === 'leading' ? '1 / span ' + cardFieldCount(row) : null">
                           <dt>{{ cardLabel(cell.column) }}</dt>
                           <dd>
                             @if (cellTemplate(cell.column.id); as customCell) {
                               <ng-container [ngTemplateOutlet]="customCell.template" [ngTemplateOutletContext]="{ $implicit: row.original, value: cell.getValue() }" />
-                            } @else { <ng-container *flexRenderCell="cell; let rendered">{{ rendered }}</ng-container> }
+                            } @else if(columnMeta(cell.column).format){ {{ formatCell(cell.getValue(),columnMeta(cell.column)) }} } @else { <ng-container *flexRenderCell="cell; let rendered">{{ rendered }}</ng-container> }
                           </dd>
                         </div>
                       }
                     }
                   </dl>
-                  @if (selectable()) { <button class="good-table-record-select" type="button" [attr.aria-pressed]="selectedRowId() === row.id" (click)="selectCard(row.id, row.original)">{{ selectedRowId() === row.id ? 'Selected' : 'Select record' }}</button> }
+                  @if (selectable()) { <button class="good-table-record-select" type="button" [attr.aria-pressed]="selectedRowId() === row.id" (click)="selectCard(row.id, row.original)">{{(selectedRowId() === row.id ? 'Selected' : 'Select record') | goodT}}</button> }
                   @if (rowActionLabel()) { <good-button variant="ghost" size="small" [ariaLabel]="rowActionLabel()" [icon]="nextIcon" [iconOnly]="true" (click)="rowActivated.emit(row.original)" /> }
                 </li>
               }
@@ -161,8 +168,9 @@ export interface GoodTableRequest {
         </div>
       } @else {
       <div class="good-table-scroll" role="region" tabindex="0"
-        [attr.aria-label]="label() + (fillHeight() ? ' table. Scroll for more rows or columns when needed.' : ' table. Scroll horizontally for more columns when needed.')">
-        <table [attr.aria-label]="label()">
+        [attr.aria-label]="(label() | goodT)+' '+((fillHeight() ? 'table. Scroll for more rows or columns when needed.' : 'table. Scroll horizontally for more columns when needed.') | goodT)">
+        <table [attr.aria-label]="(label()) | goodT" [style.min-width.px]="resizableColumns() ? minimumTableWidth() : null">
+          <colgroup>@for(column of table.getVisibleLeafColumns();track column.id){<col [style.width.px]="columnWidth(column)" /> }@if(rowActionLabel()){<col style="width:44px" />}</colgroup>
           <thead [attr.data-reorderable]="reorderable()">
             @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
               <tr>
@@ -177,7 +185,7 @@ export interface GoodTableRequest {
                         @if (header.column.getCanSort()) {
                           <button class="good-table-sort" type="button" (click)="header.column.toggleSorting()"
                             [attr.aria-label]="sortLabel(header.column)">
-                            <span *flexRenderHeader="header; let rendered">{{ rendered }}</span>
+                            <span *flexRenderHeader="header; let rendered">{{ rendered | goodT }}</span>
                             @switch (header.column.getIsSorted()) {
                               @case ('asc') { <svg lucideArrowUp [size]="14" aria-hidden="true"></svg> }
                               @case ('desc') { <svg lucideArrowDown [size]="14" aria-hidden="true"></svg> }
@@ -185,7 +193,7 @@ export interface GoodTableRequest {
                             }
                           </button>
                         } @else {
-                          <span class="good-table-header-label"><ng-container *flexRenderHeader="header; let rendered">{{ rendered }}</ng-container></span>
+                          <span class="good-table-header-label"><ng-container *flexRenderHeader="header; let rendered">{{ rendered | goodT }}</ng-container></span>
                         }
                         @if (reorderable() && !header.subHeaders.length) {
                           <button class="good-table-column-grip" type="button"
@@ -200,6 +208,9 @@ export interface GoodTableRequest {
                           </button>
                         }
                       </span>
+                      @if(resizableColumns() && !header.subHeaders.length){<button class="good-table-column-resize" type="button" role="separator" aria-orientation="vertical"
+                        [attr.aria-label]="localeService.t('Spaltenbreite ändern: {column}',{column:localeService.t(cardLabel(header.column))})" [attr.aria-valuenow]="columnWidth(header.column) || 160" [attr.aria-valuemin]="columnBounds(header.column).min" [attr.aria-valuemax]="columnBounds(header.column).max"
+                        (pointerdown)="startColumnResize($event,header.column)" (pointermove)="moveColumnResize($event)" (pointerup)="endColumnResize($event)" (pointercancel)="endColumnResize($event)" (lostpointercapture)="resizeDrag=undefined" (keydown)="resizeColumnKey($event,header.column)"></button>}
                     }
                   </th>
                 }
@@ -234,7 +245,7 @@ export interface GoodTableRequest {
                     @if (cellTemplate(cell.column.id); as customCell) {
                       <ng-container [ngTemplateOutlet]="customCell.template"
                         [ngTemplateOutletContext]="{ $implicit: row.original, value: cell.getValue() }" />
-                    } @else {
+                    } @else if(columnMeta(cell.column).format){ {{ formatCell(cell.getValue(),columnMeta(cell.column)) }} } @else {
                       <ng-container *flexRenderCell="cell; let rendered">{{ rendered }}</ng-container>
                     }
                   </td>
@@ -260,43 +271,62 @@ export interface GoodTableRequest {
       }
       }
       @if (!loading() && !table.getRowModel().rows.length && emptyContent(); as empty) {
-        <div class="good-table-empty-content" role="region" [attr.aria-label]="label()"><ng-container [ngTemplateOutlet]="empty.template" /></div>
+        <div class="good-table-empty-content" role="region" [attr.aria-label]="(label()) | goodT"><ng-container [ngTemplateOutlet]="empty.template" /></div>
       }
       <span class="good-sr-only" role="status" aria-live="polite">{{ columnOrderAnnouncement() }}</span>
       @if (pagination(); as config) {
         <div class="good-table-footer" [attr.data-compact]="compactPagination() ? 'true' : null">
           <div class="good-table-page-summary" role="status">{{ compactPagination() ? compactSummary() : pageSummary() }}</div>
           <div class="good-table-page-controls">
-            <label class="good-table-page-size-label"><span>{{ compactPagination() ? 'Rows' : 'Rows per page' }}</span>
+            <label class="good-table-page-size-label"><span>{{(compactPagination() ? 'Rows' : 'Rows per page') | goodT}}</span>
               <select class="good-table-page-size" [value]="pageState().pageSize" [disabled]="loading()"
                 (change)="setPageSize($event)">
                 @for (size of pageSizeChoices(); track size) { <option [value]="size" [selected]="size === pageState().pageSize">{{ size }}</option> }
               </select>
             </label>
-            <div class="good-table-page-buttons" aria-label="Table pages">
+            <div class="good-table-page-buttons" [aria-label]="'Table pages' | goodT">
               <good-button size="small" variant="outline" [icon]="previousIcon" [iconOnly]="true"
-                ariaLabel="Previous page" [disabled]="!canPrevious() || loading()" (click)="previousPage()" />
-              @if (compactPagination()) { <span class="good-table-current-page">{{ pageState().pageIndex + 1 }}{{ config.mode === 'cursor' ? '' : ' / ' + totalPages() }}</span> } @else if (config.mode !== 'cursor') {
+                [ariaLabel]="'Previous page' | goodT" [disabled]="!canPrevious() || loading()" (click)="previousPage()" />
+              @if (compactPagination()) { <span class="good-table-current-page">{{ pageState().pageIndex + 1 }}{{(config.mode === 'cursor' ? '' : ' / ' + totalPages()) | goodT}}</span> } @else if (config.mode !== 'cursor') {
                 @for (page of visiblePages(); track page) {
                   <good-button size="small" [variant]="page === pageState().pageIndex ? 'default' : 'outline'"
                     [ariaLabel]="'Page ' + (page + 1)" (click)="goToPage(page)" [disabled]="loading()"
                     >{{ page + 1 }}</good-button>
                 }
-              } @else { <span class="good-table-current-page">Page {{ pageState().pageIndex + 1 }}</span> }
+              } @else { <span class="good-table-current-page">{{'Page' | goodT}} {{ pageState().pageIndex + 1 }}</span> }
               <good-button size="small" variant="outline" [icon]="nextIcon" [iconOnly]="true"
-                ariaLabel="Next page" [disabled]="!canNext() || loading()" (click)="nextPage()" />
+                [ariaLabel]="'Next page' | goodT" [disabled]="!canNext() || loading()" (click)="nextPage()" />
             </div>
           </div>
         </div>
       }
     </div>
+    <good-modal [(open)]="columnsOpen" size="small" [scrollBody]="true"><good-modal-header [title]="'Spalten auswählen' | goodT" />
+      <div class="good-table-column-options">@for(column of table.getAllLeafColumns();track column.id){<good-checkbox [label]="cardLabel(column)" [showLabel]="true" [checked]="!hiddenColumns().includes(column.id)" [disabled]="!hiddenColumns().includes(column.id) && table.getVisibleLeafColumns().length<=1" (checkedChange)="setColumnHidden(column.id,!$event)" />}</div>
+      <good-modal-footer><good-button variant="ghost" (click)="hiddenColumns.set([]);columnWidths.set({})">{{'Zurücksetzen' | goodT}}</good-button><good-button (click)="columnsOpen.set(false)">{{'Fertig' | goodT}}</good-button></good-modal-footer>
+    </good-modal>
   `,
 })
 export class GoodTableComponent<TData extends RowData> implements AfterViewInit {
+  readonly localeService=inject(GoodLocaleService);
   readonly cellTemplates = contentChildren(GoodTableCellDirective);
   cellTemplate(columnId: string): GoodTableCellDirective | undefined {
-    return this.cellTemplates().find(template => template.goodTableCell() === columnId);
+    return [...this.cellTemplateOverrides(),...this.cellTemplates()].find(template => template.goodTableCell() === columnId);
   }
+  readonly cellTemplateOverrides=input<readonly GoodTableCellDirective[]>([]);
+  readonly resizableColumns=input(false);readonly columnChooser=input(false);readonly columnsOpen=signal(false);
+  readonly hiddenColumns=model<readonly string[]>([]);readonly columnWidths=model<Readonly<Record<string,number>>>({});
+  resizeDrag?:{pointer:number;id:string;x:number;width:number;min:number;max:number;rtl:boolean};
+  openColumnChooser():void{this.columnsOpen.set(true);}
+  setColumnHidden(id:string,hidden:boolean):void{if(hidden && this.table.getVisibleLeafColumns().length<=1)return;this.hiddenColumns.update(ids=>hidden?[...new Set([...ids,id])]:ids.filter(value=>value!==id));}
+  formatCell(value:unknown,options:GoodTableColumnMeta):string{return formatGoodTableValue(value,this.localeService.locale(),options);}
+  columnBounds(column:Column<typeof goodTableFeatures,TData,unknown>){return goodTableColumnBounds(this.columnMeta(column));}
+  columnWidth(column:Column<typeof goodTableFeatures,TData,unknown>):number|null{const value=this.columnWidths()[column.id]??this.columnMeta(column).width;const bounds=this.columnBounds(column);return Number.isFinite(value)?Math.max(bounds.min,Math.min(bounds.max,value!)):this.resizableColumns()?160:null;}
+  readonly minimumTableWidth=computed(()=>this.table.getVisibleLeafColumns().reduce((sum,column)=>sum+(this.columnWidth(column)??160),this.rowActionLabel()?44:0));
+  startColumnResize(event:PointerEvent,column:Column<typeof goodTableFeatures,TData,unknown>):void{if(!this.resizableColumns()||event.button!==0)return;const control=event.currentTarget as HTMLElement;const bounds=this.columnBounds(column);this.resizeDrag={pointer:event.pointerId,id:column.id,x:event.clientX,width:control.closest('th')?.getBoundingClientRect().width??160,...bounds,rtl:getComputedStyle(control).direction==='rtl'};control.setPointerCapture(event.pointerId);control.focus({preventScroll:true});event.preventDefault();event.stopPropagation();}
+  moveColumnResize(event:PointerEvent):void{const drag=this.resizeDrag;if(!drag||drag.pointer!==event.pointerId)return;this.columnWidths.update(widths=>({...widths,[drag.id]:Math.round(Math.max(drag.min,Math.min(drag.max,drag.width+(event.clientX-drag.x)*(drag.rtl?-1:1))))}));}
+  endColumnResize(event:PointerEvent):void{const control=event.currentTarget as HTMLElement;if(control.hasPointerCapture(event.pointerId))control.releasePointerCapture(event.pointerId);this.resizeDrag=undefined;}
+  resizeColumnKey(event:KeyboardEvent,column:Column<typeof goodTableFeatures,TData,unknown>):void{const bounds=this.columnBounds(column),width=this.columnWidth(column)??160,next=goodTableColumnKey(event.key,width,bounds.min,bounds.max,event.shiftKey,getComputedStyle(event.currentTarget as HTMLElement).direction==='rtl');if(next===null)return;event.preventDefault();this.columnWidths.update(widths=>({...widths,[column.id]:next}));}
   readonly data = input.required<readonly TData[]>();
   readonly columns = input.required<readonly GoodTableColumn<TData>[]>();
   readonly emptyContent = contentChild(GoodTableEmptyDirective);
@@ -311,17 +341,18 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   /** Fill a bounded parent; only rows scroll, with sticky column headings. */
   readonly fillHeight = input(false, { transform: booleanAttribute });
   /** Cards on mobile viewports (up to 640 px) below 700 px of table width; scroll preserves the existing table presentation. */
-  readonly mobileLayout = input<'scroll' | 'cards'>('scroll');
+  readonly mobileLayout = input<'scroll' | 'cards' | 'records'>('scroll');
+  readonly showMobileSorting=input(true);
   /** Optional explicit open action, independent from row selection, in both presentations. */
   readonly rowActionLabel = input('');
   readonly rowActivated = output<TData>();
   readonly paginationAppearance = input<'default' | 'compact' | 'auto'>('default');
-  readonly cardsActive = computed(() => this.mobileLayout() === 'cards' && this.mobileViewport() && this.tableWidth() < 700);
+  readonly cardsActive = computed(() => this.mobileLayout() !== 'scroll' && this.mobileViewport() && this.tableWidth() < 700);
   readonly compactPagination = computed(() => this.paginationAppearance() === 'compact' || (this.paginationAppearance() === 'auto' && this.tableWidth() < 700));
   readonly compactSummary = computed(() => {
     const config = this.pagination();
     const total = config?.mode === 'pages' ? config.totalRows : config?.mode === 'cursor' ? this.data().length : this.table.getPrePaginatedRowModel().rows.length;
-    return `${total} ${config?.mode === 'cursor' ? 'loaded' : 'records'}`;
+    return `${this.localeService.number(total)} ${this.localeService.t(config?.mode === 'cursor' ? 'loaded' : 'records')}`;
   });
   /** External search, including when searchable=false. Uses the same filtering and request path. */
   readonly searchTerm = input('');
@@ -504,21 +535,22 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   readonly pageSummary = computed(() => {
     const config = this.pagination();
     const { pageIndex, pageSize } = this.pageState();
-    if (config?.mode === 'cursor') return `Page ${pageIndex + 1} · ${this.data().length} records`;
+    if (config?.mode === 'cursor') return this.localeService.t('Page {page} · {count} records',{page:this.localeService.number(pageIndex+1),count:this.localeService.number(this.data().length)});
     const total = config?.mode === 'pages' ? config.totalRows : this.table.getPrePaginatedRowModel().rows.length;
     const start = total ? pageIndex * pageSize + 1 : 0;
     const end = Math.min(total, (pageIndex + 1) * pageSize);
-    return `${start}–${end} of ${total} records`;
+    return this.localeService.t('{start}–{end} of {total} records',{start:this.localeService.number(start),end:this.localeService.number(end),total:this.localeService.number(total)});
   });
 
   constructor() {
     effect(() => { const term = this.searchTerm(); untracked(() => this.setSearch(term)); });
     effect(() => {
       this.columns();
+      const hidden=this.hiddenColumns();
       const width = this.tableWidth();
       const visible = Object.fromEntries(untracked(() => this.table.getAllLeafColumns()).map(column => {
         const from = this.columnMeta(column).visibleFrom ?? 'xs';
-        return [column.id, width >= tableColumnMinWidth[from]];
+        return [column.id, !hidden.includes(column.id) && width >= tableColumnMinWidth[from]];
       }));
       untracked(() => this.columnVisibility.set(visible));
     });
@@ -556,7 +588,8 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   columnMeta(column: Column<typeof goodTableFeatures, TData, unknown>): GoodTableColumnMeta {
     return column.columnDef.meta ?? {};
   }
-  cardFieldCount(row: Row<typeof goodTableFeatures, TData>): number { return Math.max(1, row.getVisibleCells().filter(cell => !this.columnMeta(cell.column).mobileHidden && this.columnMeta(cell.column).mobileRole !== 'leading').length); }
+  cardCellVisible(column:Column<typeof goodTableFeatures,TData,unknown>,value:unknown):boolean{const meta=this.columnMeta(column);return !meta.mobileHidden && !(meta.mobileHideEmpty && goodTableValueEmpty(value));}
+  cardFieldCount(row: Row<typeof goodTableFeatures, TData>): number { return Math.max(1, row.getVisibleCells().filter(cell => this.cardCellVisible(cell.column,cell.getValue()) && this.columnMeta(cell.column).mobileRole !== 'leading').length); }
   cardLabel(column: Column<typeof goodTableFeatures, TData, unknown>): string {
     return this.columnMeta(column).mobileLabel ?? (typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id);
   }
@@ -566,7 +599,7 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
   }
   sortLabel(column: Column<typeof goodTableFeatures, TData, unknown>): string {
     const title = typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id;
-    return `Sort ${title}${column.getIsSorted() === 'asc' ? ' descending' : ' ascending'}`;
+    return this.localeService.t(column.getIsSorted()==='asc'?'Sort {column} descending':'Sort {column} ascending',{column:this.localeService.t(title)});
   }
   moveColumnLabel(id: string): string {
     const columns = this.table.getVisibleLeafColumns();
@@ -718,3 +751,6 @@ export class GoodTableComponent<TData extends RowData> implements AfterViewInit 
     });
   }
 }
+
+/** Preferred explicit name for advanced consumers. The legacy good-table selector uses this exact implementation. */
+export {GoodTableComponent as GoodAdvancedTableComponent};

@@ -1,16 +1,16 @@
 <div class="good-world-map-header">
-  <strong>{{ title() }}</strong>
-  <div class="good-world-map-controls" aria-label="Map controls">
-    <good-button variant="ghost" size="small" [iconOnly]="true" [icon]="zoomOutIcon" ariaLabel="Zoom out" (click)="zoom(1 / 1.5)" />
-    <good-button variant="ghost" size="small" [iconOnly]="true" [icon]="resetIcon" ariaLabel="Show whole world" (click)="resetFromUser()" />
-    <good-button variant="ghost" size="small" [iconOnly]="true" [icon]="zoomInIcon" ariaLabel="Zoom in" (click)="zoom(1.5)" />
+  <strong>{{(title()) | goodT}}</strong>
+  <div class="good-world-map-controls" [aria-label]="'Map controls' | goodT">
+    <good-button variant="ghost" size="small" [iconOnly]="true" [icon]="zoomOutIcon" [ariaLabel]="'Zoom out' | goodT" (click)="zoom(1 / 1.5)" />
+    <good-button variant="ghost" size="small" [iconOnly]="true" [icon]="resetIcon" [ariaLabel]="'Show whole world' | goodT" (click)="resetFromUser()" />
+    <good-button variant="ghost" size="small" [iconOnly]="true" [icon]="zoomInIcon" [ariaLabel]="'Zoom in' | goodT" (click)="zoom(1.5)" />
   </div>
 </div>
 <div class="good-world-map-config" aria-hidden="true"><ng-content /></div>
 @if (error()) { <p class="good-world-map-error" role="alert">{{ error() }}</p> }
 @if (overlayErrors()) { <p class="good-world-map-error" role="alert">{{ overlayErrors() }}</p> }
 @if (scaleError()) { <p class="good-world-map-error" role="alert">{{ scaleError() }}</p> }
-<svg #mapCanvas class="good-world-map-canvas" viewBox="0 0 960 500" role="img" [attr.aria-label]="title() + '. Drag to move; scroll or pinch to zoom.'"
+<svg #mapCanvas class="good-world-map-canvas" viewBox="0 0 960 500" role="img" [attr.aria-label]="(title() + '. Drag to move; scroll or pinch to zoom.') | goodT"
   (wheel)="onWheel($event)" (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
   (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)">
   <rect class="good-world-map-water" x="0" y="0" width="960" height="500" />

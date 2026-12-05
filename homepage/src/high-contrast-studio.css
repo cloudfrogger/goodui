@@ -1,0 +1,33 @@
+/* Studio adapters; reusable GoodUI behavior lives in the GoodUI package. */
+:root[data-good-contrast='high'] :is(.muted,.page-heading p,.setting-row small,.panel-heading p,.about-list dt,.family-card p,.good-theme-choice p,.good-message-list-copy p,.good-message-list-copy time){color:var(--studio-muted)!important;opacity:1!important}
+:root[data-good-contrast='high'] :is(.panel,.family-card,.metric-card,.table-search,.catalog-search,.workspace-switch,.detail-toolbar){border-color:var(--studio-border)!important}
+:root[data-good-contrast='high'] :is(.icon-btn,.account-btn,.main-nav a,.category-nav a){min-width:2.75rem;min-height:2.75rem}
+:root[data-good-contrast='high'] .theme-selector{min-width:0}
+:root[data-good-contrast='high'] .theme-selector>good-select{width:12rem}
+:root[data-good-contrast='high'] .topbar{height:auto;min-height:3.75rem;gap:.5rem;flex-wrap:wrap;padding-block:.3rem}
+:root[data-good-contrast='high'] .setting-row{gap:1rem;align-items:flex-start}
+:root[data-good-contrast='high'] .setting-row>div{min-width:0}
+:root[data-good-contrast='high'] :is(.good-message-tag,.status-pill,.tiny-tag){background:var(--studio-surface)!important;color:var(--studio-text)!important;border:1px solid var(--studio-border)}
+:root[data-good-contrast='high'] .sidebar-scroll{scroll-padding-block:1rem}
+:root[data-good-contrast='high'] :is(.brand,.workspace-switch,.sidebar-footer){height:auto;min-height:3.75rem}
+@media(max-width:760px){
+ :root[data-good-contrast='high'] .topbar{padding-inline:.5rem;flex-wrap:nowrap;min-height:3.5rem}
+ :root[data-good-contrast='high'] .topbar-breadcrumb,:root[data-good-contrast='high'] .topbar .account-btn,:root[data-good-contrast='high'] .topbar .palette-toggle{display:none}
+ :root[data-good-contrast='high'] .topbar-left{flex:0 0 auto}
+ :root[data-good-contrast='high'] .topbar-actions{flex:1;min-width:0;justify-content:flex-end;gap:.25rem}
+ :root[data-good-contrast='high'] .theme-selector{flex:1;max-width:16rem}
+ :root[data-good-contrast='high'] .theme-selector>good-select{width:100%}
+ :root[data-good-contrast='high'] .app-main.is-client{padding-bottom:var(--studio-mobile-nav-height,56px)}
+ :root[data-good-contrast='high'] .page{padding-bottom:5rem}
+}
+
+:root[data-good-contrast='high'] .skip-link{background:var(--good-color-text)!important;color:var(--good-color-surface)!important}
+:root[data-good-contrast='high'] .desktop-focus{display:none}
+:root[data-good-contrast='high'] .skip-link{position:fixed;left:1rem;top:1rem;transform:translateY(calc(-100% - 2rem));max-width:calc(100vw - 2rem);z-index:10000}
+:root[data-good-contrast='high'] .skip-link:focus{top:1rem;transform:translateY(0)}
+:root[data-good-contrast='high'] :is(.icon-btn,.account-btn){min-width:44px!important;min-height:44px!important}
+@media(max-width:760px){
+ :root[data-good-contrast='high'] .app-main.is-client{padding-bottom:var(--studio-mobile-nav-height,56px)}
+ :root[data-good-contrast='high'] .page{padding-bottom:7rem}
+ :root[data-good-contrast='high'] .theme-selector .good-select-trigger-text{overflow-wrap:normal}
+}

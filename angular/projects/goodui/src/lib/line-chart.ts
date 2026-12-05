@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, signal, viewChild } from '@angular/core';
 import { LucideChartLine, LucideTable2 } from '@lucide/angular';
 import { GoodButtonComponent } from './button';
@@ -47,7 +48,7 @@ interface RenderedLine extends GoodResolvedChartLine { colorValue: string; path:
 
 @Component({
   selector: 'good-line-chart', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
   host: { class: 'good-line-chart' },
   templateUrl: './line-chart.html',
 })

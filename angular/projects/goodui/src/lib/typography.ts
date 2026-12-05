@@ -1,5 +1,6 @@
+import { GoodTranslatePipe } from './locale';
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Directive, booleanAttribute, contentChild, effect, input, signal, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, booleanAttribute, contentChild, contentChildren, viewChild, TemplateRef, effect, input, signal, computed } from '@angular/core';
 import { GoodInputComponent } from './input';
 import { GoodCheckboxComponent } from './checkbox';
 import { GoodRadioGroupComponent } from './radio-group';
@@ -100,15 +101,17 @@ export class GoodSectionComponent {
 })
 export class GoodProseComponent {}
 
-/** A semantic label/value list for summaries, metadata, and price breakdowns. */
-@Component({
-  selector: 'good-detail-list', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'good-detail-list', '[attr.data-layout]': 'layout()', '[attr.data-columns]': 'columns()' },
-  template: `<dl><ng-content /></dl>`,
-})
+/** Declarative detail metadata. The parent renders the actual dt/dd in a native dl. */
+@Component({selector:'good-detail-item',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,
+ host:{class:'good-detail-item'},template:`<ng-template #valueContent><ng-content /></ng-template>`})
+export class GoodDetailItemComponent {readonly label=input.required<string>();readonly value=input<string|number|null>(null);readonly valueContent=viewChild<TemplateRef<unknown>>('valueContent');}
+
+/** Existing projected native rows remain supported; new applications use GoodDetailItem. */
+@Component({selector:'good-detail-list',standalone:true,imports:[NgTemplateOutlet,GoodTranslatePipe],changeDetection:ChangeDetectionStrategy.OnPush,
+ host:{class:'good-detail-list','[attr.data-layout]':'layout()','[attr.data-columns]':'columns()'},
+ template:`<ng-content select="good-detail-item" /><dl>@for(item of items();track item){<div class="good-detail-row"><dt>{{item.label() | goodT}}</dt><dd>@if(item.value()!==null){ {{item.value()}} }@else if(item.valueContent();as content){<ng-container [ngTemplateOutlet]="content" />}</dd></div>}<ng-content /></dl>`})
 export class GoodDetailListComponent {
-  readonly layout = input<'rows' | 'grid'>('rows');
-  readonly columns = input<2 | 3>(3);
+ readonly layout=input<'rows'|'grid'>('rows');readonly columns=input<2|3>(3);readonly items=contentChildren(GoodDetailItemComponent);
 }
 
 /** Place a native dt and dd inside this row to preserve description-list semantics. */
@@ -179,7 +182,7 @@ export class GoodSeparatorComponent {
 
 @Component({
   selector: 'good-inline-image', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodImagePreviewComponent],
+  imports: [GoodTranslatePipe,GoodImagePreviewComponent],
   host: { class: 'good-inline-image', '[attr.data-align]': 'align()', '[attr.data-full-width]': 'fullWidth()' },
   template: `<figure>
     @if (previewable()) {
@@ -187,7 +190,7 @@ export class GoodSeparatorComponent {
         <img [src]="src()" alt="" [attr.loading]="loading()" decoding="async" />
       </button>
     } @else { <img [src]="src()" [alt]="alt()" [attr.loading]="loading()" decoding="async" /> }
-    @if (caption()) { <figcaption>{{ caption() }}</figcaption> }
+    @if (caption()) { <figcaption>{{(caption()) | goodT}}</figcaption> }
   </figure>
   @if (previewable()) { <good-image-preview [(open)]="previewOpen" [src]="src()" [alt]="alt()" [caption]="caption()" /> }`,
 })
@@ -204,14 +207,14 @@ export class GoodInlineImageComponent {
 
 @Component({
   selector: 'good-field-label', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet],
+  imports: [GoodTranslatePipe,NgTemplateOutlet],
   host: { class: 'good-field-label' },
   template: `@if (forId()) {
     <label [attr.for]="forId()"><ng-container [ngTemplateOutlet]="content" /></label>
   } @else {
     <span class="good-field-label-text"><ng-container [ngTemplateOutlet]="content" /></span>
   }
-  <ng-template #content><ng-content />@if (isRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only"> required</span> }</ng-template>`,
+  <ng-template #content><ng-content />@if (isRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only">  {{'required' | goodT}}</span> }</ng-template>`,
 })
 export class GoodFieldLabelComponent {
   readonly forId = input('');

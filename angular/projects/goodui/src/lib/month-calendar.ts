@@ -1,3 +1,4 @@
+import { GoodTranslatePipe, GoodLocaleService } from './locale';
 import {
   ChangeDetectionStrategy, Component, ElementRef, LOCALE_ID, computed, inject,
   input, model, output, signal, viewChild,
@@ -55,7 +56,7 @@ const parseMonth = (value: string): Date | null => {
   return year >= 1 && year <= 9999 && month >= 1 && month <= 12 ? makeDate(year, month - 1) : null;
 };
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-month-calendar',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -69,13 +70,13 @@ const parseMonth = (value: string): Date | null => {
   template: `
     <div class="good-month-calendar-frame">
       <div class="good-month-calendar-toolbar">
-        <button type="button" class="good-month-calendar-nav" aria-label="Previous month"
+        <button type="button" class="good-month-calendar-nav" [aria-label]="'Previous month' | goodT"
           [disabled]="disabled() || !canNavigate(-1)" (click)="navigate(-1)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         </button>
-        <button #yearTrigger type="button" class="good-month-calendar-year" aria-label="Choose year"
+        <button #yearTrigger type="button" class="good-month-calendar-year" [aria-label]="'Choose year' | goodT"
           [disabled]="disabled()" [attr.aria-haspopup]="'dialog'" (click)="openYearPicker()">{{ anchor().getFullYear() }}</button>
-        <button type="button" class="good-month-calendar-nav" aria-label="Next month"
+        <button type="button" class="good-month-calendar-nav" [aria-label]="'Next month' | goodT"
           [disabled]="disabled() || !canNavigate(1)" (click)="navigate(1)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </button>
@@ -105,10 +106,10 @@ const parseMonth = (value: string): Date | null => {
       </div>
     </div>
 
-    <dialog #yearDialog class="good-month-calendar-year-dialog" aria-label="Choose year" (close)="onYearDialogClose()"
+    <dialog #yearDialog class="good-month-calendar-year-dialog" [aria-label]="'Choose year' | goodT" (close)="onYearDialogClose()"
       (click)="onYearDialogClick($event)">
       <div class="good-month-calendar-year-content">
-        <h2>Choose year</h2>
+        <h2>{{'Choose year' | goodT}}</h2>
         <div class="good-month-calendar-year-options">
           @for (year of yearOptions(); track year) {
             <button type="button" [attr.aria-current]="year === anchor().getFullYear() ? 'date' : null"
@@ -116,19 +117,20 @@ const parseMonth = (value: string): Date | null => {
           }
         </div>
         <form (submit)="submitYear($event)">
-          <label for="{{ yearInputId }}">Enter a year</label>
+          <label for="{{ yearInputId }}">{{'Enter a year' | goodT}}</label>
           <div class="good-month-calendar-year-entry">
             <input #yearInput [id]="yearInputId" type="number" min="1" max="9999" step="1" inputmode="numeric"
               [value]="anchor().getFullYear()" />
-            <button type="submit">Go</button>
+            <button type="submit">{{'Go' | goodT}}</button>
           </div>
         </form>
-        <button type="button" class="good-month-calendar-year-cancel" (click)="closeYearPicker()">Cancel</button>
+        <button type="button" class="good-month-calendar-year-cancel" (click)="closeYearPicker()">{{'Cancel' | goodT}}</button>
       </div>
     </dialog>
   `,
 })
 export class GoodMonthCalendarComponent {
+  private readonly localeService=inject(GoodLocaleService);
   private static nextId = 0;
   readonly yearInputId = `good-month-calendar-year-${++GoodMonthCalendarComponent.nextId}`;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -150,7 +152,7 @@ export class GoodMonthCalendarComponent {
   readonly monthChanged = output<string>();
   readonly yearPickerOpen = signal(false);
 
-  readonly effectiveLocale = computed(() => this.locale() || (this.angularLocale !== 'en-US' ? this.angularLocale : (typeof navigator !== 'undefined' ? navigator.language : 'en-US')));
+  readonly effectiveLocale = computed(() => this.locale() || this.localeService.locale());
   readonly anchor = computed(() => parseMonth(this.month()) ?? makeDate(new Date().getFullYear(), new Date().getMonth()));
   readonly visibleCount = computed(() => Math.max(1, Math.min(12, Math.trunc(this.months()) || 1)));
   readonly weekStart = computed(() => ((this.weekStartsOn() % 7) + 7) % 7);

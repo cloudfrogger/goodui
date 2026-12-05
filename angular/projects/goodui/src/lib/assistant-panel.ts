@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, contentChild, effect, inject, input, model } from '@angular/core';
 import { LucideChevronUp, LucidePanelRight, LucideX } from '@lucide/angular';
@@ -50,7 +51,7 @@ let nextAssistantPanelId = 0;
 @Component({
   selector: 'good-assistant-panel',
   standalone: true,
-  imports: [GoodButtonComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'good-assistant-panel',
@@ -63,13 +64,13 @@ let nextAssistantPanelId = 0;
     <ng-content select="good-assistant-main" />
     <div class="good-assistant-backdrop" (click)="close()" aria-hidden="true"></div>
     <good-button class="good-assistant-launcher" variant="outline" [icon]="panelIcon"
-      [iconOnly]="true" [ariaLabel]="'Open ' + label()" (click)="openPanel()" />
-    <aside class="good-assistant-surface" [id]="panelId" [attr.aria-label]="label()"
+      [iconOnly]="true" [ariaLabel]="('Open ' + label()) | goodT" (click)="openPanel()" />
+    <aside class="good-assistant-surface" [id]="panelId" [attr.aria-label]="(label()) | goodT"
       [attr.role]="isMobile() && open() ? 'dialog' : 'complementary'"
       [attr.aria-modal]="isMobile() && open() ? 'true' : null"
       (keydown)="onKeydown($event)">
       <good-button class="good-assistant-close" variant="ghost" size="small" [icon]="closeIcon"
-        [iconOnly]="true" [ariaLabel]="'Close ' + label()" (click)="close()" />
+        [iconOnly]="true" [ariaLabel]="('Close ' + label()) | goodT" (click)="close()" />
       <ng-content select="good-assistant-header" />
       <ng-content select="good-assistant-body" />
       <ng-content select="good-assistant-footer" />
@@ -77,7 +78,7 @@ let nextAssistantPanelId = 0;
     <div class="good-assistant-dock">
       <ng-content select="good-assistant-mobile" />
       <good-button variant="ghost" size="small" [icon]="expandIcon" [iconOnly]="true"
-        [ariaLabel]="'Expand ' + label()" (click)="openPanel()" />
+        [ariaLabel]="('Expand ' + label()) | goodT" (click)="openPanel()" />
     </div>
   `,
 })

@@ -1,213 +1,172 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/goodui-logo-dark.svg">
-    <img src="assets/brand/goodui-logo-light.svg" alt="GoodUI" width="340">
-  </picture>
+# GoodUI Angular Library und Homepage
 
-  <p><strong>An Angular UI toolkit for consistent SaaS applications.</strong></p>
+GoodUI ist eine wiederverwendbare Angular-21.2-Library. Die aktuelle Studio-Oberfläche mit allen Beispielen liegt separat unter `homepage/` und verwendet das gebaute Paket `@cloudfrogger/goodui`. Alle 184 Selektoren, 75 Komponentenfamilien und acht Anwendungsbeispiele bleiben erhalten.
 
-  <p>
-    <a href="https://drone.cloudfrogger.com/cloudfrogger/goodui"><img src="https://drone.cloudfrogger.com/api/badges/cloudfrogger/goodui/status.svg" alt="Build status"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  </p>
-</div>
+## Lokal starten
 
-GoodUI pairs a reusable Penpot component library with standalone Angular components. Its layout and controls own their spacing and composition, so application screens stay consistent with little custom layout work. The package uses Tailwind CSS 4 and includes a working [homepage and component gallery](homepage/).
+Node.js 22.12+ oder 24 verwenden. Beim ersten Start installiert `setup` beide Projekte anhand ihrer Lockfiles und baut die Library:
 
-## How to use
-
-GoodUI currently ships from this repository as a locally built package. It targets Angular **21.2** and uses Angular Router. You do not need to install Tailwind in your app just to use the compiled GoodUI styles. The single global CSS import loads GoodUI's theme and shell rules; the library does not apply Tailwind's global Preflight reset to your app.
-
-1. Clone and build the library next to your Angular project:
-
-   ```bash
-   git clone https://github.com/cloudfrogger/goodui.git
-   cd goodui
-   npm --prefix angular ci --legacy-peer-deps
-   npm run build:lib
-   ```
-
-2. Install the built package in your Angular project (adjust the relative path):
-
-   ```bash
-   cd ../my-angular-app
-   npm install ../goodui/angular/dist/goodui
-   ```
-
-3. Import its stylesheet in your application's global `src/styles.css`:
-
-   ```css
-   @import "@cloudfrogger/goodui/styles.css";
-   ```
-
-4. Register GoodUI services in your root `app.config.ts` alongside Angular Router:
-
-   ```ts
-   import { ApplicationConfig } from '@angular/core';
-   import { provideRouter } from '@angular/router';
-   import { provideGoodUI, GoodHeading1Component } from '@cloudfrogger/goodui';
-   import { routes } from './app.routes';
-
-   export const appConfig: ApplicationConfig = {
-     providers: [provideRouter(routes), provideGoodUI()],
-   };
-   ```
-
-5. Wrap your routes in the shell. GoodUI positions the sidebar, topbar, mobile drawer, and page area; you supply navigation and page content:
-
-   ```ts
-   import { Component } from '@angular/core';
-   import { RouterOutlet } from '@angular/router';
-   import {
-     GoodAppShellComponent, GoodAppHeaderComponent, GoodSidebarComponent,
-     GoodSidebarMenuContainerComponent, GoodSidebarItemComponent,
-     GoodHeaderMenuComponent, GoodHeaderMenuItemComponent,
-     GoodHeaderActionsComponent, GoodHeaderThemeToggleComponent,
-   } from '@cloudfrogger/goodui';
-
-   @Component({
-     selector: 'app-root', standalone: true,
-     imports: [RouterOutlet, GoodAppShellComponent, GoodAppHeaderComponent,
-       GoodSidebarComponent, GoodSidebarMenuContainerComponent, GoodSidebarItemComponent,
-       GoodHeaderMenuComponent, GoodHeaderMenuItemComponent,
-       GoodHeaderActionsComponent, GoodHeaderThemeToggleComponent],
-     template: `
-   <good-app-shell
-     brand="Example App">
-     <good-sidebar>
-       <good-sidebar-menu-container heading="WORKSPACE">
-         <good-sidebar-item label="Overview" icon="dashboard" route="/overview" />
-       </good-sidebar-menu-container>
-     </good-sidebar>
-     <good-app-header>
-       <good-header-menu mobileMode="popup">
-         <good-header-menu-item label="Overview" route="/overview" />
-       </good-header-menu>
-       <good-header-actions><good-header-themetoggle /></good-header-actions>
-     </good-app-header>
-     <router-outlet />
-   </good-app-shell>
-     `,
-   })
-   export class App {}
-   ```
-
-   Each routed page can compose its heading with `<good-main-view><good-heading-1>Home</good-heading-1>...</good-main-view>` for consistent page spacing. See the [working homepage](homepage/src/app/app.ts) and [AppShell guide](guides/layout/app-shell.md) for topbar items, user data, and nested menus.
-
-   Add actions with `<good-button variant="default">Save</good-button>`. GoodUI includes Lucide Angular as a dependency and re-exports its icon classes, so `<good-button [icon]="plusIcon">Add</good-button>` needs only `LucidePlus` imported from `@cloudfrogger/goodui`. See the [Button guide](guides/components/button.md) and the homepage's `/components/buttons` page for all variants and sizes.
-
-   Show status with `<good-badge label="Active" color="success" />`. Badges also support outlines, light fills, optional icons, and a removable action. See the [Badge guide](guides/components/badge.md) and `/components/badges` on the homepage.
-
-   For on/off settings, use `<good-switch label="Email notifications" [showLabel]="true" [(checked)]="emailEnabled" />`. It also works with Angular forms. See the [Switch guide](guides/components/switch.md) and the homepage's `/components/switches` page.
-
-   For selection, use `<good-checkbox label="Include archived projects" [showLabel]="true" [formControl]="includeArchived" />`. It supports checked, unchecked, and indeterminate values plus a monochrome appearance. See the [Checkbox guide](guides/components/checkbox.md) and `/components/checkboxes` on the homepage.
-
-   For one choice from several, use `<good-radio-group label="Plan" [options]="plans" [formControl]="plan" />`. It supports brand and mono appearances, three sizes, and disabled groups. See the [Radio group guide](guides/components/radio-group.md) and `/components/radio-groups` on the homepage.
-
-   For a score, use `<good-rating label="Satisfaction" [formControl]="rating" />`. Add `[readonly]="true"` to display a score, choose `icon="heart"` for red hearts, or pass `[customIcon]` and `selectedColor` for your own symbol and color. See the [Rating guide](guides/components/rating.md) and `/components/ratings` on the homepage.
-
-   For records, use `<good-table [data]="rows()" [columns]="columns" />`. Add search, opt-in sortable columns, GoodUI controls in cells, or client, page, and cursor pagination as needed. See the [Table guide](guides/components/table.md) and `/components/tables` on the homepage.
-
-   For choices, use `<good-select label="Plan" [options]="plans" [(value)]="plan" />`. Add search, multiple removable selections, or a maximum count when needed. Use `<good-select-country [(value)]="country" />` for localized country names and flags. See the [Select guide](guides/components/select.md) and `/components/selects` on the homepage.
-
-   For telephone numbers, use `<good-input-phone country="DE" [(value)]="phone" />` or omit `country` to start from the browser locale. The value is an international `+` number. See the [Phone input guide](guides/components/input-phone.md) and `/components/phone-inputs`.
-
-   For text and file fields, use `<good-input label="Project name" [showLabel]="true" />` or `<good-input label="Attachment" type="file" />`. See the [Input guide](guides/components/input.md) and the homepage's `/components/inputs` page.
-
-   For localized dates, ranges, multiple days, months, years, or time, use `<good-date-input label="Appointment" [formControl]="appointment" />`. See the [Date input guide](guides/components/date-input.md) and `/components/date-inputs` on the homepage.
-
-   For structured actions, use `<good-dropdown [items]="actions"><span goodDropdownTrigger>Actions</span></good-dropdown>`. It uses GoodUI Button styling and owns the popup layout, placement, and keyboard behavior. See the [Dropdown guide](guides/components/dropdown.md) and `/components/dropdowns` on the homepage.
-
-   For page hierarchy, use `<good-breadcrumbs [items]="path" [maxItems]="4" />`. Long paths keep hidden ancestors in an accessible ellipsis menu. See the [Breadcrumbs guide](guides/components/breadcrumbs.md) and `/components/breadcrumbs` on the homepage.
-
-   For source examples, use `<good-code-block [code]="example" language="typescript" [lineNumbers]="true" />`. Add `[collapsible]="true"` for a faded preview or `[inline]="true"` for code inside a sentence. See the [Code block guide](guides/components/code-block.md) and `/components/code-blocks` on the homepage.
-
-   Your app owns its branding. To use a logo, place its images in your app's `public/` directory and set `brandLogoSrc` and optional `brandLogoDarkSrc` on `<good-app-shell>`. Set `brand` to the accessible name. To set a favicon, place your icon in `public/` and reference it from your app's `src/index.html`; GoodUI never changes the document favicon. See the [AppShell guide](guides/layout/app-shell.md).
-
-## Homepage and component gallery
-
-![GoodUI homepage showing the Getting Started introduction and component navigation](assets/homepage.png)
-
-The screenshot shows the `homepage` application at 1440 × 620 px in light mode. Run it to explore the guides, component gallery, responsive navigation, and dark mode. The **Examples** menu begins with a [user registration form](homepage/src/app/examples/user-registration/user-registration-form.ts) composed entirely from GoodUI components; its editable Angular classes and templates are separate files, and the page displays their source.
-
-The [Drone deployment guide](guides/deployment/drone.md) covers the Docker-only homepage build, private registry secrets, the Nginx image, and Cloudflare origin headers.
-
-## What is inside
-
-| Package | Responsibility |
-| --- | --- |
-| `good-app-shell` | Responsive shell, sidebar and topbar placement, mobile drawer |
-| Sidebar components | Sections, headings, items, and recursive submenus |
-| Topbar components | Optional brand icon, menu groups, nested dropdowns |
-| Main menu components | Search, notifications, settings, and avatar actions |
-| `good-main-view` | Page heading, description, actions, and content spacing |
-| Typography components | Reusable headings, prose, citations, separators, images, and form text with token-based spacing |
-| `good-subnav` | Single-row page navigation with mobile horizontal scroll and child menus |
-| `good-button` | Five visual variants, three sizes, optional Lucide icon, and accessible icon-only actions |
-| `good-badge` | Seven semantic colors, three treatments, two shapes, three sizes, optional icon, and removable action |
-| `good-switch` | Accessible on/off control with three sizes, forms support, brand or mono appearance, and theme-aware error styling |
-| `good-checkbox` | Native three-state checkbox with three sizes, forms support, and brand or mono appearance |
-| `good-radio-group` | Native exclusive selection with three sizes, forms support, and brand or mono appearance |
-| `good-rating` | Whole-number score with native radio selection, read-only display, three sizes, and Lucide symbols |
-| `good-table` | TanStack Table columns with optional search, sorting, rich Angular cells, and client, page, or cursor pagination |
-| `good-select`, `good-select-country` | Single or multiple selection, search, rich options, and country flags |
-| `good-input` | Text and native file controls with optional icons or fixed group text |
-| `good-pin-input` | Configurable code slots with character filtering, masking, three sizes, and brand or mono appearance |
-| `good-alert` | Theme-aware messages with semantic tones, actions, links, and dismissal |
-| `GoodNotificationCenter` | Toast, top-entry, and inbox delivery with timed or acknowledged messages |
-| `good-date-input` | Localized date, range, multiple, month, year, and optional time selection |
-| `good-dropdown` | Button-based popup with optional sections, scrolling, placement, and submenus |
-| `good-breadcrumbs` | Hierarchical path with optional home icon, custom separator, overflow menu, and card frame |
-| `good-card` | Bordered content with optional title bar, actions, image, and footer |
-| `good-link` | Token-colored navigation with optional persistent or hover underline |
-| `good-code-block` | Highlighted source with optional line numbers, copy, expansion, and inline mode |
-| `good-action-group` | Spaced horizontal, vertical, or responsive groups of actions |
-| `good-modal`, `good-modal-header`, `good-modal-footer` | Focused dialogs with optional body scrolling, responsive presentation, and nested flows |
-| `good-action-menu` | Compact icon trigger and keyboard-accessible action menu |
-| `GoodThemeService` | Light/dark appearance with semantic CSS variables |
-
-The components own their layout. Your app can provide data through `GoodAppShellComponent` inputs or compose the exported container and item components directly when needed.
-
-## Run the homepage
-
-Requires Node.js 20.19 or newer. From the repository root:
-
-```bash
+```sh
 npm run setup
-npm run start:homepage
+npm start
 ```
 
-Open `http://localhost:4200/`. After changing library source, run `npm run build:lib` again. The homepage links to the built package at `angular/dist/goodui`. The [Markdown guides](guides/README.md) remain available in the repository.
+Die Homepage läuft unter http://localhost:4200. Die Bibliothek wird vor dem Start gebaut. Bei Änderungen an der Bibliothek `npm run build:lib` erneut ausführen; bei einer neuen öffentlichen API gegebenenfalls den Homepage-Devserver neu starten. Änderungen an Homepage-Dateien lädt Angular automatisch nach.
 
-## Project map
+```sh
+npm run build:lib       # Angular-Paket: angular/dist/goodui/
+npm run build:homepage  # Library + Produktionsbuild: homepage/dist/
+npm run build          # identisch mit build:homepage
+npm run pack:lib        # installierbares .tgz, keine Veröffentlichung
+npm run check:boundaries
+npm run check:package   # gebautes Paket in getrenntem Angular-Consumer prüfen
+```
 
-- [Design contract](design.md) — measurements, component ownership, tokens, and Penpot IDs.
-- [Button variant registry](design/button-variants.json) — one-to-one Penpot IDs and Angular inputs for all 45 combinations.
-- [Input variant registry](design/input-variants.json) — Penpot IDs for 21 Input states, 24 addon options, and two compositions.
-- [Phone input variant registry](design/input-phone-variants.json) — Penpot IDs for 12 phone fields and three linked country selector sizes.
-- [Date input variant registry](design/date-input-variants.json) — Penpot IDs for 30 field variants and linked calendar, day, and icon parts.
-- [Dropdown variant registry](design/dropdown-variants.json) — Penpot IDs for 16 dropdown states, four panels, twelve items, and the submenu composition.
-- [Breadcrumb variant registry](design/breadcrumbs-variants.json) — Penpot IDs for all 16 path, icon, separator, and card combinations.
-- [Badge variant registry](design/badge-variants.json) — Penpot IDs for all 126 color, treatment, shape, and size combinations.
-- [Checkbox variant registry](design/checkbox-variants.json) — Penpot IDs for all 36 appearance, state, size, and disabled combinations.
-- [Radio group variant registry](design/radio-group-variants.json) — Penpot IDs for all 24 appearance, size, selection, and disabled combinations.
-- [Rating variant registry](design/rating-variants.json) — Penpot IDs for 36 symbol, size, score, and disabled combinations.
-- [Table variant registry](design/table-variants.json) — Penpot IDs for the four table styles and populated or empty states.
-- [Select variant registry](design/select-variants.json) — Penpot IDs for Select, Country Select, option, and panel presentations.
-- [Card variant registry](design/card-variants.json) — Penpot IDs for Card, Header, and Footer combinations.
-- [Link variant registry](design/link-variants.json) — Penpot IDs for appearance, underline, decoration, and disabled combinations.
-- [Code block variant registry](design/code-block-variants.json) — Penpot IDs for block, numbered, collapsed, and inline presentations.
-- [Modal variant registry](design/modal-variants.json) — Penpot IDs for presentation, size, Footer, Header, and action compositions.
-- [Action group variant registry](design/action-group-variants.json) — Penpot IDs for orientation and spacing.
-- [Typography registry](design/typography-components.json) — Penpot IDs, variants, compositions, and Angular selectors.
-- [Token workflow](design-tokens/README.md) — Penpot export, CSS generation, and theme mapping.
-- [Markdown guides](guides/README.md) — integration, layout, components, and Penpot mapping.
-- [Angular library](angular/projects/goodui/) — source for `@cloudfrogger/goodui`.
-- [Homepage](homepage/) — an Angular website consuming the built package.
-- [Contributor instructions](AGENTS.md) — design and implementation workflow.
+Nach `setup` funktioniert auch `npm --prefix homepage start`. Die Homepage ist ein eigenes Angular-Projekt mit eigenem `package.json` und Lockfile. Ihre lokale Paketabhängigkeit zeigt auf `file:../angular/dist/goodui`; es gibt keinen TypeScript-Alias auf Library-Quellen.
 
-GoodUI is under active development. The package has not been published to npm; install the built package from this repository as shown above.
+## Library in einer anderen Anwendung verwenden
 
-## License
+Das mit `npm run pack:lib` erzeugte Archiv installieren und das fertige CSS einmal global einbinden:
 
-GoodUI is released under the [MIT License](LICENSE). Copyright © 2026 Cloudfrogger, Inc.
+```sh
+npm install /pfad/zur/cloudfrogger-goodui-0.0.103-next.0.tgz
+```
+
+```css
+@import "@cloudfrogger/goodui/styles.css";
+```
+
+Standalone-Komponenten und `provideGoodUI()` werden aus `@cloudfrogger/goodui` importiert. Das Paket enthält Angular Partial Compilation, Typdefinitionen, alle Komponentenstyles, die aktuelle kompakte Darstellung und Themes sowie den passenden PDF-Worker. Consumer benötigen weder Tailwind noch Homepage-Dateien. Die reine Token-Datei ist separat unter `@cloudfrogger/goodui/tokens.css` exportiert. Einstieg und Beispiel: [Library-README](angular/projects/goodui/README.md).
+
+Die lokale Version `0.0.103-next.0` kennzeichnet die Paketierung des aktuellen Codes. Sie wurde nicht auf npm veröffentlicht. SSR/Hydration und eine vollständige Accessibility-Konformität sind nicht nachgewiesen.
+
+## Aufbau
+
+- `angular/projects/goodui/src/lib/`: wiederverwendbare Controls, Layout, Interaktion und Datenverträge.
+- `angular/projects/goodui/src/public-api.ts`: öffentliche Paket-API.
+- `angular/projects/goodui/src/*.css`: Framework-CSS und gemeinsame Darstellung; `appearance.css` enthält die aus den bisherigen Studio-Themes übernommenen generischen Regeln.
+- `angular/projects/goodui/ng-package.json`: Angular-Paketdistribution mit CSS-, Token-, README- und Lizenzdateien.
+- `homepage/src/app/`: Studio-Shell, Katalog, Live-Dokumentation und Demo-Adapter.
+- `homepage/src/app/examples/`: Komponenten-only-Beispiele; fachliche Daten bleiben hier.
+- `homepage/src/reference/`: bisherige interaktive Referenzseiten.
+- `homepage/src/*theme.css`: verbleibende Studio-/Seitenanpassungen; gemeinsame Komponentenregeln liegen in der Library.
+- `homepage/public/goodui-catalog.json`: öffentlicher Selektorkatalog.
+- `upstream/catalog-index.json`: unveränderte Referenz der 137 Basis-Selektoren; `workspace-extension.json` ergänzt die aktuellen 47 Erweiterungen.
+- `scripts/`: Buildvorbereitung, Komponenten-, Katalog-, Architektur- und Paketprüfungen.
+- `old-ingore-this/`: frühere Projektstruktur als historische Referenz; wird nicht gebaut oder paketiert.
+
+Die Tailwind-Verarbeitung der Homepage ist in `homepage/.postcssrc.json` konfiguriert. CSS-Imports stehen vor `@source`; die Klassensuche ist auf Homepage-Dateien beschränkt. Die Library baut ihr CSS separat, einschließlich ihrer internen Utility-Klassen. Der PDF-Worker und die Beispiel-Quellcodeansichten werden automatisch erzeugt und nicht manuell bearbeitet.
+
+Die Homepage verwendet weiterhin Hash-Routing für statisches Hosting. Bestehende Hosting-Identität und Audience werden nicht geändert.
+
+## Verhalten
+
+Workspace-Projekte lassen sich erstellen, bearbeiten, nach Status filtern, durchsuchen und als CSV exportieren. Projekte, Akzentfarbe, Dichte und Tabellenmodus bleiben lokal im Browser erhalten. Diagrammdaten sind ausdrücklich Beispieldaten. Es ist kein Backend angebunden.
+
+Auf Desktop erscheinen Projekte als sortierbare Tabelle. Auf Mobilgeräten werden dieselben Felder in kompakten zweispaltigen Datensatzblöcken dargestellt. In den Einstellungen lässt sich alternativ die horizontal scrollbar bleibende Tabelle wählen. Navigation und Dialoge sind für kleine Bildschirme angepasst. Alle Komponentenfamilien sind über Katalog und globale Suche erreichbar.
+
+Die neue Oberfläche ist deutsch; die übernommenen technischen Referenzbeispiele bleiben englisch. Die aktuelle GoodUI-Implementierung bildet jetzt die Library; die ursprüngliche Penpot-Bibliothek bleibt unverändert.
+
+## Anwendungsbeispiele und Vollflächen-Layouts
+
+Unter **Beispiele** stehen ein Mailclient, eine Navi-Demo, ein Kalender/Planner, eine dreistufige Registrierung, eine Patientenanlage, eine Patientenakte, ein Konfigurationsformular und ein Chat zur Verfügung. Die konsumierenden Templates verwenden ausschließlich registrierte GoodUI-Komponenten und Angular-Kontrollfluss. Natives Präsentations-Markup sowie eigene CSS-/Tailwind-Klassen sind ausgeschlossen und werden vor jedem Start und Build geprüft. Wiederverwendbare Layout- und Inhaltsbausteine übernehmen die Darstellung. Mail und Planner speichern Demodaten lokal; Navigation und Registrierung verwenden keine externen Dienste.
+
+`WORKSPACE-COMPONENTS.md` dokumentiert die neuen Bausteine und den Layoutvertrag. Die npm-Veröffentlichung und die ursprüngliche Penpot-Bibliothek wurden nicht verändert. Über das Code-Symbol in jedem Beispiel lässt sich der tatsächliche Template- und TypeScript-Code öffnen. Diese Codeansicht wird vor Start/Build automatisch aus den Quelldateien erzeugt.
+
+## Herkunft und Lizenz
+
+GoodUI: https://github.com/cloudfrogger/goodui
+
+Basis: Version 0.0.102, Commit `a045e5176bc9448a1e17b4c254fd9d00b2ef8c05`.
+
+MIT-Lizenz und Copyright: Cloudfrogger, Inc. Siehe `LICENSE-GoodUI`. Weitere mitgelieferte Hinweise unter `homepage/public/` bleiben erhalten.
+
+## Prüfung
+
+Library, Homepage und ein getrennt installierter Archiv-Consumer wurden nach der Strukturumstellung gebaut. Die Homepage wurde mit allen Beispielen bei Desktop, 390 und 320 px sowie Ink/dunkel/RTL geprüft. Prüfdetails und Grenzen stehen in [FRAMEWORK-REVIEW.md](FRAMEWORK-REVIEW.md). Die historischen Drone-/Deployment-Dateien sind nicht Teil dieses lokalen Buildpfads und müssen vor einer Veröffentlichung separat angepasst werden.
+
+
+Der Angular-Produktionsbuild kompiliert alle Komponenten und lazy geladenen Referenzseiten. `npm run check` gleicht alle öffentlichen Selektoren mit dem ursprünglichen Katalog ab und prüft die zugehörigen Routen. Manuell im Browser geprüft: Projektvalidierung, Anlage und Bearbeitung, Projekt- und Komponentensuche, Select-Auswahl, Hell-/Dunkelmodus sowie die Darstellung bei Desktop- und 390-Pixel-Viewportbreite.
+
+## Precision Edition
+
+The shared appearance in `angular/projects/goodui/src/appearance.css` and Studio adapters in `homepage/src/precision-theme.css` uses three chromatic accents: indigo (#5955d8) for primary actions, petrol (#147d86) for organization, and copper (#a55833) for attention. Graphite and white remain independent neutral surfaces. Each accent includes light/dark foreground and soft-surface roles. Compact spacing is applied to chrome, workspaces, controls, tables, and messages. Component logic and public base APIs are preserved. Semantic errors retain their distinct error styling. The Studio build still uses Tailwind internally; consuming example templates require no Tailwind classes.
+
+Desktop navigation can collapse to a 64 px icon rail. Its state is stored locally. Mail has an optional fourth details pane built from the existing GoodUI DetailList; on mobile it participates in the same panel switcher. Workspace headers and footers remain outside their internal scroll regions. Example cards now show schematic application previews rather than decorative icon blocks.
+
+Planner colors follow categories consistently, including existing locally saved events: Team/Personal → petrol, Design → indigo, Focus → copper. Calendar names, status labels, selected states, and star buttons retain their non-color indicators. Mail stars use copper, navigation uses petrol, selected messages and primary actions use indigo. The route map uses petrol for water and positioning, indigo for the active route, and copper for the alternative.
+
+### Dark palette
+
+Carbon dark mode uses cool carbon surfaces (canvas #0d1118, navigation #111720, surface #181f2b), periwinkle #93a6ff, jade #5fd0b4, and apricot #e2ad83. Readable ink/soft-surface pairs are independent of filled accents. The settings swatches name the active theme's palette. The light palette and layout geometry are unchanged.
+
+## Extensible theme selection
+
+`good-theme` is the outermost GoodUI element. Its `theme` input selects a registry entry; optional `mode` accepts light/dark/system and otherwise follows the existing GoodThemeService. Carbon, Nord, Fruit Pop, High Contrast, and Ink each have light/dark palettes. The avatar submenu contains the theme selector, appearance switch and locale selector. The settings page uses the reusable `good-theme-picker`. The app stores the selected ID locally. Register new definitions with `provideGoodThemes([definition])` or `GoodThemeRegistry.register(definition)`; the picker updates automatically. Root token updates also reach dialogs and overlays. Unknown names fall back to Carbon. Duplicate IDs and malformed palettes are rejected. Use one outer theme root per document.
+
+See `THEMES.md` and the interactive `/components/themes` guide. Run `npm run check:themes` for registration, fallback, token aliases and 72 preset contrast pairs.
+
+## Kompakte Arbeitsbereiche
+
+Der Mailclient verwendet `good-workspace-commandbar`: eine gemeinsame Leiste für Ansicht, Suche/Filter, primäre Aktion und Überlaufmenü. Mobil entfallen die zusätzlichen Panel-Tabs (`navigation="commandbar"`). Werkzeuge öffnen sich im bestehenden GoodUI-Dialog; aktive Filter bleiben über einen Zähler sichtbar. API und Beispiel: [WORKSPACE-COMPONENTS.md](./WORKSPACE-COMPONENTS.md).
+
+Introduction und WCAG 2.2 / ISO 40500 sind unter „Grundlagen“ wieder direkt verlinkt. Die WCAG-Seite dokumentiert den vorhandenen Unterstützungsstand, keine Zertifizierung der neuen Anwendung.
+
+Planner und Navigation verwenden jetzt dieselbe Commandbar und responsive Workspace-Panels: Desktop-Seitenspalten werden mobil zu bedarfsweise geöffneten Sheets über dem Hauptinhalt. Der Planner steuert den bestehenden GoodCalendar über seine bisherigen Modelle und Methoden; die interne Toolbar ist optional. Navigation beginnt mit der Karte, Start/Ziel und Wegbeschreibung liegen in getrennten Panels. Details und API-Verträge stehen in WORKSPACE-COMPONENTS.md.
+
+Aubergine wurde durch **High Contrast** ersetzt. Das Theme unterstützt starke Hell-/Dunkel-Kontraste, sichtbaren Tastaturfokus, größere Beschriftungen und CSS-System-Kontrastfarben. Der Build prüft die definierten Textpaare auf mindestens 7:1; Prüfumfang und offene Punkte stehen in [ACCESSIBILITY-HIGH-CONTRAST.md](./ACCESSIBILITY-HIGH-CONTRAST.md). Das ist keine Zertifizierung der gesamten Anwendung.
+
+
+## Patientenanlage
+
+Das fünfte Anwendungsbeispiel (`/showcase/patients`) ist ein durchgehender, zentrierter Formularbogen. Die sieben Abschnitte Personalien, Kontaktdaten, Adresse, Versicherung, Abrechnung, medizinische Stammdaten und Zuordnung/Verwaltung folgen derselben Breite und denselben Feldkanten. Feldpaare verwenden zwei gleich breite Spalten; schmale Ansichten wechseln in eine Spalte. Alle bisherigen Hauptformularfelder stehen offen im Dokumentfluss. Es gibt keine Klappbereiche und keine getrennten Scrollspalten. Die gemeinsame Commandbar hält Speichern erreichbar; am Formularende stehen Abbrechen und Übernehmen erneut bereit. Die Darstellung wird ausschließlich über die optionale GoodUI-Formvariante `appearance="sheet"` gesteuert.
+
+Bankverbindung, Hauptversicherung, Risikofaktoren, Biometrie und weitere Hinweise öffnen im bestehenden GoodModal. Die Chipkartenaktion ist eindeutig als Simulation markiert und lädt ausschließlich fiktive Daten. Pflichtfelder und Datentypen werden geprüft; die Übernahme erzeugt eine Demo-Zusammenfassung. Eingaben werden weder übertragen noch in LocalStorage, SessionStorage oder einer Datenbank gespeichert. Beim Verlassen/Neuladen gehen sie verloren. Das Beispiel ist keine Praxissoftware, Abrechnung oder medizinische Beratung. Das Referenzbild und seine Patientendaten sind nicht Bestandteil des Projekts oder Exports.
+
+GoodFormRow unterstützt additiv `distribution="wide-start"` bzw. `wide-end` für zweispaltige Felder mit 3:1-/1:3-Verteilung; Standard bleibt `equal`, der vorhandene mobile Umbruch bleibt erhalten. Der Beispielkatalog unterstützt zusätzlich die generische Formularvorschau `tone="record"`.
+
+## Languages and regional formats
+
+The avatar menu switches theme and locale without navigation or reloading the application. The UI supports German, English, Hungarian, French and Arabic, with eight region-specific locales including the explicitly configured `ar-GB`. German UI messages are shared by Germany, Austria and Switzerland; dates, numbers and country names use the selected regional locale. Arabic sets the document to RTL. Selection is stored locally; changing it does not reset current forms.
+
+`good-select-locale` supports `mode="language"` (endonyms and English names, no flags) and `mode="locale"` (region flags and language labels), configurable option lists, `[(value)]` and Angular forms. See [LOCALES.md](LOCALES.md) and `/components/locales`. Application UI and shared controls are translated; original reference prose, example source code and user-authored content retain their source language.
+
+Validation: `npm run check:locales`, `npm run check`, `npm run check:examples`, `npm run check:themes`, `npm run build`.
+
+## Mail-Panes und zugängliche Eingaben
+
+Der Mailclient verwendet den vorhandenen GoodResizable: ab 1280 px nebeneinander, darunter übereinander. Die Trennlinie ist verschiebbar und per Tastatur bedienbar; „Bereiche anpassen“ bietet eine Alternative ohne Ziehen. Getrennte Größen je Ausrichtung, F6-Bereichswechsel und Pfeiltasten in der Nachrichtenliste.
+
+GoodInput und GoodTextarea ergänzen `helpText`, `errorText`, `ariaDescription`, `labelledBy`, `controlTabIndex`, `shortcut` und `shortcutEnabled`. GoodForm bietet optional `focusInvalidOnSubmit`. Vorhandene CVAs und APIs bleiben bestehen. Details, WCAG-Bezug und Prüfgrenzen in [ACCESSIBILITY.md](ACCESSIBILITY.md); Live-Beispiel unter `/components/accessibility`.
+
+## Komponentenbasierte Komposition
+
+`good-metric` und `good-metric-group` vereinheitlichen Werte mit Einheiten und sprachabhängiger Zahlenformatierung. `good-detail-item` erstellt semantische Detailzeilen ohne natives Markup im Anwendungstemplate. `good-form` kapselt das native Formular und integriert Angular Reactive Forms. Bestehende GoodUI-Direktiven bleiben erhalten. APIs, Beispiele und Richtlinie: [COMPOSITION.md](COMPOSITION.md); interaktive Dokumentation unter `/components/composition`.
+
+`npm run check:examples` prüft die tatsächlichen Angular-Templates per AST auf registrierte Komponenten, Darstellungsattribute und CSS-Bindungen. Der Generator für die Quellcodeansicht ruft dieselbe Prüfung automatisch vor Start und Build auf. `npm run check:composition` prüft die Zahlenformatierung und den Erhalt aller 52 Hauptformularfelder.
+
+## Passwortfeld und verstellbare Arbeitsbereiche
+
+`good-input-password` ergänzt CVA-/Validator-Integration, lokale Stärkeschätzung, kombinierbare Regeln und eine optional freigeschaltete Aufdecken-Taste. Im Katalog unter `/components/password` lassen sich Länge, Entropie und zusammengesetzte Regeln ausprobieren. Die Registrierung verwendet denselben Baustein. API und Grenzen: [PASSWORD-INPUT.md](PASSWORD-INPUT.md), Prüfung: `npm run check:password`.
+
+Navigation und Planner verwenden den bestehenden GoodResizable, mit begrenzten, per Maus oder Tastatur verstellbaren Seitenbereichen. Unter 761 px behält `collapseStartBelow` die Hauptfläche vollständig sichtbar und die Werkzeuge in ihren GoodUI-Sheets. Die Desktop-Aufteilung bleibt beim Viewportwechsel erhalten.
+
+## Patientenakte und Tabellen
+
+Das sechste Beispiel `/showcase/patient-record` zeigt einen durchgehenden Patientenverlauf aus Behandlungs- und Gesprächsnotizen, Rechnungen, Zahlungen und Dokumentverweisen. Volltexte bleiben im Verlauf sichtbar. Datum, Eintragsart, Text und Zustand sind kombinierbar filterbar. Die Standardgruppierung folgt Behandlungstagen; Art und ungegliederter Verlauf sind ebenfalls wählbar. Entwürfe können bearbeitet, neue Notizen/Rechnungen und zugeordnete Demozahlungen erfasst werden. Die Daten sind ausdrücklich fiktiv und bleiben nur im Speicher der Ansicht.
+
+`good-basic-table` bietet eine kleine `key`-/`label`-Spalten-API. `good-advanced-table` und `good-table` verwenden identischen Code. Gemeinsame Formate, Spaltenauswahl, Spaltenbreiten und mobile Datensatzdarstellung sind additive Funktionen. Live-Dokumentation: `/components/table-composition`, ursprüngliche Referenz unverändert unter `/components/tables`. API und Grenzen: [TABLES-AND-PATIENT-RECORD.md](TABLES-AND-PATIENT-RECORD.md).
+
+Prüfung: `npm run check:record-table`, bestehende Katalog-/Kompositions-/Locale-Prüfungen und Produktionsbuild.
+
+## Mobile Navigation und farbige Reiter
+
+Die mobile Leiste ist jetzt `good-mobile-navigation`, konfiguriert durch `good-mobile-navigation-item` oder ein typisiertes Array. Standard-, Pillen- und Symbolvarianten teilen native Navigation, Router-Zuordnung, Zähler und eine gemessene Platzreservierung. Alte `.mobile-bottom`-Styles sind entfernt.
+
+Die Aktenansicht nutzt unveränderliche `good-record-markers`: kleine farbige Blöcke mit zugänglichen Beschriftungen, anwendungsseitigen Standardwerten und ausdrücklichen Ausnahmen je Eintrag. Blau, Türkis und Amber bleiben auch im Ink-Theme farbig. APIs und Beispiele: [MOBILE-NAVIGATION-AND-MARKERS.md](MOBILE-NAVIGATION-AND-MARKERS.md), Live-Katalog unter `/components/mobile-navigation` und `/components/record-markers`. Prüfung: `npm run check:navigation-markers`.
+
+## Mail, Chat und Konfigurationsformulare
+
+Der Mail-Editor liegt unter `/showcase/mail/compose` als eigene Vollansicht mit Cc/Bcc, Originalzitat, gemeinsamen Anhängen und wieder aufnehmbaren lokalen Entwürfen. `/showcase/environment` überträgt das Konfigurationsformular der Vorlage in native GoodUI-Auswahlkarten und Formularbausteine. `/showcase/chat` zeigt denselben wiederverwendbaren Chat als Assistentenansicht und Messenger mit Bildern, Zitaten, Code, Links und Anhängen.
+
+API und Beispiele: [COMMUNICATION-COMPONENTS.md](COMMUNICATION-COMPONENTS.md). Arbeitsregeln und Projektstand: [AGENTS.md](AGENTS.md). Architekturbeurteilung und Grenzen: [FRAMEWORK-REVIEW.md](FRAMEWORK-REVIEW.md). Prüfung der Inhalts- und Dateigrenzen: `npm run check:communication`. Die Demos versenden keine E-Mails, verbinden kein KI-Modell und verändern keine Cloud-Ressourcen.

@@ -1,84 +1,112 @@
-# GoodUI contributor instructions
+# GoodUI Studio — instructions for coding agents
 
-## Project
+## Goal and boundaries
 
-GoodUI is an Angular UI library with a Penpot design system and an Angular homepage. The library is in `angular/projects/goodui`; `homepage` is an Angular app linked to the built package. Project prose, documentation, examples, and user-facing default strings use American English. Preserve stable public IDs and selectors unless a deliberate documented rename is requested.
+This repository contains the GoodUI Angular library and a separate demo application in `homepage/` that consumes the compiled package. Build professional, compact, responsive application layouts from reusable GoodUI components. Keep the upstream GoodUI structure and APIs compatible wherever possible; extend additively. Do not replace the framework with page-specific HTML/CSS or a different UI library.
 
-Use `Cloudfrogger, Inc.` for copyright attribution throughout the project.
+Use the user's current request to determine scope. Read this file, `README.md`, and the relevant component documentation before changing code. Inspect `git status --short` and preserve unrelated work. Do not assume Angular 22: the installed project uses Angular **21.2**, TypeScript 5.9, standalone components and signals.
 
-GoodUI is intended to be a generic, reusable UI framework. Review every component name and visual design for common use across unrelated products before adding it. Future projects will use the GoodUI Penpot components as a design library and the matching Angular package as their implementation. Keep a documented, unambiguous mapping from every published Penpot component family to its Angular selector, inputs, and variant/state semantics. Use domain-specific words only in example content, never in reusable component names. Verify the mapping whenever either side changes.
+## Repository map
 
-## Before editing
+| Path | Responsibility |
+| --- | --- |
+| `angular/projects/goodui/src/lib/` | Reusable controls, layout, rendering and interaction logic |
+| `angular/projects/goodui/src/public-api.ts` | Public framework exports; application imports use `@cloudfrogger/goodui` |
+| `angular/projects/goodui/src/*.css` | Framework tokens and component CSS |
+| `homepage/src/app/examples/` | Application state, demo adapters and component-only templates |
+| `homepage/src/app/*-guide.ts` | Live framework documentation |
+| `homepage/src/reference/` | Original upstream examples; retain their compatibility |
+| `homepage/src/app/catalog.data.ts` | Studio catalog, navigation and selector count |
+| `homepage/public/goodui-catalog.json` | Machine-readable public catalog |
+| `upstream/catalog-index.json` | Immutable baseline: 137 upstream selectors from GoodUI 0.0.102 |
+| `upstream/workspace-extension.json` | Additive selectors with source files and documentation routes |
+| `homepage/src/app/i18n/`, `angular/projects/goodui/src/lib/locale-messages.ts` | Application translations and reusable control translations |
+| `scripts/` | Catalog, template-policy, accessibility and behavior checks |
 
-1. Read `design.md`, especially naming, tokens, component ownership, and open states.
-2. Inspect the affected Penpot page through MCP before changing a design. Do not infer the current board from an older description.
-3. Check `guides/` for existing component and design contracts, and inspect the corresponding homepage example before changing behavior or APIs.
-4. Case studies are topic-specific application references. Do not scan every case study during routine component work. When a task names or is based on one, open only that study and its relevant screen; evolve generic components from that use case and update the study afterward. Start with `ai/case-studies/index.md` when selecting a study.
+Current inventory: **184 selectors, 75 families, eight main examples**. The compose route is part of the mail example. Update these numbers from the registry when adding/removing selectors; do not hardcode old counts into tests.
 
-## Design rules
+## Mandatory composition contract
 
-- Penpot is the visual source. Maintain real Penpot library components with stable names and IDs.
-- Keep `design/component-map.json` complete for every published Penpot UI component name and stable library ID, including its Angular selector, state, and internal owner where applicable. Keep variant IDs in their dedicated manifests. Run `npm run check:mapping` after changing either side, then compare the map with the live Penpot library through MCP. Internal Penpot parts must identify their owning Angular selector.
-- Keep brand artwork on `04 Logos` separate from generic UI families. Record each published logo asset's Penpot ID and source PNG in `guides/contributing/design-to-code.md`; logo artwork has no Angular component selector. The light and dark wordmarks are editable Penpot vectors exported to `assets/brand/`; the other symbols and badges retain their raster backgrounds and effects. Keep the SVG exports aligned with their Penpot components.
-- Keep `design/button-variants.json` aligned with the live `goodui.button` Penpot variant group. Preserve all 45 published library IDs and the `variant` / `size` / `content` mapping to `good-button`; update and verify the manifest when Button variants change.
-- Keep `design/switch-variants.json` aligned with the live `goodui.switch` Penpot variant group. Preserve the original 18 brand library IDs and map all 36 `state` / `size` / `status` / `appearance` combinations to `good-switch`; verify mono colors, the theme-specific error token, and runtime accessibility.
-- Keep `design/checkbox-variants.json` aligned with the live `goodui.checkbox` Penpot variant group on `06 Checkboxes`. Its 36 `appearance` / `state` / `size` / `status` combinations map to `good-checkbox`; verify native indeterminate-to-unchecked behavior, disabled controls, token bindings, and both themes. The mark wrapper boards must have no fill so their vector checks and dashes remain visible.
-- Keep `design/radio-group-variants.json` aligned with the live `goodui.radio-group` Penpot variant group on `07 Radio Groups`. Its 24 `appearance` / `size` / `selection` / `status` combinations map to `good-radio-group`; verify native exclusive selection, disabled groups, semantic indicator and dot tokens, and both themes. The Penpot specimens show three choices; runtime option text and count are supplied through the Angular options array, not variant axes.
-- Keep `design/rating-variants.json` aligned with `goodui.rating` on `15 Ratings`. Its 36 `icon` / `size` / `value` / `status` combinations map to `good-rating`; count and exact score are runtime values. Preserve linked Lucide instances, yellow star and thumbs-up, red heart, gray unselected, and custom color token bindings, three size tokens, native radio keyboard behavior, and both themes. Custom selected colors are a runtime override; the Penpot smile specimen is an example, not a published variant.
-- Keep `design/table-variants.json` aligned with `goodui.table` on `16 Tables`. Its `style` / `state` variants map to `good-table`; optional search and pagination are parts of this selector, and cell content is runtime data. Preserve linked Badge, Switch, and action instances in the populated specimen, semantic `table.*` token bindings, and both themes. Verify client and manual sorting/filtering, numbered and cursor pagination, keyboard sorting, rich Angular cells, and the empty state.
-- Keep `design/select-variants.json` aligned with `goodui.select`, `goodui.select-country`, `goodui.select-option`, and `goodui.select-panel` on `17 Selects`. The first two map to `good-select` and `good-select-country`; option and panel are internal parts of Select. Preserve linked Lucide and Badge instances, semantic `select.*` token bindings, three sizes, selected and disabled states, country flag examples, and both themes. Verify search, single and multiple values, maximum selection, disabled options, keyboard focus, and Angular Forms behavior.
-- Keep `design/input-phone-variants.json` aligned with `goodui.input-phone` and its internal `goodui.phone-country` family on `18 Phone Inputs`. The linked country selector belongs to `good-input-phone`. Preserve three sizes and empty, filled, disabled, and error states; verify `phone.*` token bindings, locale fallback, live `+`/`00` calling-code recognition, leading-zero normalization on blur, Angular Forms, and both themes.
-- Keep `design/input-variants.json` aligned with the live `goodui.input` and `goodui.input-addon` Penpot variant groups. The 21 Input states and 24 addon options map to `good-input`; the addon is an internal visual part, not another Angular selector. Check linked Lucide instances, token bindings, and both appearance themes after edits.
-- Keep `design/pin-input-contract.json` aligned with the `good-pin-input` API. Page `20 PIN Inputs` and `pin.*` tokens exist; `goodui.pin-input` remains pending because the Penpot MCP plugin disconnected during variant construction. Do not invent IDs or claim design parity. Once connected, inspect and clean up any partial shape, create and verify real library variants, update `design/component-map.json`, and check brand/mono, size, filled, masked, disabled, placeholder, and token-bound states in both themes.
-- Keep `design/alert-contract.json` and `design/notification-host-contract.json` aligned with the published `goodui.alert` (72 variants), `goodui.notification-host` (four variants), and the Alert actions/dismiss composition on `21 Alerts`. Verify IDs, axes, token bindings, linked Lucide and GoodUI instances, both themes, and Angular projection/dismiss behavior after changes. Penpot cannot add children to a component copy, so the action specimen owns a detached Alert frame while its Button and X remain linked.
-- Keep Warning yellow on the shared `color.warning` token in Penpot and generated CSS. Badge, Alert, Rating, and the Color Scheme reference must resolve the same vivid yellow; use `color.warning-foreground` for small text and icon strokes that need stronger contrast.
-- `goodui.notifications.unread` on `01 Components` composes linked `goodui.notifications.default` and `goodui.badge` instances. The Badge uses `color=destructive`, `variant=solid`, `shape=pill`, and compact `notification.count.*` token overrides at 16 px. Its label is a centered local override because Penpot does not reflow the copied Badge after resizing. Keep the composition ID in `design/component-map.json`; the Angular bell renders that Badge only while unread messages exist.
-- Keep `design/dropdown-variants.json` aligned with the live `goodui.dropdown`, `goodui.dropdown-panel`, and `goodui.dropdown-item` Penpot variant groups. The root family maps to `good-dropdown`; panel and item are internal parts. Preserve linked Button, item, panel, and Lucide instances. Verify placement, focus, hover, submenu, scroll, and both themes when this family changes.
-- Keep `design/breadcrumbs-variants.json` aligned with the live `goodui.breadcrumbs` Penpot variant group. Its `style`, `start`, `path`, and `separator` axes map to `good-breadcrumbs` inputs and overflow behavior. Keep Lucide instances linked, token bindings intact, and the ellipsis menu navigable.
-- Keep `design/badge-variants.json` aligned with the live `goodui.badge` Penpot variant group on `05 Badges`. Its `color`, `variant`, `shape=pill/square`, and `size=small/default/large` axes map to `good-badge`; Angular also accepts legacy `circle` for `pill` and `medium` for `default`. Leading icon and removable X are content options shown by linked instances. Check all 126 variants, semantic color and size token bindings, and both themes.
-- Keep `design/link-variants.json` aligned with the 24 `goodui.link` variants on `08 Cards and Links`. Map appearance, underline behavior, decoration style, and disabled state to `good-link`; verify real navigation, focus, and theme colors.
-- Keep `design/card-variants.json` aligned with the 20 `goodui.card`, six `goodui.card-header`, and four `goodui.card-footer` variants on `08 Cards and Links`. Map them to `good-card`, `good-card-header`, and `good-card-footer`; preserve linked Header, Footer, Button, ActionMenu, and Link instances, and verify image clipping and both themes.
-- Keep `design/code-block-variants.json` aligned with the five `goodui.code-block` variants on `09 Code`. Map display, line numbers, and preview state to `good-code-block`; preserve linked GoodUI Buttons and token bindings. Verify highlighted languages, clipboard feedback, expansion, inline rendering, and both themes.
-- Keep `design/modal-variants.json` aligned with the `goodui.modal`, `goodui.modal-header`, and `goodui.modal-footer` groups on `10 Modals`. Map all presentation, size, footer, description, and action states to their Angular selectors. Preserve linked Header, Footer, GoodUI Button, and Lucide instances. Verify focus, Escape, backdrop clicks and blur, nested dialog restoration, body scrolling, viewport presentation, and both themes.
-- Keep `design/action-group-variants.json` aligned with the six `goodui.action-group` variants on `11 Action Groups`. Preserve linked GoodUI Buttons and token-bound flex gaps. Map Penpot horizontal/vertical states and three spacing values to `good-action-group`; verify its responsive stack, wrapping, alignment, and both themes. Button components themselves must not gain external margins to compensate for missing container layout.
-- Keep `design/assistant-panel-contract.json` aligned with the three `goodui.assistant-panel` states and the Main, Header, Body, Footer, and Mobile section components on `41 Assistant Panels`. Verify client-height layout, Main's responsive inset, borderless desktop composition, right drawer without Mobile, bottom dock with Mobile, `hideOnMobile`, keyboard dismissal, token-bound surfaces, and both themes. Examples must use the GoodUI section tags instead of `div` projection selectors.
-- Keep `design/typography-components.json` aligned with the live `12 Typography` Penpot page. HeadingGroup, Prose, and FormField own spacing; linked Heading and Summary instances in MainView preserve their content. Verify Eyebrow, FieldLabel, Separator, InlineImage, and FormField variants against Angular inputs and projected content, including semantic headings, required markers, image alt text, and both themes.
-- Keep the linked Lucide artwork inside Button variants scaled with its outer instance. Penpot's plugin resize can change the instance bounds without scaling its 24 px child paths; inspect the rendered 14/16/20 px icons and retain their size and stroke-color token bindings after edits.
-- Keep `design/currency-input-contract.json` aligned with the 15 `goodui.currency-input` size/status variants on `47 Currency Inputs`. CurrencyInput uses safe integer minor units, retains typed text until blur, and rejects excess precision. Preserve linked Input/addon parts and verify localized parsing, Forms, required fields, readonly/disabled states, and both themes.
-- Keep `design/sidebar-footer-contract.json` aligned with `good-sidebar-footer`. The footer is an optional direct Sidebar child outside navigation scrolling, with application-owned controls and state. Verify fixed bottom alignment, popup visibility, keyboard navigation, and retained state in the mobile drawer; preserve the existing Sidebar IDs. Record pending Penpot verification honestly when MCP disconnects.
-- Keep the `goodui.` design ID and `good-` Angular selector prefixes.
-- Name child elements semantically. Model Button choices as `variant`, `size`, and `content`; keep focus, hover, and disabled as runtime states rather than decorative copies.
-- Keep repeated dimensions and colors as semantic tokens in `layout`. Check measurements against the current GoodUI design and rendered homepage before changing them.
-- MainView uses the same responsive inset in page and fill layouts: 32 px on desktop, with 16 px horizontal padding at viewport widths of 640 px and below. Keep the heading and content aligned, with 8 px inside the heading block and 24 px before content. H1 uses 26/600/32; Summary uses muted 14/400 text. Verify alignment and available height in the browser; do not compensate with example-specific padding.
-- Use shared radius tokens for control, item, card, compact, and pill corners; preserve each semantic role when values happen to match. Prefer flex or grid for component internals and layout flow. Absolute positioning is reserved for genuine overlays or invisible native controls that require it.
-- Check color roles in both Penpot themes, `appearance/light` and `appearance/dark`. Shared dimensions belong in `layout`; `layout-dark` overrides colors only.
-- Preserve nesting: `AppShell` → `Sidebar`/`AppHeader`/`MainView`; sidebar menu container → items; header menu container → items; `MainMenu` → four action components.
-- Expanded sidebar items retain nested `SidebarSubmenuGroup` and `SidebarSubmenuItem` instances. Containers own indentation, guide lines, and scrolling; active routes open their ancestors.
-- Expanded header menus retain `HeaderDropdownMenu`, `HeaderDropdownItem`, and `HeaderSubmenu` instances. Parents with children are chevron triggers; only leaves navigate.
-- Inspect actual Penpot instances and rendered/exported states. Report status and limitations accurately.
-- After changing tokens, check light and dark themes, nested shell exports, and text contrast. Leave Penpot on light and the `02 Shell` page.
-- Refresh `design-tokens/penpot.tokens.json` from the Penpot token export after token edits, run `npm run tokens:generate` and `npm run tokens:check`, and verify the snapshot against the live Penpot catalog. Do not hand-edit `tokens.generated.css` or claim live synchronization.
-- The native `.penpot` snapshot workflow is suspended at the user's request while Penpot issue #11554 remains unresolved. Do not require a UI export, `npm run penpot:save`, or `npm run penpot:check` for routine changes, and do not repeatedly report the absent archive. Continue inspecting live Penpot designs, verifying component mappings, and synchronizing token JSON when those sources change. Once native export is verified fixed, restore the workflow in `design/penpot/README.md` before claiming a current archive.
+1. Application example templates use **registered `good-*` elements only** plus Angular control flow, `ng-container` and `ng-template`.
+2. No native presentation elements (`div`, `span`, `b`, `form`, etc.), `class`/`style` attributes, Tailwind utilities, `ngClass`, `ngStyle`, CSS bindings, `innerHTML`, component-local styles or DOM rendering in examples.
+3. If an example needs missing visual structure, implement a reusable GoodUI capability first. Native HTML, semantics, classes and DOM work belong inside GoodUI components.
+4. Application TypeScript owns domain data, validation rules, transport, persistence and event handling. GoodUI owns rendering, layout, resizing, accessible interactions and focus behavior.
+5. Every routed bounded example uses `GoodFillHostDirective` and a `good-workspace`. Preserve the flex/min-height:0 height chain. Do not calculate viewport heights in example templates.
+6. Editorial forms use one outer scrolling area; primary form information remains visible. Do not hide important fields in accordions to make a crowded layout appear smaller.
+7. On mobile, give the main task as much space as possible. Navigation/tools may open in a GoodUI dialog or sheet. Do not stack large search/filter headers above a tiny client area.
+8. Reuse existing primitives before adding new selectors. `good-table` remains compatible; `good-basic-table` is the uncomplicated facade and `good-advanced-table` exposes the richer API.
 
-## Reference material
+The homepage must import `@cloudfrogger/goodui` from its built local package (`file:../angular/dist/goodui`). Never restore a TypeScript source alias or import library internals. Shared component appearance belongs in the library; demo/shell CSS stays in `homepage/`. Run `npm run check:boundaries` after structural changes and `npm run check:package` after packaging/public API changes.
 
-- The Angular `homepage/` contains the public Getting Started content and component examples. `guides/` retains plain Markdown reference material; there is no separate documentation application or documentation build.
-- Pages under `Examples` demonstrate complete workflows with only GoodUI layout, control, and content components; Angular form directives and native semantic elements remain appropriate. Every example must show its working template and TypeScript source through GoodUI CodeBlock. If an example needs an app-specific CSS or Tailwind layout rule, stop and identify the missing reusable GoodUI capability before adding that example.
-- Case study overview pages explain how related example screens use GoodUI; they are documentation rather than another workflow implementation. Keep domain-specific behavior and data in the study, and preserve generic names and APIs in the library.
-- For maintenance notices, background status, and other revisitable messages, use the shell Notifications bell through `GoodNotificationCenter` when possible. `good-app-shell` already hosts it. Use an inline Alert for a current task or nearby form problem; use a transient toast for immediate action feedback. Check `guides/components/notifications.md` before copying a notification banner from a reference image into page content, and record the choice in the relevant case study.
-- Keep each homepage example in `homepage/src/app/examples/<example-name>/`, with Angular component classes and templates in separate `.ts` and `.html` files. For the registration example, `npm --prefix homepage run examples:sync` generates the displayed CodeBlock strings from those files; `examples:check` verifies that the displayed source is current.
-- Edit Getting Started prose and component markup in `homepage/src/app/getting-started/*.html`. Keep page classes focused on Angular bindings and code sample data; update the matching HTML when a chapter changes.
-- Let chapter introductory paragraphs follow the Summary directly in the same Prose flow. Add a subsection heading only when a distinct topic begins, not simply to introduce the opening explanation.
-- Keep `homepage/src/app/getting-started/changelog.html` current for substantial user-facing changes, including new public components and observable behavior changes. Each short entry needs the change date and a link showing the commit hash that introduced it. Omit internal refactors, CI changes, and documentation-only corrections. Commit the feature first so its hash is known, then commit the Changelog update before finishing the task.
-- The Penpot ID registry is in `guides/contributing/design-to-code.md`. Keep stable IDs and the component mapping accurate when the design or Angular API changes.
-- Verify published Angular examples against `angular/projects/goodui/src/public-api.ts`.
+The original reference pages and Studio shell predate this strict consumer contract. Do not use their native markup as a pattern for new examples. `npm run check:examples` enforces the contract on actual Angular templates.
 
-## Implementation
+## Adding or extending a component
 
-- Before every commit, inspect every newly staged file and image for email addresses, real personal names, phone numbers, real postal addresses, credentials, and other confidential data. If any are present, stop the commit and warn the user; do not stage or commit the affected content until it has been removed or explicitly replaced with safe sample data.
-- Derive Angular APIs from `design.md` and the component guides. Use Tailwind CSS **4**. Edit library sources under `angular/projects/goodui/src/`; build its CSS from `src/styles.css`.
-- Keep API, token, and Penpot changes synchronized with the homepage usage examples and migration guidance.
-- Keep the AI catalog and agent references current in the same change as public components, directives, APIs, projection slots, forms behavior, services, component guides, examples, or Penpot mappings. Update the canonical guides and relevant skill guidance, then run `node ai/scripts/generate-catalog.mjs`, `node ai/scripts/generate-catalog.mjs --check`, and `node ai/scripts/check-catalog.mjs`. Every public selector needs a concrete usage guide. Rebuild affected agent examples with `node ai/scripts/build-examples.mjs`; after the library build, verify bundled references with `node ai/scripts/check-catalog.mjs angular/dist/goodui` and `node ai/scripts/check-npm.mjs`. Regenerate catalog files from their sources. Keep these updates together with the feature when committing.
-- Never edit generated files as the only source of a change. Run `npm run build:homepage`; inspect the homepage in a browser after layout or interaction changes.
+- Use standalone components and typed input/model/output APIs; default to OnPush. Use immutable public data contracts.
+- Preserve existing defaults and upstream selectors. Add optional inputs, variants or wrappers instead of breaking old consumers.
+- Export through `public-api.ts`. Update the extension registry, both catalog files, a valid lazy route, live docs, Markdown API docs and relevant translations.
+- Keep new CSS in an appropriate `angular/projects/goodui/src/*.css` file, imported by `styles.css`. Use semantic tokens and logical CSS properties for RTL. Check Ink and High Contrast as well as colorful themes.
+- Layout primitives must remain domain-independent. No patient IDs, mail provider APIs or model/vendor names hardcoded into generic components.
+- Prefer native buttons, links, inputs and radio groups. Do not fake semantic roles unnecessarily. Include disabled states, names, error descriptions and focus restoration.
+- Clean up timers, observers, event subscriptions and object URLs through lifecycle ownership. Avoid touching document-wide state from per-message components.
+- Add tests for meaningful behavior/boundaries/security, not assertions that merely duplicate implementation details.
 
-- AppShell projects `good-sidebar` and `good-app-header` directly; navigation belongs to these children, never to shell array inputs. Keep a single Sidebar instance when switching desktop/mobile presentation. Active declarative SidebarItem descendants open their ancestors via Angular Router.
+## Communication architecture and routes
+
+- `/showcase/mail`: existing resizable folder/list/reader layout; below XL the list stacks above the reader. Preserve splitter behavior and keyboard support.
+- `/showcase/mail/compose`: **independent full compose view**, never a compose modal. `reply` and `draft` query parameters initialize the app adapter. `good-mail-composer` owns the UI, not routing or sending.
+- `MailDemoStore`: local-only demo adapter. Metadata lives in LocalStorage, File blobs in IndexedDB. Do not serialize File/blob URLs into JSON, claim real delivery, or add SMTP/LLM credentials to frontend code.
+- `/showcase/environment`: configuration form inspired by the reference image. Native radio cards, a comparison table, regions, enrollment and optional encryption/log settings. It validates a simulated configuration; it does not call AWS.
+- `/showcase/chat`: assistant and messenger examples share `good-chat-layout`, `good-chat-thread`, `good-chat-message`, `good-message-content`, `good-chat-composer` and attachment components. The timed response is **explicitly simulated**. No actual AI or WhatsApp connection exists.
+- Message rendering uses the safe data AST in `message-utils.ts`. Never use `bypassSecurityTrustHtml` or inject received HTML. Keep unsafe URL protocols blocked. The Markdown subset is deliberate; document additions rather than implying full CommonMark support.
+- Scope `GoodAttachmentUrls` to the owning view. `good-attachment-picker` validates and emits File objects; the application creates attachment models. `good-attachment-list` never revokes caller-owned URLs. Apply matching server limits and authorization when a real backend is introduced.
+- Retain `GoodMailMessage.body` and attachment `name`/`size` compatibility. New typed metadata is additive.
+
+## Existing behavior to preserve
+
+- Themes: Carbon, Nord, Fruit Pop, High Contrast and **Ink**. Do not reintroduce “shadcn” as the displayed theme name. Themes are registered via the GoodTheme registry; no hardcoded app-only theme selector.
+- Avatar submenu contains theme/mode and locale selection. UI languages DE/EN/HU/FR/AR; eight regional locales, including the explicitly requested **ar-GB**. Language mode has no flags; locale mode shows region flags.
+- Patient intake: 52 controls, seven open main sections, one scroll flow and aligned fields. Demo-only patient information must stay fictional and must not be persisted.
+- Patient history: documented records are immutable; only drafts are editable. Invoice/payment arithmetic uses integer cents. Fixed colored record markers are not toggles; defaults can be overridden by data, and an explicit empty array suppresses defaults.
+- Mobile bottom navigation is `good-mobile-navigation` with child items or a data array. Preserve route matching and use `occupiedHeight` to keep client content above the actual bar/safe area.
+- Password rules and reveal capability are configurable. Strength is a local heuristic, not a cryptographic guarantee.
+
+## Accessibility, languages and security
+
+- Preserve native Tab order; never introduce positive tabindex values. Provide names for icon-only buttons even when their visible label is hidden by a responsive style.
+- Keep IME composition, Shift+Enter line breaks, repeat protection, stopped streaming and keyboard-only operation working. Live regions announce concise status changes, not each streamed token or the whole chat history.
+- Smart auto-scroll follows new output only while the user is near the bottom. Allow reading older messages without being dragged back down.
+- Colors supplement text/semantics; important states need another cue. Test focus, boundaries, text and high-contrast variants. Passing contrast checks is not WCAG certification.
+- Reusable control text belongs in the shared catalog; Studio text belongs in the app catalog. Keep all five UI languages supplied and update `coverage.json`. Demo/user content and code examples may retain their original language.
+- Use safe URL helpers for message links/media; never allow executable schemes. File limits are client UX checks, not malware scanning or backend validation.
+- Never copy real patient data, uploaded reference images, account secrets, browser profiles or credentials into source, fixtures or exports.
+
+## Verification
+
+Node 22.12+ or 24, npm and the committed root/homepage lockfiles. Initial setup: `npm run setup`; root tooling builds the library and the independent homepage package consumes it. Install with `npm ci` only when dependencies need installation. Do not change dependencies while an installer/build is running.
+
+```sh
+npm run check
+npm run check:examples
+npm run check:locales
+npm run check:themes
+npm run check:accessibility
+npm run check:composition
+npm run check:password
+npm run check:record-table
+npm run check:navigation-markers
+npm run check:communication
+npm run build
+```
+
+Run targeted checks while developing, then the relevant regression checks and production build. Library preparation generates the PDF worker; homepage `prebuild` regenerates example source previews; do not hand-edit `source.generated.ts` or `pdf-worker.generated.ts`. Catalog checks must still map every baseline selector exactly once.
+
+For UI changes, inspect a production build on desktop and at 320/390 px. Verify no body overflow, reachable actions, correct focus, visible errors and uninterrupted main content. Test attachments through actual file selection, draft reopening/reload, and removal. Recheck a colorful theme, Ink, dark mode and RTL when layout or tokens change. Use available browser tooling; do not replace unavailable browser QA with unverified claims.
+
+Temporary viewport harnesses and test files must not ship in `dist/` or source. New dependencies need a concrete benefit; use the existing lazy code highlighter and small message parser rather than a second rich-text stack.
+
+## Publishing and handoff
+
+This is a git-backed private Site. Preserve the existing `.openai/hosting.json` identity and audience. In an environment with Sites, follow its supported open/build/package/publish flow; keep credentials in memory/stdin only. In ordinary local development, run `npm run setup` once, then `npm start` or `npm run build`; do not require platform-specific helper paths.
+
+Before finishing: review the diff, run `git diff --check`, update docs for the final API/behavior, report meaningful verification and remaining limitations, and provide the concrete result. Do not claim production service integrations, npm publication, SSR support or full accessibility conformance without testing them. See `FRAMEWORK-REVIEW.md` for current boundaries and next priorities.

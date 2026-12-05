@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, model, signal, untracked } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import { GoodInputComponent, GoodInputSize } from './input';
@@ -6,16 +7,16 @@ import { GOOD_COMPOSITE_REQUIRED_CONTROL } from './required-control';
 
 /** A localized monetary amount whose numeric model contains integer minor units. */
 @Component({
-  selector: 'good-currency-input', standalone: true, imports: [GoodInputComponent], changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'good-currency-input', standalone: true, imports: [GoodTranslatePipe,GoodInputComponent], changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-currency-input' },
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodCurrencyInputComponent), multi: true },
     { provide: NG_VALIDATORS, useExisting: forwardRef(() => GoodCurrencyInputComponent), multi: true },
     { provide: GOOD_COMPOSITE_REQUIRED_CONTROL, useExisting: forwardRef(() => GoodCurrencyInputComponent) },
   ],
-  template: `<good-input [label]="label()" [showLabel]="showLabel()" [size]="size()" inputMode="decimal"
+  template: `<good-input [label]="(label()) | goodT" [showLabel]="showLabel()" [size]="size()" inputMode="decimal"
     [endText]="currencyCode()" endTone="contrast" [value]="draft()" (valueChange)="onInput($event)"
-    [placeholder]="placeholder()" [disabled]="isDisabled()" [readonly]="readonly()" [required]="effectiveRequired()"
+    [placeholder]="(placeholder()) | goodT" [disabled]="isDisabled()" [readonly]="readonly()" [required]="effectiveRequired()"
     [error]="error() || invalidDraft() !== null || invalidValue() || configuration().error" [inputId]="inputId()" [describedBy]="describedBy()"
     (focusin)="onFocus()" (focusout)="onBlur()" (keydown)="onKeydown($event)" />
     @if (name()) { <input type="hidden" [name]="name()" [value]="value() ?? ''" [disabled]="isDisabled()" /> }`,

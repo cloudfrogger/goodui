@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
 import { LucideDynamicIcon, LucideInfo, LucideX } from '@lucide/angular';
 import { GoodButtonIcon } from './models';
@@ -9,7 +10,7 @@ export type GoodAlertSize = 'small' | 'default' | 'large';
 @Component({
   selector: 'good-alert',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'good-alert',
@@ -24,8 +25,8 @@ export type GoodAlertSize = 'small' | 'default' | 'large';
       <div class="good-alert-frame">
         @if (showIcon()) { <svg class="good-alert-icon" [lucideIcon]="icon()" [size]="iconSize()" aria-hidden="true"></svg> }
         <div class="good-alert-content">
-          @if (title()) { <strong class="good-alert-title">{{ title() }}</strong> }
-          @if (message()) { <p class="good-alert-message">{{ message() }}</p> }
+          @if (title()) { <strong class="good-alert-title">{{(title()) | goodT}}</strong> }
+          @if (message()) { <p class="good-alert-message">{{(message()) | goodT}}</p> }
           <ng-content />
           <div class="good-alert-actions"><ng-content select="[goodAlertActions]" /></div>
         </div>

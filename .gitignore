@@ -1,2 +1,11 @@
 node_modules/
 .DS_Store
+.angular/
+dist/
+angular/dist/
+angular/projects/goodui/assets/
+out-tsc/
+homepage/dist/
+homepage/.angular/
+homepage/out-tsc/
+*.tgz
