@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { isPlatformBrowser } from '@angular/common';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import {
@@ -22,7 +23,7 @@ let nextPhoneId = 0;
 @Component({
   selector: 'good-input-phone',
   standalone: true,
-  imports: [GoodSelectComponent],
+  imports: [GoodTranslatePipe,GoodSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-input-phone' },
   providers: [
@@ -32,20 +33,20 @@ let nextPhoneId = 0;
   ],
   template: `
     @if (showLabel()) {
-      <label class="good-phone-label" [for]="fieldId()">{{ label() }}
-        @if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only"> required</span> }
+      <label class="good-phone-label" [for]="fieldId()">{{(label()) | goodT}}
+        @if (effectiveRequired()) { <span class="good-required-mark" aria-hidden="true">*</span><span class="good-sr-only">  {{'required' | goodT}}</span> }
       </label>
     }
     <div class="good-phone-shell" [attr.data-size]="size()" [attr.data-disabled]="isDisabled()"
       [attr.data-readonly]="readonly()" [attr.data-invalid]="error()">
-      <good-select class="good-phone-country" label="Country calling code" [options]="countryOptions()"
+      <good-select class="good-phone-country" [label]="'Country calling code' | goodT" [options]="countryOptions()"
         [value]="selectedCountry()" (valueChange)="onCountrySelection($event)"
         [size]="size()" [disabled]="isDisabled() || readonly()" [searchable]="true"
-        searchPlaceholder="Search country or code" />
+        [searchPlaceholder]="'Search country or code' | goodT" />
       <span class="good-phone-divider" aria-hidden="true"></span>
       <input class="good-phone-number" type="tel" inputmode="tel" [id]="fieldId()"
-        [value]="inputText()" [placeholder]="placeholder()" [disabled]="isDisabled()"
-        [readOnly]="readonly()" [required]="effectiveRequired()" [attr.aria-label]="label()"
+        [value]="inputText()" [placeholder]="(placeholder()) | goodT" [disabled]="isDisabled()"
+        [readOnly]="readonly()" [required]="effectiveRequired()" [attr.aria-label]="(label()) | goodT"
         [attr.aria-required]="effectiveRequired() ? 'true' : null"
         [attr.aria-invalid]="error() ? 'true' : null" [attr.aria-describedby]="describedBy() || null"
         [attr.autocomplete]="autocomplete()" (input)="onNumberInput($event)" (blur)="onBlur()" />

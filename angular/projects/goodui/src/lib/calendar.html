@@ -4,7 +4,8 @@
       <ng-content select="[goodCalendarSidebar]" />
     </aside>
   }
-<section class="good-calendar-frame" [attr.aria-label]="label()">
+<section class="good-calendar-frame" [attr.aria-label]="(label()) | goodT">
+  @if(showToolbar()){
   <header class="good-calendar-toolbar">
     <div class="good-calendar-period">
       <strong>{{ monthLabel() }}</strong>
@@ -13,15 +14,15 @@
     <div class="good-calendar-toolbar-actions">
       @if (sidebarEnabled()) {
         <good-button variant="outline" size="small" [disabled]="disabled()" [attr.aria-expanded]="sidebarOpen()"
-          [attr.aria-controls]="sidebarId" [ariaLabel]="sidebarOpen() ? 'Hide ' + sidebarLabel() : 'Show ' + sidebarLabel()"
-          (click)="sidebarOpen.set(!sidebarOpen())">{{ sidebarOpen() ? 'Hide tools' : 'Tools' }}</good-button>
+          [attr.aria-controls]="sidebarId" [ariaLabel]="((sidebarOpen() ? 'Hide' : 'Show') | goodT)+' '+(sidebarLabel() | goodT)"
+          (click)="sidebarOpen.set(!sidebarOpen())">{{(sidebarOpen() ? 'Hide tools' : 'Tools') | goodT}}</good-button>
       }
-      <div class="good-calendar-navigation" role="group" aria-label="Calendar navigation">
-        <good-button variant="outline" size="small" [icon]="chevronLeft" [iconOnly]="true" [disabled]="disabled()" ariaLabel="Previous period" (click)="navigate(-1)" />
-        <good-button variant="outline" size="small" [disabled]="disabled()" (click)="goToday()">Today</good-button>
-        <good-button variant="outline" size="small" [icon]="chevronRight" [iconOnly]="true" [disabled]="disabled()" ariaLabel="Next period" (click)="navigate(1)" />
+      <div class="good-calendar-navigation" role="group" [aria-label]="'Calendar navigation' | goodT">
+        <good-button variant="outline" size="small" [icon]="chevronLeft" [iconOnly]="true" [disabled]="disabled()" [ariaLabel]="'Previous period' | goodT" (click)="navigate(-1)" />
+        <good-button variant="outline" size="small" [disabled]="disabled()" (click)="goToday()">{{'Today' | goodT}}</good-button>
+        <good-button variant="outline" size="small" [icon]="chevronRight" [iconOnly]="true" [disabled]="disabled()" [ariaLabel]="'Next period' | goodT" (click)="navigate(1)" />
       </div>
-      <div class="good-calendar-view-switch" role="group" aria-label="Calendar view">
+      <div class="good-calendar-view-switch" role="group" [aria-label]="'Calendar view' | goodT">
         @for (choice of views; track choice.value) {
           <button type="button" [disabled]="disabled()" [attr.aria-pressed]="view() === choice.value" [class.good-is-active]="view() === choice.value"
             (click)="setView(choice.value)">{{ choice.label }}</button>
@@ -30,9 +31,10 @@
       <ng-content select="[goodCalendarActions]" />
     </div>
   </header>
+  }
 
   @if (view() === 'month') {
-    <div class="good-calendar-month-scroll" role="region" [attr.aria-label]="monthLabel() + ' month view'" tabindex="0">
+    <div class="good-calendar-month-scroll" role="region" [attr.aria-label]="localeService.t('{period} month view',{period:monthLabel()})" tabindex="0">
       <div class="good-calendar-month">
         @for (weekday of weekdayLabels(); track $index) { <div class="good-calendar-weekday">{{ weekday }}</div> }
         @for (day of monthDays(); track day.key) {
@@ -41,7 +43,7 @@
             [class.good-calendar-drop-target]="dragTarget()?.key === day.key"
             (dblclick)="onEmptyDoubleClick($event, day.date)">
             <button type="button" class="good-calendar-day-number" [disabled]="disabled()" [class.good-is-today]="day.today"
-              [attr.aria-label]="'Show ' + dateLabel(day.date)" (click)="showDay(day.date)">{{ dayNumber(day.date) }}</button>
+              [attr.aria-label]="localeService.t('Show {date}',{date:dateLabel(day.date)})" (click)="showDay(day.date)">{{ dayNumber(day.date) }}</button>
             @for (holiday of day.holidays; track $index) { <span class="good-calendar-holiday" [title]="holiday">{{ holiday }}</span> }
             <div class="good-calendar-month-events">
               @for (event of day.events.slice(0, monthLimit()); track event.id) {
@@ -57,14 +59,14 @@
                   </button>
                   @if (canResizeAllDay(event, day.date)) {
                     <button type="button" class="good-calendar-resize-handle good-calendar-resize-handle-date"
-                      [attr.aria-label]="'Resize ' + event.title + ' by day; use left or right arrow keys'"
+                      [attr.aria-label]="localeService.t('Resize {title} by day; use left or right arrow keys',{title:event.title})"
                       (pointerdown)="onResizePointerDown($event, event)" (keydown)="onResizeHandleKeydown($event, event)"
                       (click)="$event.stopPropagation()"><span aria-hidden="true"></span></button>
                   }
                 </div>
               }
               @if (day.events.length > monthLimit()) {
-                <button type="button" class="good-calendar-more" [disabled]="disabled()" (click)="showDay(day.date)">+{{ day.events.length - monthLimit() }} more</button>
+                <button type="button" class="good-calendar-more" [disabled]="disabled()" (click)="showDay(day.date)">+{{ day.events.length - monthLimit() }} {{'more' | goodT}}</button>
               }
             </div>
           </div>
@@ -73,9 +75,9 @@
     </div>
   } @else if (view() === 'week' || view() === 'day') {
     @if (view() === 'day' && showDayStrip()) {
-      <nav class="good-calendar-day-strip" aria-label="Choose day">
+      <nav class="good-calendar-day-strip" [aria-label]="'Choose day' | goodT">
         @for (day of dayStripDays(); track $index) {
-          <button type="button" [disabled]="disabled()" [attr.aria-label]="'Show ' + dateLabel(day)"
+          <button type="button" [disabled]="disabled()" [attr.aria-label]="localeService.t('Show {date}',{date:dateLabel(day)})"
             [attr.aria-current]="day.getTime() === currentDay().getTime() ? 'date' : null"
             [class.good-is-selected]="day.getTime() === currentDay().getTime()"
             [class.good-is-today]="day.getTime() === todayDay()"
@@ -85,18 +87,19 @@
         }
       </nav>
     }
-    <div #timeScroll class="good-calendar-time-scroll" role="region" [attr.aria-label]="periodLabel() + ' time grid'" tabindex="0">
+    <div #timeScroll class="good-calendar-time-scroll" role="region" [attr.aria-label]="localeService.t('{period} time grid',{period:periodLabel()})" tabindex="0">
       <div class="good-calendar-time-grid" [style.--good-calendar-columns]="timeDays().length" [style.min-width.px]="gridMinWidth()"
         [style.--good-calendar-hour-height.px]="effectiveHourHeight()">
         <div class="good-calendar-time-corner" aria-hidden="true"></div>
         @for (day of timeDays(); track day.key) {
           <button type="button" class="good-calendar-time-heading" [disabled]="disabled()" [class.good-is-today]="day.today"
-            [attr.aria-label]="'Show ' + dateLabel(day.date) + (day.holidays.length ? ', ' + day.holidays.join(', ') : '')" (click)="showDay(day.date)">
+            [attr.aria-label]="(localeService.t('Show {date}',{date:dateLabel(day.date)}) + (day.holidays.length ? ', ' + day.holidays.join(', ') : '')) | goodT" (click)="showDay(day.date)">
             <span>{{ dayHeader(day.date) }}</span>
             @for (holiday of day.holidays; track $index) { <span class="good-calendar-holiday" [title]="holiday">{{ holiday }}</span> }
           </button>
         }
-        <div class="good-calendar-all-day-label">All day</div>
+        @if(showAllDayRow()){
+        <div class="good-calendar-all-day-label">{{'All day' | goodT}}</div>
         @for (day of timeDays(); track day.key) {
           <div class="good-calendar-all-day-cell" [attr.data-calendar-day]="day.key"
             [class.good-calendar-fully-nonworking]="day.fullyNonWorking"
@@ -113,13 +116,14 @@
                   (pointerdown)="onEventPointerDown($event, event)" (keydown)="onEventKeydown($event, event)">{{ event.title }}</button>
                 @if (view() === 'week' && canResizeAllDay(event, day.date)) {
                   <button type="button" class="good-calendar-resize-handle good-calendar-resize-handle-date"
-                    [attr.aria-label]="'Resize ' + event.title + ' by day; use left or right arrow keys'"
+                    [attr.aria-label]="localeService.t('Resize {title} by day; use left or right arrow keys',{title:event.title})"
                     (pointerdown)="onResizePointerDown($event, event)" (keydown)="onResizeHandleKeydown($event, event)"
                     (click)="$event.stopPropagation()"><span aria-hidden="true"></span></button>
                 }
               </div>
             }
           </div>
+        }
         }
         <div class="good-calendar-hour-rail" [style.height.px]="gridHeight()" aria-hidden="true">
           @for (hour of hours; track hour) { <span [style.top.px]="hour * effectiveHourHeight()">{{ hourLabel(hour) }}</span> }
@@ -164,7 +168,7 @@
                   (click)="onEventClick($event, event.event)" (dblclick)="onEventDoubleClick($event, event.event)"
                   (pointerdown)="onEventPointerDown($event, event.event)" (keydown)="onEventKeydown($event, event.event)">
                   <strong>{{ event.event.title }}</strong>
-                  <span>{{ event.continuesBefore ? 'Continued · ' : '' }}{{ minuteLabel(event.startMinute) }}</span>
+                  <span>{{(event.continuesBefore ? 'Continued · ' : '') | goodT}}{{ minuteLabel(event.startMinute) }}</span>
                 </button>
                 }
                 @if (cleanupHeight(event) > 0) {
@@ -174,7 +178,7 @@
                 @if (event.endMinute > event.startMinute && !event.continuesAfter && canResize(event.event)) {
                   <button type="button" class="good-calendar-resize-handle good-calendar-resize-handle-time"
                     [style.top.px]="setupHeight(event) + previewHeight(event, day.date)"
-                    [attr.aria-label]="'Resize ' + event.event.title + ' by time; use up or down arrow keys'"
+                    [attr.aria-label]="localeService.t('Resize {title} by time; use up or down arrow keys',{title:event.event.title})"
                     (pointerdown)="onResizePointerDown($event, event.event)" (keydown)="onResizeHandleKeydown($event, event.event)"
                     (click)="$event.stopPropagation()"><span aria-hidden="true"></span></button>
                 }

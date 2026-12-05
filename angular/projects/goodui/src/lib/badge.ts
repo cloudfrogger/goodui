@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { LucideDynamicIcon, LucideX } from '@lucide/angular';
 import { GoodButtonIcon } from './models';
@@ -10,7 +11,7 @@ export type GoodBadgeSize = 'small' | 'medium' | 'default' | 'large';
 @Component({
   selector: 'good-badge',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-badge' },
   template: `
@@ -18,9 +19,9 @@ export type GoodBadgeSize = 'small' | 'medium' | 'default' | 'large';
       [attr.data-shape]="shape()" [attr.data-size]="size()">
       @if (icon(); as iconData) { <svg class="good-badge-icon" [lucideIcon]="iconData" [size]="iconSize()" aria-hidden="true"></svg> }
       @else if (iconSrc(); as source) { <img class="good-badge-icon" [src]="source" alt="" /> }
-      <span class="good-badge-label">{{ label() }}</span>
+      <span class="good-badge-label">{{(label()) | goodT}}</span>
       @if (removable()) {
-        <button class="good-badge-remove" type="button" [attr.aria-label]="removeLabel() || 'Remove ' + label()"
+        <button class="good-badge-remove" type="button" [attr.aria-label]="(removeLabel() || 'Remove ' + label()) | goodT"
           (click)="onRemove($event)"><svg [lucideIcon]="removeIcon" [size]="iconSize()" aria-hidden="true"></svg></button>
       }
     </span>

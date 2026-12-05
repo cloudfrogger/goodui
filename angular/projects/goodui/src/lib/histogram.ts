@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, signal, viewChild } from '@angular/core';
 import { LucideChartColumn, LucideTable2 } from '@lucide/angular';
 import { GoodButtonComponent } from './button';
@@ -24,7 +25,7 @@ interface HistogramBar { id: string; x: number; y: number; width: number; height
 
 @Component({
   selector: 'good-histogram', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
   host: { class: 'good-histogram' }, templateUrl: './histogram.html',
 })
 export class GoodHistogramComponent {

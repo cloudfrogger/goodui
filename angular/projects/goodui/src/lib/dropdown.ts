@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Directive, ElementRef, HostListener, OnDestroy, PLATFORM_ID, contentChild, effect, inject, input, model, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -32,7 +33,7 @@ let nextDropdownId = 0;
 @Component({
   selector: 'good-dropdown',
   standalone: true,
-  imports: [GoodButtonComponent, LucideDynamicIcon, RouterLink, NgTemplateOutlet],
+  imports: [GoodTranslatePipe,GoodButtonComponent, LucideDynamicIcon, RouterLink, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <good-button [icon]="icon()" [endIcon]="showChevron() && !iconOnly() ? chevronDown : undefined"
@@ -80,7 +81,7 @@ let nextDropdownId = 0;
             </button>
           }
           @if (item.children?.length && isSubmenuOpen(item, depth)) {
-            <div class="good-dropdown-submenu" role="menu" [id]="submenuId(item)" [attr.aria-label]="item.label"
+            <div class="good-dropdown-submenu" role="menu" [id]="submenuId(item)" [attr.aria-label]="(item.label) | goodT"
               [attr.data-depth]="depth + 1" [attr.data-side]="submenuSide()[item.id] || 'right'">
               <ng-container *ngTemplateOutlet="menuItems; context: { $implicit: item.children, depth: depth + 1 }" />
             </div>
@@ -91,7 +92,7 @@ let nextDropdownId = 0;
 
     <ng-template #itemContent let-item>
       @if (item.icon; as itemIcon) { <svg class="good-dropdown-item-icon" [lucideIcon]="itemIcon" [size]="16" aria-hidden="true"></svg> }
-      <span class="good-dropdown-item-label">{{ item.label }}</span>
+      <span class="good-dropdown-item-label">{{(item.label) | goodT}}</span>
       @if (item.detail) { <span class="good-dropdown-item-detail">{{ item.detail }}</span> }
       @if (item.badge) { <span class="good-dropdown-badge">{{ item.badge }}</span> }
     </ng-template>

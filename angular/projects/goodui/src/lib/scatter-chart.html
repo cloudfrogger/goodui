@@ -1,9 +1,9 @@
 <good-card>
-  <good-card-header [title]="title()" [headingLevel]="3">
+  <good-card-header [title]="(title()) | goodT" [headingLevel]="3">
     @if (showDataToggle()) {
       <good-button goodCardActions variant="ghost" size="small" [iconOnly]="true"
         [icon]="dataVisible() ? chartIcon : tableIcon" [ariaPressed]="dataVisible()"
-        [ariaLabel]="dataVisible() ? 'Show chart' : 'Show data'"
+        [ariaLabel]="(dataVisible() ? 'Show chart' : 'Show data') | goodT"
         (click)="dataVisible.set(!dataVisible())" />
     }
   </good-card-header>
@@ -11,15 +11,15 @@
   @if (errors().length) {
     <div class="good-chart-message" role="alert">{{ errors().join(' ') }}</div>
   } @else if (!tableRows().length) {
-    <div class="good-chart-message">No data to display.</div>
+    <div class="good-chart-message">{{'No data to display.' | goodT}}</div>
   } @else if (dataVisible()) {
-    <p class="good-chart-table-hint">Scroll horizontally to see all columns.</p>
-    <good-table [label]="title() + ' data'" tableStyle="compact" [data]="tableRows()"
+    <p class="good-chart-table-hint">{{'Scroll horizontally to see all columns.' | goodT}}</p>
+    <good-table [label]="(title() + ' data') | goodT" tableStyle="compact" [data]="tableRows()"
       [columns]="tableColumns()" [reorderable]="false" />
   } @else {
     <div #plot class="good-chart-plot">
       <svg [attr.viewBox]="'0 0 ' + width() + ' ' + height" role="img"
-        [attr.aria-label]="ariaLabel() || title()" preserveAspectRatio="xMidYMid meet">
+        [attr.aria-label]="(ariaLabel() || title()) | goodT" preserveAspectRatio="xMidYMid meet">
         @for (tick of yTicks(); track $index) {
           <line class="good-chart-grid" [attr.x1]="left" [attr.x2]="width() - right"
             [attr.y1]="tick.y" [attr.y2]="tick.y" />
@@ -39,7 +39,7 @@
       @if (yAxis().label) { <span class="good-chart-y-label">{{ yAxis().label }}</span> }
       @if (xAxis().label) { <span class="good-chart-x-label">{{ xAxis().label }}</span> }
     </div>
-    <div class="good-chart-legend" aria-label="Series legend">
+    <div class="good-chart-legend" [aria-label]="'Series legend' | goodT">
       @for (series of legend(); track series.id) {
         <span class="good-chart-legend-item"><i [style.background]="series.color" aria-hidden="true"></i>{{ series.label }}</span>
       }

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { NgTemplateOutlet } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
@@ -51,24 +52,24 @@ let nextListboxId = 0;
 @Component({
   selector: 'good-listbox',
   standalone: true,
-  imports: [NgTemplateOutlet, LucideDynamicIcon],
+  imports: [GoodTranslatePipe,NgTemplateOutlet, LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodListboxComponent), multi: true }],
   host: { class: 'good-listbox', '[attr.data-disabled]': 'isDisabled()', '[attr.data-bordered]': 'bordered()', '[attr.data-compact]': 'compact()', '(focusout)': 'onFocusOut($event)' },
   template: `
-    @if (showLabel()) { <div class="good-listbox-label" [id]="labelId">{{ label() }}</div> }
+    @if (showLabel()) { <div class="good-listbox-label" [id]="labelId">{{(label()) | goodT}}</div> }
     <div class="good-listbox-frame" [attr.data-appearance]="appearance()">
       @if (searchable()) {
         <div class="good-listbox-search">
           @if (searchIconSrc()) { <img [src]="searchIconSrc()" alt="" aria-hidden="true" /> }
           @else { <svg [lucideIcon]="searchIcon()" [size]="16" aria-hidden="true"></svg> }
           <input type="search" [value]="query()" [placeholder]="searchPlaceholder()"
-            [attr.aria-label]="'Search ' + label()" [attr.aria-controls]="listId"
+            [attr.aria-label]="('Search ' + label()) | goodT" [attr.aria-controls]="listId"
             [disabled]="isDisabled()" (input)="onSearch($event)" (keydown)="onSearchKeydown($event)" />
         </div>
       }
       <div #list class="good-listbox-list" [attr.role]="selectionMode() === 'none' ? 'list' : 'listbox'" [id]="listId"
-        [attr.aria-label]="showLabel() ? null : label()"
+        [attr.aria-label]="(showLabel() ? null : label()) | goodT"
         [attr.aria-labelledby]="showLabel() ? labelId : null"
         [attr.aria-multiselectable]="selectionMode() === 'multiple' ? 'true' : null"
         [attr.aria-activedescendant]="selectionMode() === 'none' ? null : activeOptionId()"
@@ -82,14 +83,14 @@ let nextListboxId = 0;
               @if (selectionMode() === 'none') {
                 <div role="listitem">
                   <button type="button" class="good-listbox-option" [id]="optionId(item.id)"
-                    [attr.aria-label]="item.label" [disabled]="isDisabled() || item.disabled"
+                    [attr.aria-label]="(item.label) | goodT" [disabled]="isDisabled() || item.disabled"
                     (click)="activate(item)">
                     <ng-container [ngTemplateOutlet]="rowContent" [ngTemplateOutletContext]="{ $implicit: item }" />
                   </button>
                 </div>
               } @else {
                 <div class="good-listbox-option" role="option" [id]="optionId(item.id)"
-                  [attr.aria-label]="item.label" [attr.aria-selected]="isSelected(item.id)"
+                  [attr.aria-label]="(item.label) | goodT" [attr.aria-selected]="isSelected(item.id)"
                   [attr.aria-disabled]="item.disabled ? 'true' : null"
                   [attr.data-selected]="isSelected(item.id)" [attr.data-active]="activeId() === item.id"
                   (pointerenter)="setActive(item)" (click)="activate(item)">
@@ -114,8 +115,8 @@ let nextListboxId = 0;
         @if (item.icon; as icon) { <svg class="good-listbox-icon" [lucideIcon]="icon" [size]="18" aria-hidden="true"></svg> }
         @else if (item.iconSrc; as source) { <img class="good-listbox-icon" [src]="source" alt="" /> }
         <span class="good-listbox-copy">
-          <span class="good-listbox-item-label">{{ item.label }}</span>
-          @if (item.description) { <span class="good-listbox-description">{{ item.description }}</span> }
+          <span class="good-listbox-item-label">{{(item.label) | goodT}}</span>
+          @if (item.description) { <span class="good-listbox-description">{{(item.description) | goodT}}</span> }
         </span>
         @if (item.tags?.length) {
           <span class="good-listbox-tags" aria-hidden="true">

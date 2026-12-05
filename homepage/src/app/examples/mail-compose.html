@@ -1,0 +1,14 @@
+<good-workspace [label]="'E-Mail verfassen' | goodT" navigation="commandbar">
+  <good-mail-composer
+    [title]="title() | goodT"
+    [(value)]="draft"
+    [busy]="busy()||!ready()"
+    [status]="status() | goodT"
+    [sendLabel]="'Demo senden' | goodT"
+    (filesAdded)="addFiles($event)"
+    (attachmentRemoved)="removeFile($event)"
+    (submitted)="save($event,true)"
+    (draftSaved)="save($event)"
+    (cancelled)="leave()"
+  />
+</good-workspace>

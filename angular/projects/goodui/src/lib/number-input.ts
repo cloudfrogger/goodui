@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, OnDestroy, booleanAttribute, computed, effect, forwardRef, input, model, signal } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import { LucideDynamicIcon, LucideMinus, LucidePlus } from '@lucide/angular';
@@ -10,7 +11,7 @@ let nextNumberInputId = 0;
 @Component({
   selector: 'good-number-input',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-number-input', '[attr.data-full-width]': 'fullWidth()' },
   providers: [
@@ -18,11 +19,11 @@ let nextNumberInputId = 0;
     { provide: NG_VALIDATORS, useExisting: forwardRef(() => GoodNumberInputComponent), multi: true },
   ],
   template: `
-    @if (showLabel()) { <label class="good-number-label" [for]="fieldId()">{{ label() }}</label> }
+    @if (showLabel()) { <label class="good-number-label" [for]="fieldId()">{{(label()) | goodT}}</label> }
     <div class="good-number-control" [attr.data-size]="size()" [attr.data-disabled]="isDisabled()"
       [attr.data-editing]="editing()" [attr.data-animating]="previousText() !== null">
       <button type="button" class="good-number-button" [disabled]="isDisabled() || atMin()"
-        [attr.aria-label]="'Decrease ' + label()" (click)="adjust(-1)">
+        [attr.aria-label]="('Decrease' | goodT)+' '+(label() | goodT)" (click)="adjust(-1)">
         <svg [lucideIcon]="minusIcon" [size]="iconSize()" aria-hidden="true"></svg>
       </button>
       <div class="good-number-center">
@@ -45,12 +46,12 @@ let nextNumberInputId = 0;
         </div>
         <input class="good-number-native" type="number" inputmode="decimal" [id]="fieldId()" [name]="name()"
           [value]="editing() ? draft() : displayText()" [min]="effectiveMin()" [attr.max]="finiteMax()"
-          [step]="effectiveStep()" [disabled]="isDisabled()" [attr.aria-label]="label()"
+          [step]="effectiveStep()" [disabled]="isDisabled()" [attr.aria-label]="(label()) | goodT"
           [attr.aria-describedby]="describedBy() || null" [attr.aria-invalid]="invalid() ? 'true' : null"
           (focus)="onFocus()" (input)="onInput($event)" (blur)="onBlur()" (keydown)="onKeydown($event)" />
       </div>
       <button type="button" class="good-number-button" [disabled]="isDisabled() || atMax()"
-        [attr.aria-label]="'Increase ' + label()" (click)="adjust(1)">
+        [attr.aria-label]="('Increase' | goodT)+' '+(label() | goodT)" (click)="adjust(1)">
         <svg [lucideIcon]="plusIcon" [size]="iconSize()" aria-hidden="true"></svg>
       </button>
     </div>

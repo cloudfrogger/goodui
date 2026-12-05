@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "goodui": {
+      "projectType": "library",
+      "root": "angular/projects/goodui",
+      "sourceRoot": "angular/projects/goodui/src",
+      "prefix": "good",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "angular/projects/goodui/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "angular/projects/goodui/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "angular/projects/goodui/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+<good-workspace [label]="'GoodUI Patientenanlage' | goodT" activePane="patient" navigation="commandbar">
+ <good-workspace-commandbar [title]="'Neuer Patient' | goodT" [contextLabel]="(status()) | goodT" [primaryAction]="primaryAction()" [actions]="actions"
+  (actionSelected)="$event==='save'?save():$event==='demo'?demo():$event==='reset'?requestReset():$event==='cancel'?cancel():source.open.set(true)" />
+ <good-workspace-body>
+  <good-workspace-pane value="patient" [label]="'Patientenanlage' | goodT" size="main">
+   <good-scroll-area [label]="'Patientenformular' | goodT" padding="content">
+    <good-form #patientForm appearance="sheet" density="compact" [formGroup]="form" (ngSubmit)="save()">
+     @if(submitted() && form.invalid){<good-alert tone="destructive" appearance="outline" size="small" [title]="'Bitte Angaben ergänzen' | goodT" [message]="(validationSummary()) | goodT" />}
+<good-group [title]="'Personalien' | goodT" appearance="plain" [headingLevel]="2">
+ <good-form-row>
+  <good-form-field><good-input [label]="'Vorname' | goodT" [showLabel]="true" formControlName="firstName" [error]="invalid('firstName')" [required]="true" type="text" autocomplete="given-name" [describedBy]="invalid('firstName')?'patient-firstName-error':''" />@if(invalid('firstName')){<good-error-text id="patient-firstName-error">{{(errorFor('firstName')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Nachname' | goodT" [showLabel]="true" formControlName="lastName" [error]="invalid('lastName')" [required]="true" type="text" autocomplete="family-name" [describedBy]="invalid('lastName')?'patient-lastName-error':''" />@if(invalid('lastName')){<good-error-text id="patient-lastName-error">{{(errorFor('lastName')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-date-input [label]="'Geburtsdatum' | goodT" [showLabel]="true" formControlName="birthDate" [error]="invalid('birthDate')" [required]="true" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('birthDate')?'patient-birthDate-error':''" />@if(invalid('birthDate')){<good-error-text id="patient-birthDate-error">{{(errorFor('birthDate')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-select [label]="'Geschlecht' | goodT" [showLabel]="true" formControlName="gender" [error]="invalid('gender')" [options]="genders" [describedBy]="invalid('gender')?'patient-gender-error':''" />@if(invalid('gender')){<good-error-text id="patient-gender-error">{{(errorFor('gender')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-select [label]="'Anrede' | goodT" [showLabel]="true" formControlName="salutation" [error]="invalid('salutation')" [options]="salutations" [describedBy]="invalid('salutation')?'patient-salutation-error':''" />@if(invalid('salutation')){<good-error-text id="patient-salutation-error">{{(errorFor('salutation')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Titel' | goodT" [showLabel]="true" formControlName="title" [error]="invalid('title')" type="text" [placeholder]="'z. B. Dr.' | goodT" [describedBy]="invalid('title')?'patient-title-error':''" />@if(invalid('title')){<good-error-text id="patient-title-error">{{(errorFor('title')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Vorsatzwort' | goodT" [showLabel]="true" formControlName="namePrefix" [error]="invalid('namePrefix')" type="text" [describedBy]="invalid('namePrefix')?'patient-namePrefix-error':''" />@if(invalid('namePrefix')){<good-error-text id="patient-namePrefix-error">{{(errorFor('namePrefix')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Namenszusatz' | goodT" [showLabel]="true" formControlName="nameSuffix" [error]="invalid('nameSuffix')" type="text" [describedBy]="invalid('nameSuffix')?'patient-nameSuffix-error':''" />@if(invalid('nameSuffix')){<good-error-text id="patient-nameSuffix-error">{{(errorFor('nameSuffix')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Nationalität' | goodT" [showLabel]="true" formControlName="nationality" [error]="invalid('nationality')" type="text" [describedBy]="invalid('nationality')?'patient-nationality-error':''" />@if(invalid('nationality')){<good-error-text id="patient-nationality-error">{{(errorFor('nationality')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-date-input [label]="'Patient seit' | goodT" [showLabel]="true" formControlName="patientSince" [error]="invalid('patientSince')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('patientSince')?'patient-patientSince-error':''" />@if(invalid('patientSince')){<good-error-text id="patient-patientSince-error">{{(errorFor('patientSince')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+</good-group>
+<good-group [title]="'Kontaktdaten' | goodT" appearance="plain" [headingLevel]="2">
+ <good-form-row>
+  <good-form-field><good-input [label]="'Telefon' | goodT" [showLabel]="true" formControlName="phone" [error]="invalid('phone')" type="tel" autocomplete="tel" [describedBy]="invalid('phone')?'patient-phone-error':''" />@if(invalid('phone')){<good-error-text id="patient-phone-error">{{(errorFor('phone')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'E-Mail' | goodT" [showLabel]="true" formControlName="email" [error]="invalid('email')" type="email" autocomplete="email" [describedBy]="invalid('email')?'patient-email-error':''" />@if(invalid('email')){<good-error-text id="patient-email-error">{{(errorFor('email')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Zweite Telefonnummer' | goodT" [showLabel]="true" formControlName="secondPhone" [error]="invalid('secondPhone')" type="tel" [describedBy]="invalid('secondPhone')?'patient-secondPhone-error':''" />@if(invalid('secondPhone')){<good-error-text id="patient-secondPhone-error">{{(errorFor('secondPhone')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Fax' | goodT" [showLabel]="true" formControlName="fax" [error]="invalid('fax')" type="tel" [describedBy]="invalid('fax')?'patient-fax-error':''" />@if(invalid('fax')){<good-error-text id="patient-fax-error">{{(errorFor('fax')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+</good-group>
+<good-group [title]="'Adresse' | goodT" appearance="plain" [headingLevel]="2">
+ <good-form-row>
+  <good-form-field><good-input [label]="'Straße' | goodT" [showLabel]="true" formControlName="street" [error]="invalid('street')" type="text" autocomplete="address-line1" [describedBy]="invalid('street')?'patient-street-error':''" />@if(invalid('street')){<good-error-text id="patient-street-error">{{(errorFor('street')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Hausnummer' | goodT" [showLabel]="true" formControlName="houseNumber" [error]="invalid('houseNumber')" type="text" [describedBy]="invalid('houseNumber')?'patient-houseNumber-error':''" />@if(invalid('houseNumber')){<good-error-text id="patient-houseNumber-error">{{(errorFor('houseNumber')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Postleitzahl' | goodT" [showLabel]="true" formControlName="postalCode" [error]="invalid('postalCode')" type="text" inputMode="numeric" autocomplete="postal-code" [describedBy]="invalid('postalCode')?'patient-postalCode-error':''" />@if(invalid('postalCode')){<good-error-text id="patient-postalCode-error">{{(errorFor('postalCode')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Ort' | goodT" [showLabel]="true" formControlName="city" [error]="invalid('city')" type="text" autocomplete="address-level2" [describedBy]="invalid('city')?'patient-city-error':''" />@if(invalid('city')){<good-error-text id="patient-city-error">{{(errorFor('city')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-select-country [label]="'Land' | goodT" [showLabel]="true" formControlName="country" [error]="invalid('country')" [filterable]="true" [describedBy]="invalid('country')?'patient-country-error':''" />@if(invalid('country')){<good-error-text id="patient-country-error">{{(errorFor('country')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Adresszusatz' | goodT" [showLabel]="true" formControlName="addressExtra" [error]="invalid('addressExtra')" type="text" autocomplete="address-line2" [describedBy]="invalid('addressExtra')?'patient-addressExtra-error':''" />@if(invalid('addressExtra')){<good-error-text id="patient-addressExtra-error">{{(errorFor('addressExtra')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Postfach (optional)' | goodT" [showLabel]="true" formControlName="postbox" [error]="invalid('postbox')" type="text" [describedBy]="invalid('postbox')?'patient-postbox-error':''" />@if(invalid('postbox')){<good-error-text id="patient-postbox-error">{{(errorFor('postbox')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-select-country [label]="'Postfach-Land' | goodT" [showLabel]="true" formControlName="postboxCountry" [error]="invalid('postboxCountry')" [filterable]="true" [describedBy]="invalid('postboxCountry')?'patient-postboxCountry-error':''" />@if(invalid('postboxCountry')){<good-error-text id="patient-postboxCountry-error">{{(errorFor('postboxCountry')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Postfach-Postleitzahl' | goodT" [showLabel]="true" formControlName="postboxPostalCode" [error]="invalid('postboxPostalCode')" type="text" [describedBy]="invalid('postboxPostalCode')?'patient-postboxPostalCode-error':''" />@if(invalid('postboxPostalCode')){<good-error-text id="patient-postboxPostalCode-error">{{(errorFor('postboxPostalCode')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Postfach-Ort' | goodT" [showLabel]="true" formControlName="postboxCity" [error]="invalid('postboxCity')" type="text" [describedBy]="invalid('postboxCity')?'patient-postboxCity-error':''" />@if(invalid('postboxCity')){<good-error-text id="patient-postboxCity-error">{{(errorFor('postboxCity')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+</good-group>
+<good-group [title]="'Versicherung' | goodT" appearance="plain" [headingLevel]="2">
+ <good-radio-group [label]="'Versicherungsart' | goodT" [showLabel]="false" [options]="insuranceTypes" formControlName="insuranceType" orientation="horizontal" appearance="segmented" />
+ <good-form-row>
+  <good-form-field><good-input [label]="'Kasse / Versicherung' | goodT" [showLabel]="true" formControlName="insurer" [error]="invalid('insurer')" type="text" [required]="patient().insuranceType==='public'" [describedBy]="invalid('insurer')?'patient-insurer-error':''" />@if(invalid('insurer')){<good-error-text id="patient-insurer-error">{{(errorFor('insurer')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Versichertennummer' | goodT" [showLabel]="true" formControlName="insuranceNumber" [error]="invalid('insuranceNumber')" type="text" [describedBy]="invalid('insuranceNumber')?'patient-insuranceNumber-error':''" />@if(invalid('insuranceNumber')){<good-error-text id="patient-insuranceNumber-error">{{(errorFor('insuranceNumber')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-select [label]="'Versichertenstatus' | goodT" [showLabel]="true" formControlName="insuranceStatus" [error]="invalid('insuranceStatus')" [options]="insuranceStatuses" [describedBy]="invalid('insuranceStatus')?'patient-insuranceStatus-error':''" />@if(invalid('insuranceStatus')){<good-error-text id="patient-insuranceStatus-error">{{(errorFor('insuranceStatus')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'KV-Nummer' | goodT" [showLabel]="true" formControlName="kvNumber" [error]="invalid('kvNumber')" type="text" [describedBy]="invalid('kvNumber')?'patient-kvNumber-error':''" />@if(invalid('kvNumber')){<good-error-text id="patient-kvNumber-error">{{(errorFor('kvNumber')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Institutionskennzeichen (IK)' | goodT" [showLabel]="true" formControlName="institutionCode" [error]="invalid('institutionCode')" type="text" [describedBy]="invalid('institutionCode')?'patient-institutionCode-error':''" />@if(invalid('institutionCode')){<good-error-text id="patient-institutionCode-error">{{(errorFor('institutionCode')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-date-input [label]="'Einlesetag' | goodT" [showLabel]="true" formControlName="captureDate" [error]="invalid('captureDate')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('captureDate')?'patient-captureDate-error':''" />@if(invalid('captureDate')){<good-error-text id="patient-captureDate-error">{{(errorFor('captureDate')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-date-input [label]="'Gültig von' | goodT" [showLabel]="true" formControlName="validFrom" [error]="invalid('validFrom')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('validFrom')?'patient-validFrom-error':''" />@if(invalid('validFrom')){<good-error-text id="patient-validFrom-error">{{(errorFor('validFrom')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-date-input [label]="'Gültig bis' | goodT" [showLabel]="true" formControlName="validUntil" [error]="invalid('validUntil')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('validUntil')?'patient-validUntil-error':''" />@if(invalid('validUntil')){<good-error-text id="patient-validUntil-error">{{(errorFor('validUntil')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-action-group spacing="small" [wrap]="true">
+ <good-button variant="outline" [icon]="icons.card" (click)="chipcard()">{{'Chipkarte · Demo' | goodT}}</good-button>
+ <good-button variant="ghost" [icon]="icons.person" (click)="manual()">{{'Manuell erfassen' | goodT}}</good-button>
+ <good-button variant="ghost" [icon]="icons.person" (click)="openDetail('insured')">{{'Hauptversicherte Person' | goodT}}</good-button>
+ <good-button variant="ghost" [icon]="icons.help" (click)="openDetail('services')">{{'eServices' | goodT}}</good-button>
+</good-action-group>
+ <good-hint>{{captureSource() | goodT}} {{'· Keine Anbindung an einen Kartenleser.' | goodT}}</good-hint>
+</good-group>
+<good-group [title]="'Abrechnung' | goodT" appearance="plain" [headingLevel]="2">
+ <good-form-row>
+  <good-form-field><good-select [label]="'Abrechnungsbereich' | goodT" [showLabel]="true" formControlName="billingArea" [error]="invalid('billingArea')" [options]="billingAreas" [describedBy]="invalid('billingArea')?'patient-billingArea-error':''" />@if(invalid('billingArea')){<good-error-text id="patient-billingArea-error">{{(errorFor('billingArea')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-select [label]="'Tarif' | goodT" [showLabel]="true" formControlName="tariff" [error]="invalid('tariff')" [options]="tariffs" [describedBy]="invalid('tariff')?'patient-tariff-error':''" />@if(invalid('tariff')){<good-error-text id="patient-tariff-error">{{(errorFor('tariff')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-select [label]="'Personenkreis' | goodT" [showLabel]="true" formControlName="personGroup" [error]="invalid('personGroup')" [options]="personGroups" [describedBy]="invalid('personGroup')?'patient-personGroup-error':''" />@if(invalid('personGroup')){<good-error-text id="patient-personGroup-error">{{(errorFor('personGroup')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'SKT-Zusatz' | goodT" [showLabel]="true" formControlName="specialPayer" [error]="invalid('specialPayer')" type="text" [describedBy]="invalid('specialPayer')?'patient-specialPayer-error':''" />@if(invalid('specialPayer')){<good-error-text id="patient-specialPayer-error">{{(errorFor('specialPayer')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-date-input [label]="'Gebührenbefreit bis' | goodT" [showLabel]="true" formControlName="exemptUntil" [error]="invalid('exemptUntil')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('exemptUntil')?'patient-exemptUntil-error':''" />@if(invalid('exemptUntil')){<good-error-text id="patient-exemptUntil-error">{{(errorFor('exemptUntil')) | goodT}}</good-error-text>}</good-form-field>
+  <good-checkbox [label]="'Zusatzkennzeichen für die Abrechnung' | goodT" [showLabel]="true" formControlName="billingFlag" />
+ </good-form-row>
+</good-group>
+<good-group [title]="'Medizinische Stammdaten' | goodT" appearance="plain" [headingLevel]="2">
+ <good-form-row>
+  <good-form-field><good-input [label]="'Größe (cm)' | goodT" [showLabel]="true" [value]="patient().height" [readonly]="true" [placeholder]="'Unter Biometriedaten erfassen' | goodT" /></good-form-field>
+  <good-form-field><good-select [label]="'Blutgruppe' | goodT" [showLabel]="true" formControlName="bloodGroup" [error]="invalid('bloodGroup')" [options]="bloodGroups" [describedBy]="invalid('bloodGroup')?'patient-bloodGroup-error':''" />@if(invalid('bloodGroup')){<good-error-text id="patient-bloodGroup-error">{{(errorFor('bloodGroup')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-select [label]="'Kinder' | goodT" [showLabel]="true" formControlName="children" [error]="invalid('children')" [options]="counts" [describedBy]="invalid('children')?'patient-children-error':''" />@if(invalid('children')){<good-error-text id="patient-children-error">{{(errorFor('children')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-select [label]="'Geburten' | goodT" [showLabel]="true" formControlName="births" [error]="invalid('births')" [options]="counts" [describedBy]="invalid('births')?'patient-births-error':''" />@if(invalid('births')){<good-error-text id="patient-births-error">{{(errorFor('births')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-date-input [label]="'Arbeitsunfähig bis' | goodT" [showLabel]="true" formControlName="incapacityUntil" [error]="invalid('incapacityUntil')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('incapacityUntil')?'patient-incapacityUntil-error':''" />@if(invalid('incapacityUntil')){<good-error-text id="patient-incapacityUntil-error">{{(errorFor('incapacityUntil')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Röntgen-Nummer' | goodT" [showLabel]="true" formControlName="xrayNumber" [error]="invalid('xrayNumber')" type="text" [describedBy]="invalid('xrayNumber')?'patient-xrayNumber-error':''" />@if(invalid('xrayNumber')){<good-error-text id="patient-xrayNumber-error">{{(errorFor('xrayNumber')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-date-input [label]="'Tag der Entbindung' | goodT" [showLabel]="true" formControlName="deliveryDate" [error]="invalid('deliveryDate')" [locale]="locale.locale()" [disabledWeekdays]="[]" [describedBy]="invalid('deliveryDate')?'patient-deliveryDate-error':''" />@if(invalid('deliveryDate')){<good-error-text id="patient-deliveryDate-error">{{(errorFor('deliveryDate')) | goodT}}</good-error-text>}</good-form-field>
+  <good-checkbox [label]="'Besondere Kennzeichnung' | goodT" [showLabel]="true" formControlName="marked" />
+ </good-form-row>
+ <good-checkbox [label]="'Chroniker-Kennzeichen' | goodT" [showLabel]="true" formControlName="chronic" />
+ <good-action-group spacing="small" [wrap]="true">
+ <good-button variant="outline" [icon]="icons.risks" (click)="openDetail('risks')">{{'Risikofaktoren' | goodT}}</good-button>
+ <good-button variant="outline" [icon]="icons.biometrics" (click)="openDetail('biometrics')">{{'Biometriedaten' | goodT}}</good-button>
+ <good-button variant="ghost" [icon]="icons.help" (click)="openDetail('notes')">{{'Weitere Informationen' | goodT}}</good-button>
+</good-action-group>
+</good-group>
+<good-group [title]="'Zuordnung &amp; Verwaltung' | goodT" appearance="plain" [headingLevel]="2">
+ <good-form-row>
+  <good-form-field><good-input [label]="'Hausarzt / Hausärztin' | goodT" [showLabel]="true" formControlName="familyDoctor" [error]="invalid('familyDoctor')" type="text" [describedBy]="invalid('familyDoctor')?'patient-familyDoctor-error':''" />@if(invalid('familyDoctor')){<good-error-text id="patient-familyDoctor-error">{{(errorFor('familyDoctor')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-select [label]="'Interne Zuordnung' | goodT" [showLabel]="true" formControlName="team" [error]="invalid('team')" [options]="teams" [describedBy]="invalid('team')?'patient-team-error':''" />@if(invalid('team')){<good-error-text id="patient-team-error">{{(errorFor('team')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-row>
+  <good-form-field><good-input [label]="'Arbeitgeber' | goodT" [showLabel]="true" formControlName="employer" [error]="invalid('employer')" type="text" [describedBy]="invalid('employer')?'patient-employer-error':''" />@if(invalid('employer')){<good-error-text id="patient-employer-error">{{(errorFor('employer')) | goodT}}</good-error-text>}</good-form-field>
+  <good-form-field><good-input [label]="'Entfernung (km)' | goodT" [showLabel]="true" formControlName="distance" [error]="invalid('distance')" type="text" inputMode="decimal" [describedBy]="invalid('distance')?'patient-distance-error':''" />@if(invalid('distance')){<good-error-text id="patient-distance-error">{{(errorFor('distance')) | goodT}}</good-error-text>}</good-form-field>
+ </good-form-row>
+ <good-form-field><good-input [label]="'Berufsgenossenschaft / Krankenhaus' | goodT" [showLabel]="true" formControlName="occupationalProvider" [error]="invalid('occupationalProvider')" type="text" [describedBy]="invalid('occupationalProvider')?'patient-occupationalProvider-error':''" />@if(invalid('occupationalProvider')){<good-error-text id="patient-occupationalProvider-error">{{(errorFor('occupationalProvider')) | goodT}}</good-error-text>}</good-form-field>
+ <good-action-group spacing="small" [wrap]="true">
+ <good-button variant="outline" [icon]="icons.bank" (click)="openDetail('bank')">{{'Bankverbindung' | goodT}}</good-button>
+</good-action-group>
+</good-group>
+     <good-action-group justify="end" align="center" spacing="small" [wrap]="true">
+      <good-button variant="outline" (click)="cancel()">{{'Abbrechen' | goodT}}</good-button>
+      <good-button type="submit" [icon]="icons.save">{{primaryAction().label | goodT}}</good-button>
+     </good-action-group>
+    </good-form>
+   </good-scroll-area>
+  </good-workspace-pane>
+ </good-workspace-body>
+</good-workspace>
+<good-modal [(open)]="detailOpen" size="default" [scrollBody]="true" mobilePresentation="dialog">
+ <good-modal-header [title]="(detailTitle()) | goodT" [description]="'Die Angaben gehören zum aktuellen Patientenentwurf.' | goodT" />
+ <good-form #detailForm density="compact" [formGroup]="form">
+  @if(detail()==='insured'){<good-form-field><good-select [label]="'Hauptversicherte Person' | goodT" [showLabel]="true" formControlName="primaryInsured" [options]="insuredRelations" [error]="invalid('primaryInsured')" [describedBy]="invalid('primaryInsured')?'patient-primaryInsured-error':''" />@if(invalid('primaryInsured')){<good-error-text id="patient-primaryInsured-error">{{(errorFor('primaryInsured')) | goodT}}</good-error-text>}</good-form-field><good-form-row><good-form-field><good-input [label]="'Nachname der hauptversicherten Person' | goodT" [showLabel]="true" formControlName="insuredLastName" type="text" [error]="invalid('insuredLastName')" [describedBy]="invalid('insuredLastName')?'patient-insuredLastName-error':''" />@if(invalid('insuredLastName')){<good-error-text id="patient-insuredLastName-error">{{(errorFor('insuredLastName')) | goodT}}</good-error-text>}</good-form-field><good-form-field><good-input [label]="'Vorname der hauptversicherten Person' | goodT" [showLabel]="true" formControlName="insuredFirstName" type="text" [error]="invalid('insuredFirstName')" [describedBy]="invalid('insuredFirstName')?'patient-insuredFirstName-error':''" />@if(invalid('insuredFirstName')){<good-error-text id="patient-insuredFirstName-error">{{(errorFor('insuredFirstName')) | goodT}}</good-error-text>}</good-form-field></good-form-row><good-form-field><good-date-input [label]="'Geburtsdatum der hauptversicherten Person' | goodT" [showLabel]="true" formControlName="insuredBirthDate" [locale]="locale.locale()" [disabledWeekdays]="[]" [error]="invalid('insuredBirthDate')" [describedBy]="invalid('insuredBirthDate')?'patient-insuredBirthDate-error':''" />@if(invalid('insuredBirthDate')){<good-error-text id="patient-insuredBirthDate-error">{{(errorFor('insuredBirthDate')) | goodT}}</good-error-text>}</good-form-field>}
+  @if(detail()==='bank'){<good-form-field><good-input [label]="'Kontoinhaber/in' | goodT" [showLabel]="true" formControlName="bankHolder" type="text" [error]="invalid('bankHolder')" [describedBy]="invalid('bankHolder')?'patient-bankHolder-error':''" />@if(invalid('bankHolder')){<good-error-text id="patient-bankHolder-error">{{(errorFor('bankHolder')) | goodT}}</good-error-text>}</good-form-field><good-form-field><good-input [label]="'IBAN' | goodT" [showLabel]="true" formControlName="iban" type="text" [error]="invalid('iban')" [describedBy]="invalid('iban')?'patient-iban-error':''" />@if(invalid('iban')){<good-error-text id="patient-iban-error">{{(errorFor('iban')) | goodT}}</good-error-text>}</good-form-field><good-form-field><good-input [label]="'BIC' | goodT" [showLabel]="true" formControlName="bic" type="text" [error]="invalid('bic')" [describedBy]="invalid('bic')?'patient-bic-error':''" />@if(invalid('bic')){<good-error-text id="patient-bic-error">{{(errorFor('bic')) | goodT}}</good-error-text>}</good-form-field><good-hint>{{'Keine Lastschrift, Prüfung oder Bankverbindung zu einem externen Dienst.' | goodT}}</good-hint>}
+  @if(detail()==='risks'){<good-form-field><good-textarea [label]="'Dokumentierte Allergien / Unverträglichkeiten' | goodT" [showLabel]="true" formControlName="allergies" [rows]="3" [error]="invalid('allergies')" [describedBy]="invalid('allergies')?'patient-allergies-error':''" />@if(invalid('allergies')){<good-error-text id="patient-allergies-error">{{(errorFor('allergies')) | goodT}}</good-error-text>}</good-form-field><good-form-field><good-textarea [label]="'Dokumentierte Risikofaktoren' | goodT" [showLabel]="true" formControlName="riskFactors" [rows]="3" [error]="invalid('riskFactors')" [describedBy]="invalid('riskFactors')?'patient-riskFactors-error':''" />@if(invalid('riskFactors')){<good-error-text id="patient-riskFactors-error">{{(errorFor('riskFactors')) | goodT}}</good-error-text>}</good-form-field><good-form-field><good-textarea [label]="'Ergänzende Hinweise' | goodT" [showLabel]="true" formControlName="medicalNotes" [rows]="3" [error]="invalid('medicalNotes')" [describedBy]="invalid('medicalNotes')?'patient-medicalNotes-error':''" />@if(invalid('medicalNotes')){<good-error-text id="patient-medicalNotes-error">{{(errorFor('medicalNotes')) | goodT}}</good-error-text>}</good-form-field>}
+  @if(detail()==='biometrics'){<good-form-row><good-form-field><good-input [label]="'Größe (cm)' | goodT" [showLabel]="true" formControlName="height" type="text" inputMode="decimal" [error]="invalid('height')" [describedBy]="invalid('height')?'patient-height-error':''" />@if(invalid('height')){<good-error-text id="patient-height-error">{{(errorFor('height')) | goodT}}</good-error-text>}</good-form-field><good-form-field><good-input [label]="'Gewicht (kg)' | goodT" [showLabel]="true" formControlName="weight" type="text" inputMode="decimal" [error]="invalid('weight')" [describedBy]="invalid('weight')?'patient-weight-error':''" />@if(invalid('weight')){<good-error-text id="patient-weight-error">{{(errorFor('weight')) | goodT}}</good-error-text>}</good-form-field></good-form-row><good-form-field><good-date-input [label]="'Erfasst am' | goodT" [showLabel]="true" formControlName="biometricDate" [locale]="locale.locale()" [disabledWeekdays]="[]" [error]="invalid('biometricDate')" [describedBy]="invalid('biometricDate')?'patient-biometricDate-error':''" />@if(invalid('biometricDate')){<good-error-text id="patient-biometricDate-error">{{(errorFor('biometricDate')) | goodT}}</good-error-text>}</good-form-field><good-hint>{{'Reine Dokumentation. Es werden keine medizinischen Empfehlungen berechnet.' | goodT}}</good-hint>}
+  @if(detail()==='notes'){<good-form-field><good-textarea [label]="'Weitere Informationen' | goodT" [showLabel]="true" formControlName="additionalNotes" [rows]="3" [error]="invalid('additionalNotes')" [describedBy]="invalid('additionalNotes')?'patient-additionalNotes-error':''" />@if(invalid('additionalNotes')){<good-error-text id="patient-additionalNotes-error">{{(errorFor('additionalNotes')) | goodT}}</good-error-text>}</good-form-field>}
+  @if(detail()==='services'){<good-alert tone="info" appearance="outline" [title]="'Demonstration ohne Anbindung' | goodT" [message]="'Kartenleser, Abrechnung und externe Praxisdienste sind in diesem Beispiel nicht verbunden.' | goodT" /><good-detail-list><good-detail-item [label]="'Chipkarte' | goodT">{{'Fiktive Simulation' | goodT}}</good-detail-item><good-detail-item [label]="'Patientenakte' | goodT">{{'Nur im Arbeitsspeicher' | goodT}}</good-detail-item><good-detail-item [label]="'Abrechnung' | goodT">{{'Nicht verbunden' | goodT}}</good-detail-item></good-detail-list>}
+ </good-form>
+ <good-modal-footer><good-button (click)="detailOpen.set(false)">{{'Zurück zur Patientenanlage' | goodT}}</good-button></good-modal-footer>
+</good-modal>
+<good-modal [(open)]="summaryOpen" size="default" [scrollBody]="true" mobilePresentation="dialog">
+ <good-modal-header [title]="'Demo-Patient angelegt' | goodT" [description]="'Der Datensatz existiert nur im Arbeitsspeicher dieser Ansicht. Beim Neuladen oder Verlassen wird er verworfen.' | goodT" />
+ @if(saved();as record){
+  <good-stack gap="large">
+   <good-alert tone="success" appearance="outline" [title]="record.data.firstName+' '+record.data.lastName" [message]="record.id+' · '+('Fiktive Patientenanlage' | goodT)" />
+   <good-detail-list>
+    <good-detail-item [label]="'Geburtsdatum' | goodT">{{record.data.birthDate | goodDate}}</good-detail-item>
+    <good-detail-item [label]="'Adresse' | goodT">{{record.data.street}} {{record.data.houseNumber}}, {{record.data.postalCode}} {{record.data.city}}</good-detail-item>
+    <good-detail-item [label]="'Versicherung' | goodT">{{(record.data.insuranceType==='public'?'Gesetzlich':record.data.insuranceType==='private'?'Privat':'Selbstzahler') | goodT}} · {{record.data.insurer||'Nicht erfasst'}}</good-detail-item>
+    <good-detail-item [label]="'Kontakt' | goodT">{{record.data.email||record.data.phone||'Nicht erfasst'}}</good-detail-item>
+   </good-detail-list>
+  </good-stack>
+ }
+ <good-modal-footer><good-button variant="outline" (click)="summaryOpen.set(false)">{{'Weiter bearbeiten' | goodT}}</good-button><good-button (click)="summaryOpen.set(false);reset()">{{'Nächsten Patienten erfassen' | goodT}}</good-button></good-modal-footer>
+</good-modal>
+<good-modal [(open)]="discardOpen" size="small" mobilePresentation="dialog">
+ <good-modal-header [title]="'Eingaben verwerfen?' | goodT" [description]="'Die noch nicht übernommenen Angaben werden aus dieser Demo-Ansicht entfernt.' | goodT" />
+ <good-modal-footer><good-button variant="outline" (click)="discardOpen.set(false)">{{'Weiter bearbeiten' | goodT}}</good-button><good-button variant="destructive" (click)="discard()">{{'Eingaben verwerfen' | goodT}}</good-button></good-modal-footer>
+</good-modal>
+<good-example-source #source [title]="'Patientenanlage' | goodT" [templateCode]="sources.template" [logicCode]="sources.logic" />

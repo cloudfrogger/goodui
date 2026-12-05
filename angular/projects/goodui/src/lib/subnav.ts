@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ let nextSubnavId = 0;
 @Component({
   selector: 'good-subnav',
   standalone: true,
-  imports: [RouterLink, GoodButtonComponent, GoodActionMenuComponent],
+  imports: [GoodTranslatePipe,RouterLink, GoodButtonComponent, GoodActionMenuComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nav [attr.aria-label]="ariaLabel()" (keydown)="onKeydown($event)">
@@ -22,17 +23,17 @@ let nextSubnavId = 0;
           @for (item of items(); track item.id) {
             <div class="good-subnav-item" [class.good-is-active]="isActive(item)">
               @if (item.route && !item.disabled) {
-                <a class="good-subnav-link" [routerLink]="item.route" [attr.aria-current]="isCurrent(item) ? 'page' : null" (click)="close()">{{ item.label }}</a>
+                <a class="good-subnav-link" [routerLink]="item.route" [attr.aria-current]="isCurrent(item) ? 'page' : null" (click)="close()">{{(item.label) | goodT}}</a>
               } @else if (item.children?.length && !item.disabled) {
                 <button type="button" class="good-subnav-link" [attr.aria-expanded]="openId() === item.id"
-                  [attr.aria-controls]="panelId" (click)="toggle(item, $event)">{{ item.label }}
+                  [attr.aria-controls]="panelId" (click)="toggle(item, $event)">{{(item.label) | goodT}}
                   <svg class="good-subnav-inline-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
               } @else {
-                <span class="good-subnav-link" [class.good-is-disabled]="item.disabled">{{ item.label }}</span>
+                <span class="good-subnav-link" [class.good-is-disabled]="item.disabled">{{(item.label) | goodT}}</span>
               }
               @if (item.route && item.children?.length && !item.disabled) {
-                <button type="button" class="good-subnav-chevron" [attr.aria-label]="item.label + ' options'"
+                <button type="button" class="good-subnav-chevron" [attr.aria-label]="(item.label + ' options') | goodT"
                   [attr.aria-expanded]="openId() === item.id" [attr.aria-controls]="panelId" (click)="toggle(item, $event)">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
@@ -44,10 +45,10 @@ let nextSubnavId = 0;
       <div class="good-subnav-actions">
         @for (action of actions(); track action.id) {
           @if (action.menuItems?.length) {
-            <good-action-menu [icon]="action.icon || ellipsisIcon" [variant]="action.variant || 'outline'" [size]="action.size || 'small'" [label]="action.label" [items]="action.menuItems!" />
+            <good-action-menu [icon]="action.icon || ellipsisIcon" [variant]="action.variant || 'outline'" [size]="action.size || 'small'" [label]="(action.label) | goodT" [items]="action.menuItems!" />
           } @else {
-            <good-button [icon]="action.icon" [iconOnly]="!!action.iconOnly" [variant]="action.variant || 'outline'" [size]="action.size || 'small'" [ariaLabel]="action.iconOnly ? action.label : ''"
-              (click)="activateAction(action)">{{ action.label }}</good-button>
+            <good-button [icon]="action.icon" [iconOnly]="!!action.iconOnly" [variant]="action.variant || 'outline'" [size]="action.size || 'small'" [ariaLabel]="(action.iconOnly ? action.label : '') | goodT"
+              (click)="activateAction(action)">{{(action.label) | goodT}}</good-button>
           }
         }
         <ng-content select="[good-subnav-actions]" />

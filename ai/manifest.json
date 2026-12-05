@@ -1,6 +1,0 @@
-{
-  "package": "@cloudfrogger/goodui",
-  "version": "0.0.1",
-  "sourceRevision": null,
-  "note": "Source reference metadata. Library builds bundle these references; npm publication records the exact package version and commit."
-}

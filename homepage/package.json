@@ -1,23 +1,11 @@
 {
-  "name": "homepage",
+  "name": "goodui-homepage",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "link:goodui": "node scripts/link-library.mjs",
-    "examples:sync": "node scripts/generate-example-sources.mjs",
-    "examples:check": "node scripts/generate-example-sources.mjs --check",
-    "prestart": "npm run examples:sync && npm run qr-examples:generate && node scripts/copy-pdf-worker.mjs",
-    "prebuild": "npm run examples:sync && npm run qr-examples:generate && node scripts/copy-pdf-worker.mjs",
-    "prewatch": "npm run examples:sync && npm run qr-examples:generate && node scripts/copy-pdf-worker.mjs",
     "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "qr-examples:generate": "node scripts/generate-qr-examples.mjs",
-    "qr-examples:check": "node scripts/generate-qr-examples.mjs --check",
-    "test:browser": "node scripts/check-record-layout.mjs",
-    "test:pdf": "node scripts/check-pdf-layout.mjs",
-    "test:thumbnail": "node scripts/check-thumbnail.mjs"
+    "prestart": "node ../scripts/prepare-homepage.mjs",
+    "prebuild": "node ../scripts/prepare-homepage.mjs"
   },
   "private": true,
   "packageManager": "npm@9.2.0",
@@ -28,7 +16,6 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
-    "@cloudfrogger/goodui": "file:../angular/dist/goodui",
     "@lucide/angular": "^1.61.0",
     "@tanstack/angular-table": "^9.3.1",
     "country-flag-icons": "^1.6.20",
@@ -37,19 +24,17 @@
     "pdfjs-dist": "5.4.624",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "uqr": "0.1.3"
+    "uqr": "0.1.3",
+    "@cloudfrogger/goodui": "file:../angular/dist/goodui"
   },
   "devDependencies": {
     "@angular/build": "^21.2.27",
     "@angular/cli": "^21.2.27",
     "@angular/compiler-cli": "^21.2.0",
     "@tailwindcss/postcss": "^4.3.3",
-    "jsdom": "^28.0.0",
-    "playwright": "^1.58.2",
     "postcss": "^8.5.6",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.3.3",
-    "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "typescript": "~5.9.2"
   }
 }

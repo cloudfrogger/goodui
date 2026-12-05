@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, OnDestroy, signal } from '@angular/core';
 import { GoodButtonComponent } from './button';
@@ -52,7 +53,7 @@ function escapeHtml(value: string): string {
 @Component({
   selector: 'good-code-block',
   standalone: true,
-  imports: [GoodButtonComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-code-block', '[class.good-code-display-inline]': 'inline()' },
   template: `
@@ -62,10 +63,10 @@ function escapeHtml(value: string): string {
       <div class="good-code-frame">
         @if (title() || language() !== 'plaintext' || copyable()) {
           <div class="good-code-toolbar">
-            <span class="good-code-caption">{{ title() || languageLabel() }}</span>
+            <span class="good-code-caption">{{(title() || languageLabel()) | goodT}}</span>
             @if (copyable()) {
-              <good-button class="good-code-copy" variant="ghost" size="small" [ariaLabel]="copyState() === 'copied' ? 'Code copied' : 'Copy code'" (click)="copy()">
-                {{ copyState() === 'copied' ? 'Copied' : copyState() === 'error' ? 'Copy failed' : 'Copy' }}
+              <good-button class="good-code-copy" variant="ghost" size="small" [ariaLabel]="(copyState() === 'copied' ? 'Code copied' : 'Copy code') | goodT" (click)="copy()">
+                {{(copyState() === 'copied' ? 'Copied' : copyState() === 'error' ? 'Copy failed' : 'Copy') | goodT}}
               </good-button>
             }
           </div>
@@ -82,10 +83,10 @@ function escapeHtml(value: string): string {
         @if (canToggle()) {
           <div class="good-code-expand-row">
             <good-button class="good-code-expand" variant="secondary" size="small" (click)="expanded.set(!expanded())"
-              [ariaControls]="codeId" [ariaExpanded]="expanded()">{{ expanded() ? 'Show less' : 'Show more' }}</good-button>
+              [ariaControls]="codeId" [ariaExpanded]="expanded()">{{(expanded() ? 'Show less' : 'Show more') | goodT}}</good-button>
           </div>
         }
-        <span class="good-code-sr-only" role="status" aria-live="polite">{{ copyState() === 'copied' ? 'Code copied to clipboard' : copyState() === 'error' ? 'Could not copy code' : '' }}</span>
+        <span class="good-code-sr-only" role="status" aria-live="polite">{{(copyState() === 'copied' ? 'Code copied to clipboard' : copyState() === 'error' ? 'Could not copy code' : '') | goodT}}</span>
       </div>
     }
   `,

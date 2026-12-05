@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, forwardRef, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { GoodButtonComponent } from './button';
@@ -74,23 +75,23 @@ export function goodSignatureInkml(data: GoodSignatureData | null): string {
 @Component({
   selector: 'good-signature-pad',
   standalone: true,
-  imports: [GoodButtonComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-signature-pad', '[attr.data-disabled]': 'isDisabled()', '[attr.data-readonly]': 'readonly()', '[attr.data-empty]': '!hasInk()' },
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodSignaturePadComponent), multi: true }],
   template: `
     <div class="good-signature-pad-header">
-      <span class="good-signature-pad-label">{{ label() }}</span>
+      <span class="good-signature-pad-label">{{(label()) | goodT}}</span>
       @if (showClear()) {
-        <good-button variant="outline" size="small" ariaLabel="Clear signature" [disabled]="isDisabled() || readonly() || !hasInk()" (click)="clear()">Clear</good-button>
+        <good-button variant="outline" size="small" [ariaLabel]="'Clear signature' | goodT" [disabled]="isDisabled() || readonly() || !hasInk()" (click)="clear()">{{'Clear' | goodT}}</good-button>
       }
     </div>
     <div #surface class="good-signature-pad-surface" [style.height.px]="height()" role="img"
-      [attr.aria-label]="label() + ' drawing area'" [attr.aria-disabled]="isDisabled() || null"
+      [attr.aria-label]="(label() + ' drawing area') | goodT" [attr.aria-disabled]="isDisabled() || null"
       (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
       (pointerup)="onPointerUp($event)" (pointercancel)="onPointerCancel($event)"
       (lostpointercapture)="onLostCapture($event)">
-      @if (!hasInk()) { <span class="good-signature-pad-placeholder">Sign here</span> }
+      @if (!hasInk()) { <span class="good-signature-pad-placeholder">{{'Sign here' | goodT}}</span> }
       <svg class="good-signature-pad-ink" [attr.viewBox]="viewBox()" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         @for (stroke of displayStrokes(); track $index) {
           @if (stroke.points.length === 1) {
@@ -101,7 +102,7 @@ export function goodSignatureInkml(data: GoodSignatureData | null): string {
         }
       </svg>
       <span class="good-signature-pad-baseline" aria-hidden="true"></span>
-      <span class="good-signature-pad-hint">Use a finger, pen, or mouse</span>
+      <span class="good-signature-pad-hint">{{'Use a finger, pen, or mouse' | goodT}}</span>
     </div>
   `,
 })

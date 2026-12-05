@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { LucideDynamicIcon, LucideFileQuestionMark, LucideServerCrash } from '@lucide/angular';
 import { GoodButtonIcon } from './models';
@@ -9,17 +10,17 @@ let nextErrorPageId = 0;
 @Component({
   selector: 'good-error-page',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-error-page', '[attr.data-tone]': 'tone()' },
   template: `
     <section class="good-error-page-layout" [attr.aria-labelledby]="titleId">
       <div class="good-error-page-copy">
-        <p class="good-error-page-eyebrow">Error {{ statusCode() }}</p>
-        <h1 [id]="titleId">{{ title() }}</h1>
-        <p class="good-error-page-description">{{ description() }}</p>
+        <p class="good-error-page-eyebrow">{{'Error' | goodT}} {{ statusCode() }}</p>
+        <h1 [id]="titleId">{{(title()) | goodT}}</h1>
+        <p class="good-error-page-description">{{(description()) | goodT}}</p>
         <div class="good-error-page-actions"><ng-content /></div>
-        @if (reference()) { <p class="good-error-page-reference">Reference: {{ reference() }}</p> }
+        @if (reference()) { <p class="good-error-page-reference">{{'Reference:' | goodT}} {{ reference() }}</p> }
       </div>
       <div class="good-error-page-art" [attr.data-has-image]="imageSrc() ? 'true' : null"
         [attr.aria-hidden]="imageSrc() ? null : 'true'">

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, contentChild, effect, inject, input, signal, viewChild, DestroyRef } from '@angular/core';
 import { GoodSidebarComponent } from './sidebar';
@@ -7,14 +8,14 @@ import { GoodNavigationState, GoodShellContext } from './shell-context';
 
 @Component({
   selector: 'good-app-shell', standalone: true,
-  imports: [GoodNotificationHostComponent],
+  imports: [GoodTranslatePipe,GoodNotificationHostComponent],
   providers: [GoodShellContext],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dialog #drawer open class="good-shell-sidebar" [attr.role]="mobile() ? 'dialog' : 'presentation'"
-      [attr.aria-label]="mobile() ? 'Navigation' : null" (click)="onBackdropClick($event)" (close)="onDrawerClose()">
+      [attr.aria-label]="(mobile() ? 'Navigation' : null) | goodT" (click)="onBackdropClick($event)" (close)="onDrawerClose()">
       <ng-content select="good-sidebar" />
-      <button type="button" class="good-drawer-close" aria-label="Close sidebar" (click)="closeDrawer()">Close</button>
+      <button type="button" class="good-drawer-close" [aria-label]="'Close sidebar' | goodT" (click)="closeDrawer()">{{'Close' | goodT}}</button>
     </dialog>
     <div class="good-app-main">
       <ng-content select="good-app-header" />

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, effect, forwardRef, inject, input, model, output, signal, untracked } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
@@ -12,7 +13,7 @@ export interface GoodEmailCompleted { previousValue: string; value: string; suff
 let nextEmailId = 0;
 
 @Component({
-  selector: 'good-input-email', standalone: true, imports: [GoodInputComponent, GoodButtonComponent],
+  selector: 'good-input-email', standalone: true, imports: [GoodTranslatePipe,GoodInputComponent, GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-input-email', '[attr.data-valid]': 'isValid() ? "true" : null' },
   providers: [
@@ -20,9 +21,9 @@ let nextEmailId = 0;
     { provide: NG_VALIDATORS, useExisting: forwardRef(() => GoodInputEmailComponent), multi: true },
     { provide: GOOD_COMPOSITE_REQUIRED_CONTROL, useExisting: forwardRef(() => GoodInputEmailComponent) },
   ],
-  template: `<good-input type="email" inputMode="email" [label]="label()" [showLabel]="showLabel()" [size]="size()"
+  template: `<good-input type="email" inputMode="email" [label]="(label()) | goodT" [showLabel]="showLabel()" [size]="size()"
     [startIcon]="mailIcon" startTone="contrast" [endIcon]="statusIcon()" [endText]="statusIcon() || completion() === 'off' ? '' : suffix()"
-    [value]="draft()" (valueChange)="onInput($event)" [placeholder]="placeholder() || 'name@example' + suffix()" [autocomplete]="autocomplete()"
+    [value]="draft()" (valueChange)="onInput($event)" [placeholder]="(placeholder() || 'name@example' + suffix()) | goodT" [autocomplete]="autocomplete()"
     [disabled]="isDisabled()" [readonly]="readonly()" [required]="effectiveRequired()" [error]="error() || showError()"
     [name]="name()" [inputId]="fieldId()" [describedBy]="descriptionIds()" (focusout)="onBlur()" (keydown.enter)="onBlur()" />
     <div class="good-email-feedback" [id]="feedbackId" aria-live="polite" aria-atomic="true">

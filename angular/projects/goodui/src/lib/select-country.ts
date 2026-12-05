@@ -1,3 +1,4 @@
+import { GoodTranslatePipe, GoodLocaleService } from './locale';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import { ChangeDetectionStrategy, Component, DestroyRef, booleanAttribute, computed, effect, forwardRef, inject, input, model, signal } from '@angular/core';
 import { GoodButtonSize } from './models';
@@ -9,7 +10,7 @@ export { GOOD_COUNTRY_CODES } from './country-data';
 @Component({
   selector: 'good-select-country',
   standalone: true,
-  imports: [GoodSelectComponent],
+  imports: [GoodTranslatePipe,GoodSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodSelectCountryComponent), multi: true },
@@ -19,18 +20,19 @@ export { GOOD_COUNTRY_CODES } from './country-data';
   template: `
     <good-select [options]="countryOptions()" [value]="value()" (valueChange)="onValueChange($event)"
       [multiple]="multiple()" [maxSelected]="maxSelected()" [size]="size()" [disabled]="isDisabled()"
-      [required]="required()" [error]="error()" [label]="label()" [showLabel]="showLabel()"
-      [placeholder]="placeholder()" [searchable]="searchable()" [filterable]="filterable()" [searchPlaceholder]="searchPlaceholder()"
+      [required]="required()" [error]="error()" [label]="(label()) | goodT" [showLabel]="showLabel()"
+      [placeholder]="(placeholder()) | goodT" [searchable]="searchable()" [filterable]="filterable()" [searchPlaceholder]="searchPlaceholder()"
       [describedBy]="describedBy()" />
   `,
 })
 export class GoodSelectCountryComponent implements ControlValueAccessor, Validator {
+  private readonly localeService=inject(GoodLocaleService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly flagMarkup = signal<Record<string, string>>({});
   readonly value = model<GoodSelectValue>(null);
   readonly countries = input<readonly string[] | null>(null);
   readonly excludedCountries = input<readonly string[]>([]);
-  readonly locale = input('en-US');
+  readonly locale = input('');
   readonly multiple = input(false);
   readonly maxSelected = input<number | null>(null);
   readonly size = input<GoodButtonSize>('default');
@@ -50,7 +52,7 @@ export class GoodSelectCountryComponent implements ControlValueAccessor, Validat
     const flags = this.flagMarkup();
     const selected = this.countries()?.map(code => code.toUpperCase()) ?? GOOD_COUNTRY_CODES;
     const excluded = new Set(this.excludedCountries().map(code => code.toUpperCase()));
-    let locale = this.locale();
+    let locale = this.locale() || this.localeService.locale();
     let displayNames: Intl.DisplayNames;
     try { displayNames = new Intl.DisplayNames([locale], { type: 'region' }); }
     catch { locale = 'en-US'; displayNames = new Intl.DisplayNames([locale], { type: 'region' }); }

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
 import { LucideDynamicIcon, LucideImage, LucideX } from '@lucide/angular';
@@ -9,7 +10,7 @@ export type GoodImageInputShape = 'square' | 'circle';
 @Component({
   selector: 'good-image-input',
   standalone: true,
-  imports: [LucideDynamicIcon, GoodButtonComponent, GoodImagePreviewComponent],
+  imports: [GoodTranslatePipe,LucideDynamicIcon, GoodButtonComponent, GoodImagePreviewComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-image-input', '[attr.data-shape]': 'shape()', '[attr.data-disabled]': 'isDisabled()', '[attr.data-error]': 'error()' },
   providers: [
@@ -20,40 +21,40 @@ export type GoodImageInputShape = 'square' | 'circle';
     <div class="good-image-input-frame">
       @if (imageUrl(); as image) {
         @if (previewable() && !isDisabled()) {
-          <button type="button" class="good-image-input-preview" [attr.aria-label]="'Preview ' + label()"
+          <button type="button" class="good-image-input-preview" [attr.aria-label]="('Preview ' + label()) | goodT"
             (click)="previewOpen.set(true)">
             <img [src]="image" alt="" />
           </button>
         } @else if (!isDisabled()) {
-          <button type="button" class="good-image-input-preview good-image-input-replace" [attr.aria-label]="'Change ' + label()"
+          <button type="button" class="good-image-input-preview good-image-input-replace" [attr.aria-label]="('Change ' + label()) | goodT"
             (click)="openPicker()">
             <img [src]="image" alt="" />
           </button>
         } @else {
-          <img class="good-image-input-image" [src]="image" [alt]="alt() || label()" />
+          <img class="good-image-input-image" [src]="image" [alt]="(alt() || label()) | goodT" />
         }
       } @else {
-        <button type="button" class="good-image-input-empty" [disabled]="isDisabled()" [attr.aria-label]="'Choose ' + label()"
+        <button type="button" class="good-image-input-empty" [disabled]="isDisabled()" [attr.aria-label]="('Choose ' + label()) | goodT"
           (click)="openPicker()">
           <svg [lucideIcon]="placeholderIcon" [size]="32" aria-hidden="true"></svg>
-          <span>No image selected</span>
+          <span>{{'No image selected' | goodT}}</span>
         </button>
       }
       @if (imageUrl() && showRemoveButton() && !isDisabled()) {
         <good-button class="good-image-input-remove" variant="secondary" size="small" [icon]="removeIcon"
-          [iconOnly]="true" [ariaLabel]="'Remove ' + label()" (click)="removeImage()" />
+          [iconOnly]="true" [ariaLabel]="('Remove ' + label()) | goodT" (click)="removeImage()" />
       }
     </div>
-    @if (caption() && imageUrl()) { <p class="good-image-input-caption">{{ caption() }}</p> }
+    @if (caption() && imageUrl()) { <p class="good-image-input-caption">{{(caption()) | goodT}}</p> }
     @if (showUploadButton()) {
-      <good-button variant="secondary" size="small" [disabled]="isDisabled()" (click)="openPicker()">Upload new picture</good-button>
+      <good-button variant="secondary" size="small" [disabled]="isDisabled()" (click)="openPicker()">{{'Upload new picture' | goodT}}</good-button>
     }
     <input #fileInput class="good-sr-only" type="file" accept="image/*" tabindex="-1" [id]="inputId() || null" [name]="name()"
-      [disabled]="isDisabled()" [required]="effectiveRequired() && !imageUrl()" [attr.aria-label]="label()"
+      [disabled]="isDisabled()" [required]="effectiveRequired() && !imageUrl()" [attr.aria-label]="(label()) | goodT"
       [attr.aria-invalid]="error() ? 'true' : null" [attr.aria-describedby]="describedBy() || null"
       (change)="onFileChange($event)" (blur)="onTouched()" />
     @if (previewable() && imageUrl()) {
-      <good-image-preview [(open)]="previewOpen" [src]="imageUrl()" [alt]="alt() || label()" [caption]="caption()" />
+      <good-image-preview [(open)]="previewOpen" [src]="imageUrl()" [alt]="(alt() || label()) | goodT" [caption]="caption()" />
     }
   `,
 })

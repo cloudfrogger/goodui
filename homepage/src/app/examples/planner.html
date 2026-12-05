@@ -1,0 +1,47 @@
+<good-workspace [label]="'GoodUI Kalender und Planner' | goodT" [(activePane)]="pane" navigation="commandbar">
+ <good-workspace-commandbar [title]="'Planner' | goodT" [contextAction]="periodAction()" [contextExpanded]="planning.isMobile()?planning.sheetOpen():null" [contextPopup]="planning.isMobile()?'dialog':''" [activeTools]="category()==='all'?0:1" [primaryAction]="primaryAction" [actions]="actions"
+  (actionSelected)="$event==='planning'?planning.open():$event==='create'?newEvent():$event==='today'?showToday():$event==='demo'?showDemo():source.open.set(true)">
+  <good-action-group goodWorkspaceQuickActions spacing="small" [ariaLabel]="'Zeitraum wechseln' | goodT">
+   <good-button variant="ghost" [icon]="icons.previous" [iconOnly]="true" [ariaLabel]="'Vorheriger Zeitraum' | goodT" (click)="calendar.navigate(-1)" />
+   <good-button variant="ghost" [icon]="icons.next" [iconOnly]="true" [ariaLabel]="'Nächster Zeitraum' | goodT" (click)="calendar.navigate(1)" />
+  </good-action-group>
+ </good-workspace-commandbar>
+ <good-workspace-body layout="split">
+  <good-resizable appearance="workspace" [fillHeight]="true" orientation="horizontal" [collapseStartBelow]="761" handle="line" [minSplit]="24" [maxSplit]="55" [(split)]="split" [ariaLabel]="'Kalender &amp; Ansicht' | goodT">
+   <good-resizable-pane side="start" padding="none">
+  <good-workspace-pane #planning value="overview" [label]="'Kalender &amp; Ansicht' | goodT" size="navigation" mobilePresentation="sheet" [sheetDoneLabel]="'Kalender anzeigen' | goodT">
+   <good-scroll-area padding="compact" [label]="'Kalenderübersicht' | goodT">
+    <good-stack gap="large">
+     <good-select [label]="'Kalenderansicht' | goodT" [showLabel]="true" [options]="viewOptions" [value]="calendarView()" (valueChange)="setCalendarView($event, calendar)" />
+     <good-month-calendar [month]="month()" [selected]="selectedDay()" (selectedChange)="pickDay($event)" [locale]="locale.locale()" [highlights]="highlights()" />
+     <good-nav-list [label]="'Meine Kalender' | goodT" [items]="filters()" [(value)]="category" />
+     <good-nav-list [label]="'Am gewählten Tag' | goodT" [items]="dayItems()" (activated)="openById($event)" />
+    </good-stack>
+   </good-scroll-area>
+  </good-workspace-pane>
+   </good-resizable-pane>
+   <good-resizable-pane side="end" padding="none">
+  <good-workspace-pane value="calendar" [label]="'Kalender' | goodT" size="main">
+   <good-calendar #calendar [showToolbar]="false" [label]="'Mein Wochenplan' | goodT" [fillHeight]="true" [date]="date()" (dateChange)="changeDate($event)" [(view)]="calendarView" [events]="visible()" [locale]="locale.locale()" [hourHeight]="56" [showCurrentTime]="false" [showDayStrip]="false" [showEmptyAllDay]="false" (eventSelected)="openEvent($event)" (emptyDoubleClicked)="newEvent($event)" (eventMoved)="move($event)" (eventResized)="move($event)" />
+  </good-workspace-pane>
+   </good-resizable-pane>
+  </good-resizable>
+ </good-workspace-body>
+
+</good-workspace>
+<good-modal [(open)]="modalOpen" size="default" [scrollBody]="true" mobilePresentation="dialog">
+ <good-modal-header [title]="(editId()?'Termin bearbeiten.':'Ein guter nächster Termin.') | goodT" [description]="'Deine Änderungen werden nur in dieser lokalen Demo gespeichert.' | goodT" />
+ <good-stack gap="default">
+  <good-input [label]="'Titel' | goodT" [showLabel]="true" [placeholder]="'Was steht an?' | goodT" [(value)]="title" [error]="!!error()" />
+  <good-date-input [label]="'Datum' | goodT" [showLabel]="true" [(ngModel)]="eventDate" [locale]="locale.locale()" [disabledWeekdays]="[]" />
+  <good-stack direction="responsive">
+   <good-input [label]="'Von' | goodT" [showLabel]="true" placeholder="10:00" [(value)]="startTime" />
+   <good-input [label]="'Bis' | goodT" [showLabel]="true" placeholder="11:00" [(value)]="endTime" />
+  </good-stack>
+  <good-select [label]="'Kalender' | goodT" [showLabel]="true" [options]="categoryOptions" [(ngModel)]="eventCategory" />
+  <good-textarea [label]="'Notizen' | goodT" [showLabel]="true" [rows]="3" [placeholder]="'Was möchtest du festhalten?' | goodT" [(ngModel)]="description" />
+  @if(error()){<good-error-text>{{error()}}</good-error-text>}
+ </good-stack>
+ <good-modal-footer align="between">@if(editId()){<good-button variant="ghost" [icon]="icons.trash" (click)="remove()">{{'Entfernen' | goodT}}</good-button>}<good-button (click)="save()">{{'Termin speichern' | goodT}}</good-button></good-modal-footer>
+</good-modal>
+<good-example-source #source [title]="'Kalender und Planner' | goodT" [templateCode]="sources.template" [logicCode]="sources.logic" />

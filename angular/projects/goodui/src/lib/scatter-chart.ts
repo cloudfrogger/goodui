@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, signal, viewChild } from '@angular/core';
 import { LucideChartScatter, LucideTable2 } from '@lucide/angular';
 import { GoodButtonComponent } from './button';
@@ -25,7 +26,7 @@ interface ScatterPoint { id: string; x: number; y: number; color: string; label:
 
 @Component({
   selector: 'good-scatter-chart', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodCardComponent, GoodCardHeaderComponent, GoodCardActionsDirective, GoodTableComponent],
   host: { class: 'good-scatter-chart' }, templateUrl: './scatter-chart.html',
 })
 export class GoodScatterChartComponent {

@@ -1,0 +1,73 @@
+# GoodUI framework review — 2026-12-05
+
+## Ergebnis
+
+GoodUI eignet sich in dieser Quellcode-Edition als kompositionsfähiger Angular-Baukasten für anspruchsvolle SPA-Oberflächen. Acht unterschiedliche Anwendungen verwenden dieselben Layout-, Formular-, Tabellen-, Navigations- und Inhaltskomponenten. Die Beispiele benötigen keine eigenen Präsentationselemente, CSS-Klassen oder Tailwind-Utilities.
+
+GoodUI ist jetzt ein eigenständiges Angular-Library-Projekt unter `angular/projects/goodui`. Die Homepage verwendet das gebaute Paket unter `angular/dist/goodui`, ohne TypeScript-Quellalias. Die Distribution enthält Partial Compilation, öffentliche Typen, fertig kompiliertes CSS, Tokens, README, Lizenz und den gebündelten PDF-Worker. `check:package` baut einen getrennten Consumer aus dem gepackten Archiv ohne Studio-Dateien und ohne Tailwind-Konfiguration. Eine npm-Veröffentlichung ist nicht Teil dieser Umstellung.
+
+## Geprüfte Architektur
+
+| Bereich | Befund und Evidenz |
+| --- | --- |
+| Komposition | 20 tatsächliche Angular-Templates werden per Angular-AST geprüft. Alle Beispiel-HTML-Dateien und alle Studio-Guides werden automatisch gefunden; neues Beispiel-Markup kann den Guard nicht durch eine vergessene Dateiliste umgehen. |
+| Vollständigkeit | 137 ursprüngliche Selektoren plus 47 additive Erweiterungen: 184 Selektoren in 75 Familien. `check-catalog.mjs` prüft Zuordnung, Quellselektor, öffentliche Modul-Exporte und Dokumentationsroute. |
+| Struktur | Die Anwendungen kombinieren GoodUI-Elemente. Wiederverwendbare Renderer liegen in `angular/projects/goodui/src/lib`, ihre Styles in der Bibliothek; Fachzustand und Demo-Adapter liegen in `homepage/src/app/examples`. |
+| Vollflächen | `GoodFillHostDirective`, `good-workspace`, Panels, Scrollflächen und Resizable bilden einen gemeinsamen Höhenvertrag. Chat und Mail-Komposition passen ebenfalls hinein. |
+| Einfacher Standardfall | `good-basic-table` bietet einfache Spalten ohne TanStack-Typen. `good-advanced-table` und der bestehende `good-table` bleiben für reichere Ansichten erhalten. |
+| Formulare | Native Inputs, Angular-Forms-Unterstützung der vorhandenen Controls, Feldfehler und Fokus auf ungültige Felder. Neue Radio-Karten behalten die bestehende Radio-API und CVA-Semantik. |
+| Kommunikation | Gemeinsame Anhänge für Mail und Chat. Chat-Inhalt, Nachricht, Verlauf, Eingabe und Layout sind getrennt und transportunabhängig. Assistent und Messenger teilen ihre Datenmodelle. |
+| Anpassbarkeit | Inputs für Varianten, Slots für Erweiterungen, optionale eigene Nachrichtenaktionen und semantische CSS-Tokens. Kein fest eingebauter LLM-, Messenger- oder Mailanbieter. |
+| Sicherheit der Darstellung | Nachrichten werden als Daten-AST gerendert. Rohes HTML bleibt Text, ausführbare URL-Schemata werden abgelehnt. Code verwendet den vorhandenen lazy Highlighter. Keine neue Rendering-Abhängigkeit. |
+| Themes und Sprachen | Bestehende fünf Themes, fünf UI-Sprachen und acht regionale Locales bleiben erhalten. Dark High Contrast und RTL wurden mit dem neuen Chat im Browser geprüft. |
+
+## In dieser Erweiterung behobene Review-Befunde
+
+- Mailantworten waren ein Modal. Sie liegen jetzt unter einer eigenen Route mit Empfänger, Cc/Bcc, Betreff, großem Editor, Originalzitat und gemeinsamen Anhängen.
+- Dateimetadaten allein reichen für wieder aufnehmbare Entwürfe nicht aus. Mail speichert File-Blobs in IndexedDB, lädt sie beim Öffnen wieder und erzeugt neue Objekt-URLs. Speicherfehler lassen den Editor offen; entfernte, nicht mehr referenzierte Anhänge werden beim Speichern bereinigt.
+- Der mobile Speichern-Button verlor beim Ausblenden seines sichtbaren Textes seinen zugänglichen Namen. Ein explizites ARIA-Label erhält ihn in jeder Darstellung.
+- Die Radio-Karten übernahmen in Ink einen ungeeigneten alten Auswahlfarbtoken. Auswahlpunkt und Rand verwenden jetzt semantische GoodUI-Tokens. Dekorative Kartenicons verschwinden auf schmalen Screens.
+- Das Konfigurationsformular öffnet einen zugeklappten optionalen Bereich wieder, wenn darin ein Feldfehler liegt; die Feldfokussierung erreicht ihn danach.
+- Cc/Bcc-Fehler werden am betroffenen Feld angezeigt; der Fokus geht zum ersten ungültigen Kopienfeld.
+- Ein sofort gestoppter Chat konnte eine leere Assistentennachricht hinterlassen. Die Demo zeigt in diesem Fall einen verständlichen Stop-Text.
+- Neue Guides und Beispiele sind automatisch Teil der strukturellen Prüfungen. Beispiel-Quellcode wird aus den tatsächlichen Dateien erzeugt.
+
+## Verbleibende Arbeiten vor einer breiten Framework-Veröffentlichung
+
+| Priorität | Konkreter Punkt | Nächster Schritt |
+| --- | --- | --- |
+| Mittel | Öffentliche Veröffentlichung und breitere Consumer-Kompatibilität | Das lokal installierbare Angular-Paket ist vorhanden. Vor einer öffentlichen Veröffentlichung Versions-/Releasepolitik festlegen und weitere reale Consumer sowie unterstützte Angular-Versionen prüfen. |
+| Mittel | Themen- und Layoutdarstellung verteilt sich noch auf Basis-CSS sowie historische Studio-Overrides | Schrittweise konsolidieren; neue Fähigkeiten bereits in den Framework-Dateien halten. Bestehende Referenzansichten dabei als Kompatibilitätsfälle mitprüfen. Kein Komplettumbau erforderlich. |
+| Mittel | Langzeit- und Großdatenverhalten des Chats nicht abgesichert | Große Historien mit Pagination/Fensterung und realistischem Streaming testen. Objekt-URL- und Datei-Lebenszyklen mit dem späteren Backend abstimmen. Der Demo-Verlauf ist absichtlich nur speicherintern. |
+| Mittel | Bedienbarkeit geprüft, vollständiger Accessibility-Audit fehlt | Echte Screenreader, erzwungene Systemfarben, 200/400-%-Zoom, Touch/Tastaturkombinationen und alle Komponentenvarianten systematisch auditieren. Kontrastprüfungen allein bescheinigen keine WCAG-Konformität. |
+| Mittel | SSR/Hydration und weitere Browser nicht geprüft | Browserabhängige Komponenten in einem separaten SSR-/Hydration-Consumer sowie Firefox/Safari testen. Die aktuelle Anwendung ist eine browserseitige SPA. |
+| Mittel | Demos ersetzen keine Dienstintegration | Mail-/Chat-Transportadapter mit Authentifizierung, Berechtigungen, Uploadprüfung, Quoten, Fehler-/Retry-Verhalten, Abbruch und Aufbewahrungsregeln implementieren, wenn die jeweiligen Produktfunktionen angefragt sind. Keine API-Schlüssel in die Browser-App legen. |
+| Niedrig | Ursprüngliche Referenztexte und Demoinhalte bleiben teilweise in der Quellsprache | UI-Schlüssel sind katalogisiert; redaktionelle Referenztexte und Beispieldaten bei Bedarf separat lokalisieren. Nutzerinhalte nicht automatisch übersetzen. |
+
+Diese Punkte verhindern die Nutzung der vorhandenen Komponenten innerhalb dieser SPA nicht. Sie begrenzen Aussagen über eine öffentlich verteilte, vollständig auditierte Produktionsbibliothek.
+
+## Verifikation dieser Änderung
+
+Automatisiert erfolgreich: Selektorkatalog einschließlich öffentlicher Exporte, Komponenten-only-Templates, Locales, Themes/Kontraste, Accessibility-Helfer, Layout-Komposition, Passwortrichtlinien, Akten-/Tabellenlogik, Navigation/Marker und Kommunikation. Der Angular-Produktionsbuild kompiliert alle Lazy-Routen. Die einzige verbleibende Buildwarnung betrifft einen schon zuvor unbenutzten `GoodLinkComponent`-Import auf der ursprünglichen Lizenzseite.
+
+Die neuen Kommunikationstests prüfen unter anderem unsichere URL-Protokolle, HTML als Text, unvollständige Streaming-Codeblöcke, Markdown-Blockarten, Dateityp-/Anzahl-/Einzel-/Gesamtgrenzen, Empfängerlisten und die eigenständige Mailroute.
+
+Im Browser geprüft:
+
+- Desktop-Chat, Assistent/Messenger-Wechsel, neuer Chat, Navigationsdialog auf Mobilgeräten, Zitieren, Bearbeiten und Stoppen einer laufenden Ausgabe.
+- Nachrichten mit Code, Link und tatsächlichem Bild; mitgesendete Datei-Anhänge; HTML-/JavaScript-Testtext erzeugt weder ein injiziertes Bild noch einen ausführbaren Link.
+- Mailantwort als eigene Route; Entwurf speichern und aus dem Entwurfsordner wieder öffnen; vollständiges Browser-Neuladen; gespeicherte Dateien wieder herunterladen und entfernen.
+- Vergleichsformular auf Desktop und bei 390 px, Mail bei 320 px und Chat bei 390 px. Feldvalidierung einschließlich Fokus und erfolgreicher Demo-Zusammenfassung.
+- Dunkles High Contrast und arabische RTL-Oberfläche. Desktop-Composer bleibt auch bei leerem Chat am unteren Rand des Arbeitsbereichs; mobil bleibt er über der GoodUI-Navigation.
+
+Es wurden keine echten Mails versendet, keine Cloud-Ressourcen angelegt und keine KI-API aufgerufen. Die Prüfungen sind gezielte Funktions- und Architekturprüfungen, kein vollständiger Sicherheits- oder Barrierefreiheitsnachweis.
+
+## Verifikation der Library-/Homepage-Trennung
+
+Die bisherige Komponentenimplementierung wurde beibehalten; alle 184 Selektoren und 75 Familien sind weiter registriert. Die Homepage baut gegen `file:../angular/dist/goodui` und verwendet keinen Quellalias. Die gemeinsamen generischen Darstellungsregeln liegen jetzt in der Library. Fachliche Demodaten, Studio-Shell und Referenzseiten sind ausschließlich unter `homepage/`.
+
+Geprüft wurden `npm run setup` mit beiden Lockfiles, Library-Build, Homepage-Produktionsbuild, alle oben genannten Regressionstests und die neue Paketgrenzenprüfung. `check:package` installiert ein tatsächlich gepacktes Archiv in einem temporären, getrennten Angular-Projekt ohne Tailwind und baut es mit strikten Templates. Im Browser dieses Consumers funktionieren Button-Zustandswechsel, Passwort-Aufdecken, das Blockieren ausführbarer Linkprotokolle und ein echter PDF-Render mit dem im Paket enthaltenen Worker. Auch bei 320 px entsteht dort kein horizontaler Seitenüberlauf.
+
+Die Homepage wurde nach der Trennung mit allen acht Beispielen und Compose bei 1440, 390 und 320 px geprüft: keine JavaScript-Fehler, kein horizontaler Seitenüberlauf; Carbon hell sowie Ink dunkel mit arabischem RTL. Mail, Patientenformular und Chat wurden visuell kontrolliert. Dies ist eine Prüfung der Paket- und Darstellungsgrenzen, kein erneuter vollständiger Funktionstest aller Komponentenvarianten.
+
+Die vorhandenen historischen Drone-/Deployment-Dateien wurden bei dieser lokalen Strukturumstellung nicht verändert oder ausgeführt. Sie verweisen teilweise noch auf das frühere Build-/Releasewerkzeug und müssen vor einer Veröffentlichung separat aktualisiert werden. Es wurde weder veröffentlicht noch deployt.

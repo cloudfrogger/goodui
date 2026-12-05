@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, forwardRef, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LucideDynamicIcon, LucideMinus, LucidePlus } from '@lucide/angular';
@@ -15,7 +16,7 @@ type Thumb = 'single' | 'start' | 'end';
 @Component({
   selector: 'good-range-slider',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'good-range-slider',
@@ -27,7 +28,7 @@ type Thumb = 'single' | 'start' | 'end';
   },
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodRangeSliderComponent), multi: true }],
   template: `
-    @if (showLabel()) { <span class="good-range-slider-label" [id]="labelId">{{ label() }}</span> }
+    @if (showLabel()) { <span class="good-range-slider-label" [id]="labelId">{{(label()) | goodT}}</span> }
     <div class="good-range-slider-control">
       @if (showStepButtons()) {
         <button class="good-range-slider-step" type="button" [disabled]="isDisabled() || !canStep(-1)"
@@ -41,7 +42,7 @@ type Thumb = 'single' | 'start' | 'end';
           <span class="good-range-slider-fill" [style.left.%]="fillStart()" [style.width.%]="fillWidth()" aria-hidden="true"></span>
         @if (mode() === 'range') {
           <button type="button" class="good-range-slider-thumb" data-thumb="start" role="slider"
-            [style.left.%]="startPercent()" [disabled]="isDisabled()" [attr.aria-label]="label() + ' start'"
+            [style.left.%]="startPercent()" [disabled]="isDisabled()" [attr.aria-label]="(label() + ' start') | goodT"
             [attr.aria-valuemin]="effectiveMin()" [attr.aria-valuemax]="displayRange().end"
             [attr.aria-valuenow]="displayRange().start" [attr.aria-valuetext]="valueText(displayRange().start)"
             aria-orientation="horizontal" (focus)="activeThumb.set('start')" (blur)="onTouched()"
@@ -49,7 +50,7 @@ type Thumb = 'single' | 'start' | 'end';
             @if (icon(); as thumbIcon) { <svg [lucideIcon]="thumbIcon" [size]="iconSize()" aria-hidden="true"></svg> }
           </button>
           <button type="button" class="good-range-slider-thumb" data-thumb="end" role="slider"
-            [style.left.%]="endPercent()" [disabled]="isDisabled()" [attr.aria-label]="label() + ' end'"
+            [style.left.%]="endPercent()" [disabled]="isDisabled()" [attr.aria-label]="(label() + ' end') | goodT"
             [attr.aria-valuemin]="displayRange().start" [attr.aria-valuemax]="effectiveMax()"
             [attr.aria-valuenow]="displayRange().end" [attr.aria-valuetext]="valueText(displayRange().end)"
             aria-orientation="horizontal" (focus)="activeThumb.set('end')" (blur)="onTouched()"
@@ -58,7 +59,7 @@ type Thumb = 'single' | 'start' | 'end';
           </button>
         } @else {
           <button type="button" class="good-range-slider-thumb" data-thumb="single" role="slider"
-            [style.left.%]="singlePercent()" [disabled]="isDisabled()" [attr.aria-label]="label()"
+            [style.left.%]="singlePercent()" [disabled]="isDisabled()" [attr.aria-label]="(label()) | goodT"
             [attr.aria-valuemin]="effectiveMin()" [attr.aria-valuemax]="effectiveMax()"
             [attr.aria-valuenow]="displayValue()" [attr.aria-valuetext]="valueText(displayValue())"
             aria-orientation="horizontal" (blur)="onTouched()" (keydown)="onThumbKeydown($event, 'single')">

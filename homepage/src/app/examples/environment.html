@@ -1,0 +1,216 @@
+<good-workspace [label]="'Umgebung einrichten' | goodT" navigation="commandbar">
+  <good-workspace-header
+    [title]="'Umgebung einrichten' | goodT"
+    [icon]="icons.cloud"
+    ><good-button
+      variant="ghost"
+      [icon]="icons.code"
+      [iconOnly]="true"
+      [ariaLabel]="'Quellcode ansehen' | goodT"
+      (click)="sourceView.open.set(true)"
+  /></good-workspace-header>
+  <good-scroll-area
+    [label]="'Umgebungskonfiguration' | goodT"
+    padding="content"
+  >
+    <good-form
+      #configuration
+      [fullWidth]="true"
+      density="compact"
+      [focusInvalidOnSubmit]="true"
+      [label]="'Umgebungskonfiguration' | goodT"
+      (submitted)="submit()"
+    >
+      <good-group
+        [title]="'Einrichtung auswählen' | goodT"
+        appearance="outline"
+      >
+        <good-stack gap="large"
+          ><good-radio-group
+            [label]="'Einrichtungsoption' | goodT"
+            [showLabel]="false"
+            appearance="cards"
+            [options]="setupOptions"
+            [(value)]="setup"
+          />
+          <good-expandable
+            [label]="'Was ist der Unterschied?' | goodT"
+            [expanded]="true"
+            appearance="quiet"
+            icon="chevron"
+            ><good-stack gap="default"
+              ><good-paragraph
+                >{{'Beide Wege führen zu einer verwalteten Umgebung. Sie
+                unterscheiden sich in den ersten Einrichtungsschritten.' |
+                goodT}}</good-paragraph
+              >
+              <good-basic-table
+                [data]="comparison"
+                [columns]="columns"
+                [label]="'Einrichtungsoptionen vergleichen' | goodT"
+                mobileLayout="cards"
+                frameAppearance="none"
+              >
+                <ng-template goodTableCell="description" let-row
+                  ><good-paragraph
+                    >{{row.description | goodT}}</good-paragraph
+                  ></ng-template
+                >
+                <ng-template goodTableCell="full" let-row
+                  ><good-status-icon
+                    [status]="row.full?'completed':'dismissed'"
+                    appearance="symbol"
+                    [ariaLabel]="(row.full?'Verfügbar':'Nicht verfügbar') | goodT"
+                /></ng-template>
+                <ng-template goodTableCell="managed" let-row
+                  ><good-status-icon
+                    [status]="row.managed?'completed':'dismissed'"
+                    appearance="symbol"
+                    [ariaLabel]="(row.managed?'Verfügbar':'Nicht verfügbar') | goodT"
+                /></ng-template> </good-basic-table></good-stack
+          ></good-expandable>
+        </good-stack>
+      </good-group>
+      <good-group [title]="'Verwaltete Regionen' | goodT" appearance="outline"
+        ><good-stack gap="default">
+          <good-select
+            [label]="'Hauptregion' | goodT"
+            [showLabel]="true"
+            [options]="regionOptions"
+            [value]="home()"
+            (valueChange)="home.set($any($event));enabled.set(false)"
+          />
+          <good-hint
+            >{{'Die Hauptregion legt fest, wo zentrale Ressourcen bereitgestellt
+            werden. Nach einer echten Aktivierung ist sie nicht mehr änderbar.'
+            | goodT}}</good-hint
+          >
+          <good-expandable
+            [label]="'Weitere verwaltete Regionen' | goodT"
+            appearance="quiet"
+            icon="chevron"
+            ><good-stack gap="small"
+              >@for(region of additionalRegions();track
+              region.value){<good-checkbox
+                [label]="region.label | goodT"
+                [checked]="regions().includes(region.value)"
+                (checkedChange)="toggleRegion(region.value,$event)"
+              />}</good-stack
+            ></good-expandable
+          >
+        </good-stack></good-group
+      >
+      <good-group
+        [title]="'Automatische Kontoaufnahme' | goodT"
+        appearance="outline"
+        ><good-stack gap="small"
+          ><good-checkbox
+            [label]="'Neue Konten automatisch aufnehmen' | goodT"
+            [(checked)]="enroll"
+          /><good-hint
+            >{{'Konten in registrierten Organisationseinheiten werden
+            automatisch in die Verwaltung übernommen.' | goodT}}</good-hint
+          ></good-stack
+        ></good-group
+      >
+      <good-group [title]="'Erkennende Kontrollen' | goodT" appearance="outline"
+        ><good-stack gap="large">
+          <good-paragraph
+            >{{'AWS Config erfasst Konfigurationsänderungen und unterstützt die
+            Erkennung von Abweichungen.' | goodT}}</good-paragraph
+          >
+          <good-radio-group
+            [label]="'AWS Config' | goodT"
+            appearance="cards"
+            [options]="configOptions"
+            [(value)]="config"
+          />
+          @if(config()==='enabled'){
+          <good-alert
+            tone="info"
+            appearance="light"
+            [message]="'Das Aggregatorkonto bündelt Konfigurationsdaten aus den ausgewählten Regionen. Die folgende Konto-ID ist fiktiv.' | goodT"
+          />
+          <good-input
+            [label]="'Aggregatorkonto (12-stellig)' | goodT"
+            [showLabel]="true"
+            [required]="true"
+            [(value)]="account"
+            [errorText]="accountError() | goodT"
+            [helpText]="'Konto-ID ohne Leerzeichen eingeben.' | goodT"
+          />
+          <good-detail-list
+            ><good-detail-item
+              [label]="'Kontoname' | goodT"
+              value="goodui-config-demo" /><good-detail-item
+              [label]="'Status' | goodT"
+              [value]="'Aktiv · Demo' | goodT"
+          /></good-detail-list>
+          }
+          <good-expandable
+            [(expanded)]="keyOpen"
+            [label]="'KMS-Verschlüsselung · optional' | goodT"
+            appearance="quiet"
+            icon="chevron"
+            ><good-stack gap="default"
+              ><good-checkbox
+                [label]="'Eigenen KMS-Schlüssel verwenden' | goodT"
+                [(checked)]="customKey"
+              />@if(customKey()){<good-input
+                label="KMS-Key-ARN"
+                [showLabel]="true"
+                [required]="true"
+                [(value)]="kms"
+                [errorText]="keyError() | goodT"
+                placeholder="arn:aws:kms:eu-central-1:123456789012:key/demo-key"
+              />}</good-stack
+            ></good-expandable
+          >
+          <good-expandable
+            [(expanded)]="bucketOpen"
+            [label]="'S3-Protokollspeicher · optional' | goodT"
+            appearance="quiet"
+            icon="chevron"
+            ><good-stack gap="default"
+              ><good-checkbox
+                [label]="'Vorhandenen Protokoll-Bucket verwenden' | goodT"
+                [(checked)]="customBucket"
+              />@if(customBucket()){<good-input
+                [label]="'Bucket-Name' | goodT"
+                [showLabel]="true"
+                [required]="true"
+                [(value)]="bucket"
+                [errorText]="bucketError() | goodT"
+                placeholder="goodui-demo-logs"
+              />}</good-stack
+            ></good-expandable
+          >
+        </good-stack></good-group
+      >
+      <good-alert
+        tone="info"
+        appearance="outline"
+        [title]="'Vertrauenswürdiger Zugriff' | goodT"
+        [message]="'In einer echten Umgebung werden zentrale Dienste berechtigt, Konfigurationen zu prüfen. Dieses Beispiel verändert keine AWS-Ressourcen.' | goodT"
+      />
+      @if(enabled()){<good-alert
+        tone="success"
+        [title]="'Demokonfiguration geprüft' | goodT"
+        [message]="summary()"
+      />}
+      <good-action-group align="end" orientation="responsive"
+        ><good-button variant="ghost" (click)="reset()"
+          >{{'Zurücksetzen' | goodT}}</good-button
+        ><good-button type="submit"
+          >{{'Konfiguration prüfen' | goodT}}</good-button
+        ></good-action-group
+      >
+    </good-form>
+  </good-scroll-area>
+</good-workspace>
+<good-example-source
+  #sourceView
+  [title]="'Umgebung einrichten' | goodT"
+  [templateCode]="source.template"
+  [logicCode]="source.logic"
+/>

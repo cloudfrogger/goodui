@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, Directive, contentChild, input, model, output } from '@angular/core';
 
 export type GoodExpandableIcon = 'plus' | 'chevron' | 'arrow' | 'caret';
@@ -6,7 +7,7 @@ export type GoodExpandableIcon = 'plus' | 'chevron' | 'arrow' | 'caret';
 @Directive({ selector: '[goodExpandableHeader]', standalone: true })
 export class GoodExpandableHeaderDirective {}
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-expandable',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,12 +16,13 @@ export class GoodExpandableHeaderDirective {}
     '[attr.data-expanded]': 'expanded()',
     '[attr.data-disabled]': 'disabled()',
     '[attr.data-icon]': 'icon()',
+    '[attr.data-appearance]': 'appearance()',
   },
   template: `
     <button class="good-expandable-trigger" type="button" [id]="triggerId" [disabled]="disabled()"
       [attr.aria-expanded]="expanded()" [attr.aria-controls]="panelId" (click)="toggle()">
       <span class="good-expandable-heading">
-        @if (!projectedHeader()) { {{ label() }} }
+        @if (!projectedHeader()) { {{(label()) | goodT}} }
         <ng-content select="[goodExpandableHeader]" />
       </span>
       <span class="good-expandable-icon" aria-hidden="true">
@@ -52,6 +54,7 @@ export class GoodExpandableComponent {
   /** Optional CSS length, e.g. 30dvh, bounding a keyboard-scrollable details region. */
   readonly bodyMaxHeight = input<string | null>(null);
   readonly label = input('Details');
+  readonly appearance = input<'default' | 'inline' | 'quiet'>('default');
   readonly icon = input<GoodExpandableIcon>('plus');
   readonly disabled = input(false);
   readonly expanded = model(false);

@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, input, model, output, signal, untracked, viewChild, viewChildren } from '@angular/core';
 import { LucideChevronLeft, LucideChevronRight, LucideDownload, LucideRotateCw, LucideZoomIn, LucideZoomOut } from '@lucide/angular';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
@@ -25,7 +26,7 @@ function bundledWorker(): Promise<string> {
 @Component({
   selector: 'good-pdf-preview',
   standalone: true,
-  imports: [GoodButtonComponent, GoodSwitchComponent, GoodPdfPageComponent],
+  imports: [GoodTranslatePipe,GoodButtonComponent, GoodSwitchComponent, GoodPdfPageComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'good-pdf-preview',
@@ -37,44 +38,44 @@ function bundledWorker(): Promise<string> {
   },
   template: `
     @if (showToolbar()) {
-      <div class="good-pdf-toolbar" role="toolbar" [attr.aria-label]="title() + ' controls'">
-        <div class="good-pdf-toolbar-title" [id]="titleId" [title]="title()">{{ title() }}</div>
+      <div class="good-pdf-toolbar" role="toolbar" [attr.aria-label]="(title() + ' controls') | goodT">
+        <div class="good-pdf-toolbar-title" [id]="titleId" [title]="(title()) | goodT">{{(title()) | goodT}}</div>
         <div class="good-pdf-toolbar-actions">
-          <div class="good-pdf-toolbar-cluster" aria-label="Page navigation">
-            <good-button variant="ghost" size="small" [icon]="previousIcon" [iconOnly]="true" ariaLabel="Previous page"
+          <div class="good-pdf-toolbar-cluster" [aria-label]="'Page navigation' | goodT">
+            <good-button variant="ghost" size="small" [icon]="previousIcon" [iconOnly]="true" [ariaLabel]="'Previous page' | goodT"
               [disabled]="!document() || pageNumber() <= 1" (click)="goToPage(pageNumber() - 1)" />
-            <span class="good-pdf-page-count" aria-live="polite">{{ document() ? pageNumber() + ' / ' + pageCount() : '— / —' }}</span>
-            <good-button variant="ghost" size="small" [icon]="nextIcon" [iconOnly]="true" ariaLabel="Next page"
+            <span class="good-pdf-page-count" aria-live="polite">{{(document() ? pageNumber() + ' / ' + pageCount() : '— / —') | goodT}}</span>
+            <good-button variant="ghost" size="small" [icon]="nextIcon" [iconOnly]="true" [ariaLabel]="'Next page' | goodT"
               [disabled]="!document() || pageNumber() >= pageCount()" (click)="goToPage(pageNumber() + 1)" />
           </div>
-          <div class="good-pdf-toolbar-cluster" aria-label="Zoom">
-            <good-button variant="ghost" size="small" [icon]="zoomOutIcon" [iconOnly]="true" ariaLabel="Zoom out"
+          <div class="good-pdf-toolbar-cluster" [aria-label]="'Zoom' | goodT">
+            <good-button variant="ghost" size="small" [icon]="zoomOutIcon" [iconOnly]="true" [ariaLabel]="'Zoom out' | goodT"
               [disabled]="!document() || zoom() <= 0.5" (click)="setZoom(zoom() - 0.25)" />
             <span class="good-pdf-zoom">{{ zoomPercent() }}%</span>
-            <good-button variant="ghost" size="small" [icon]="zoomInIcon" [iconOnly]="true" ariaLabel="Zoom in"
+            <good-button variant="ghost" size="small" [icon]="zoomInIcon" [iconOnly]="true" [ariaLabel]="'Zoom in' | goodT"
               [disabled]="!document() || zoom() >= 3" (click)="setZoom(zoom() + 0.25)" />
           </div>
           <div class="good-pdf-toolbar-utilities">
-            <good-button variant="ghost" size="small" [icon]="rotateIcon" [iconOnly]="true" ariaLabel="Rotate clockwise"
+            <good-button variant="ghost" size="small" [icon]="rotateIcon" [iconOnly]="true" [ariaLabel]="'Rotate clockwise' | goodT"
               [disabled]="!document()" (click)="rotate()" />
             @if (allowDownload()) {
-              <good-button variant="ghost" size="small" [icon]="downloadIcon" [iconOnly]="true" ariaLabel="Download PDF"
+              <good-button variant="ghost" size="small" [icon]="downloadIcon" [iconOnly]="true" [ariaLabel]="'Download PDF' | goodT"
                 [disabled]="!document()" (click)="download()" />
             }
           </div>
-          <good-switch class="good-pdf-toolbar-mode" label="Single page" [showLabel]="true" size="small"
+          <good-switch class="good-pdf-toolbar-mode" [label]="'Single page' | goodT" [showLabel]="true" size="small"
             [(checked)]="singlePage" [disabled]="!document()" />
         </div>
       </div>
     }
     <div #viewport class="good-pdf-viewport" [attr.aria-labelledby]="showToolbar() ? titleId : null"
-      [attr.aria-label]="showToolbar() ? null : title()" role="region" tabindex="0" (scroll)="onScroll()" (wheel)="cancelNavigation()" (pointerdown)="cancelNavigation()" (touchstart)="cancelNavigation()">
-      @if (loading()) { <div class="good-pdf-state" role="status">Loading PDF…</div> }
+      [attr.aria-label]="(showToolbar() ? null : title()) | goodT" role="region" tabindex="0" (scroll)="onScroll()" (wheel)="cancelNavigation()" (pointerdown)="cancelNavigation()" (touchstart)="cancelNavigation()">
+      @if (loading()) { <div class="good-pdf-state" role="status">{{'Loading PDF…' | goodT}}</div> }
       @if (error()) { <div class="good-pdf-state good-pdf-error" role="alert">{{ error() }}</div> }
-      @if (!source() && !loading()) { <div class="good-pdf-state">No PDF selected.</div> }
+      @if (!source() && !loading()) { <div class="good-pdf-state">{{'No PDF selected.' | goodT}}</div> }
       <div class="good-pdf-pages">
         @for (page of pages(); track page) {
-          <div goodPdfPage [pdf]="document()!" [number]="page" [title]="title()"
+          <div goodPdfPage [pdf]="document()!" [number]="page" [title]="(title()) | goodT"
             [viewport]="viewportElement()" [availableWidth]="viewportWidth()" [preloadDistance]="viewportHeight()" [estimate]="firstPageSize()"
             [zoom]="zoom()" [rotation]="rotation()" [current]="page === pageNumber()"
             (prepared)="onPageReady($event)" (ready)="onPageReady($event)" (failed)="onPageFailed($event)"></div>

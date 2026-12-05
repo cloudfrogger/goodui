@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, Signal, computed, contentChildren, effect, forwardRef, inject, input, signal } from '@angular/core';
 import { GoodNavigationState, GoodShellContext, GOOD_SHELL_DEFAULTS } from './shell-context';
 import { RouterLink } from '@angular/router';
@@ -226,7 +227,7 @@ export class GoodSidebarFooterComponent {
   readonly ariaLabel = input('Sidebar footer');
 }
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-sidebar', standalone: true,
   providers: [GoodSidebarAccordion],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -239,7 +240,7 @@ export class GoodSidebarFooterComponent {
         <span class="good-brand-mark" aria-hidden="true"></span><span class="good-brand-name">{{ branding().brand }}</span>
       }
     </div>
-    <nav class="good-sidebar-scroll" [attr.aria-label]="label()"><ng-content /></nav>
+    <nav class="good-sidebar-scroll" [attr.aria-label]="(label()) | goodT"><ng-content /></nav>
     <ng-content select="good-sidebar-footer" />
   `,
   host: { class: 'good-sidebar' },

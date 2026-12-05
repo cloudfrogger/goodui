@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, PLATFORM_ID, computed, effect, forwardRef, inject, input, model, signal, untracked } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
@@ -18,7 +19,7 @@ let nextTimeId = 0;
 @Component({
   selector: 'good-input-time',
   standalone: true,
-  imports: [GoodInputComponent, GoodButtonComponent, GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, GoodAlertComponent],
+  imports: [GoodTranslatePipe,GoodInputComponent, GoodButtonComponent, GoodModalComponent, GoodModalHeaderComponent, GoodModalFooterComponent, GoodAlertComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-input-time', '[attr.data-size]': 'size()' },
   providers: [
@@ -27,9 +28,9 @@ let nextTimeId = 0;
     { provide: GOOD_COMPOSITE_REQUIRED_CONTROL, useExisting: forwardRef(() => GoodInputTimeComponent) },
   ],
   template: `
-    <good-input [label]="label()" [showLabel]="showLabel()" [size]="size()" [value]="draft()"
+    <good-input [label]="(label()) | goodT" [showLabel]="showLabel()" [size]="size()" [value]="draft()"
       [disabled]="isDisabled()" [readonly]="readonly() || mobile()" [required]="effectiveRequired()"
-      [error]="error() || showError()" [placeholder]="placeholder() || example()" [endIcon]="clockIcon"
+      [error]="error() || showError()" [placeholder]="(placeholder() || example()) | goodT" [endIcon]="clockIcon"
       [inputId]="inputId() || fieldId" [name]="name()" [describedBy]="descriptionIds()" autocomplete="off"
       [ariaExpanded]="pickerOpen()" [ariaControls]="picker.titleId + '-dialog'" hasPopup="dialog"
       (valueChange)="onInput($event)" (focusout)="onBlur()" (click)="onFieldClick($event)"
@@ -59,8 +60,8 @@ let nextTimeId = 0;
         @if (pickerError()) { <good-alert tone="destructive" [message]="pickerError()" /> }
       </div>
       <good-modal-footer>
-        <good-button variant="outline" (click)="cancelPicker()">Cancel</good-button>
-        <good-button (click)="applyPicker()">Apply</good-button>
+        <good-button variant="outline" (click)="cancelPicker()">{{'Cancel' | goodT}}</good-button>
+        <good-button (click)="applyPicker()">{{'Apply' | goodT}}</good-button>
       </good-modal-footer>
     </good-modal>
   `,

@@ -1,13 +1,14 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, model, signal, viewChild } from '@angular/core';
 import { clampColor, hexToRgb, hslToRgb, hsvToRgb, normalizeHex, rgbToHex, rgbToHsl, rgbToHsv, type GoodHsl, type GoodHsv, type GoodRgb } from './color-utils';
 
 export type GoodColorMode = 'rgb' | 'hsl';
 
-@Component({
+@Component({imports:[GoodTranslatePipe],
   selector: 'good-color-controls', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-color-controls' },
   template: `
-    <div class="good-color-controls-area" #area role="slider" tabindex="0" aria-label="Saturation and brightness"
+    <div class="good-color-controls-area" #area role="slider" tabindex="0" [aria-label]="'Saturation and brightness' | goodT"
       [attr.aria-valuetext]="value()" [style.background-color]="hueColor()"
       (pointerdown)="onAreaDown($event)" (pointermove)="onAreaMove($event)" (pointerup)="onAreaUp($event)"
       (pointercancel)="onAreaUp($event)" (keydown)="onAreaKey($event)">
@@ -15,26 +16,26 @@ export type GoodColorMode = 'rgb' | 'hsl';
     </div>
     <div class="good-color-controls-hue-row">
       <span class="good-color-controls-preview" [style.background-color]="value()" aria-hidden="true"></span>
-      <input type="range" min="0" max="359" step="1" [value]="hsv().h" aria-label="Hue"
+      <input type="range" min="0" max="359" step="1" [value]="hsv().h" [aria-label]="'Hue' | goodT"
         class="good-color-controls-hue" (input)="onHue($event)" />
     </div>
-    <div class="good-color-controls-mode" role="group" aria-label="Color model">
-      <button type="button" [attr.aria-pressed]="mode() === 'rgb'" (click)="mode.set('rgb')">RGB</button>
-      <button type="button" [attr.aria-pressed]="mode() === 'hsl'" (click)="mode.set('hsl')">HSL</button>
+    <div class="good-color-controls-mode" role="group" [aria-label]="'Color model' | goodT">
+      <button type="button" [attr.aria-pressed]="mode() === 'rgb'" (click)="mode.set('rgb')">{{'RGB' | goodT}}</button>
+      <button type="button" [attr.aria-pressed]="mode() === 'hsl'" (click)="mode.set('hsl')">{{'HSL' | goodT}}</button>
     </div>
     <div class="good-color-controls-channels">
       @if (mode() === 'rgb') {
-        <label>R <input type="number" min="0" max="255" [value]="rgb().r" (change)="setRgb('r', $event)" /></label>
-        <label>G <input type="number" min="0" max="255" [value]="rgb().g" (change)="setRgb('g', $event)" /></label>
-        <label>B <input type="number" min="0" max="255" [value]="rgb().b" (change)="setRgb('b', $event)" /></label>
+        <label>{{'R' | goodT}} <input type="number" min="0" max="255" [value]="rgb().r" (change)="setRgb('r', $event)" /></label>
+        <label>{{'G' | goodT}} <input type="number" min="0" max="255" [value]="rgb().g" (change)="setRgb('g', $event)" /></label>
+        <label>{{'B' | goodT}} <input type="number" min="0" max="255" [value]="rgb().b" (change)="setRgb('b', $event)" /></label>
       } @else {
-        <label>H <input type="number" min="0" max="359" [value]="hsl().h" (change)="setHsl('h', $event)" /></label>
-        <label>S % <input type="number" min="0" max="100" [value]="hsl().s" (change)="setHsl('s', $event)" /></label>
-        <label>L % <input type="number" min="0" max="100" [value]="hsl().l" (change)="setHsl('l', $event)" /></label>
+        <label>{{'H' | goodT}} <input type="number" min="0" max="359" [value]="hsl().h" (change)="setHsl('h', $event)" /></label>
+        <label>{{'S %' | goodT}} <input type="number" min="0" max="100" [value]="hsl().s" (change)="setHsl('s', $event)" /></label>
+        <label>{{'L %' | goodT}} <input type="number" min="0" max="100" [value]="hsl().l" (change)="setHsl('l', $event)" /></label>
       }
     </div>
-    <label class="good-color-controls-hex">Hex
-      <input type="text" inputmode="text" maxlength="7" [value]="hexDraft()" aria-label="Hex color"
+    <label class="good-color-controls-hex">{{'Hex' | goodT}}
+      <input type="text" inputmode="text" maxlength="7" [value]="hexDraft()" [aria-label]="'Hex color' | goodT"
         (input)="hexDraft.set($any($event.target).value)" (change)="commitHex()" (blur)="commitHex()"
         (keydown.enter)="commitHex(); $event.preventDefault()" />
     </label>

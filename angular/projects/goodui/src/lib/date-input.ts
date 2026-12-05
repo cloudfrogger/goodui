@@ -1,3 +1,4 @@
+import { GoodTranslatePipe, GoodLocaleService } from './locale';
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostListener, PLATFORM_ID, computed, effect, forwardRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms';
@@ -25,7 +26,7 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
 @Component({
   selector: 'good-date-input',
   standalone: true,
-  imports: [GoodInputComponent, GoodButtonComponent],
+  imports: [GoodTranslatePipe,GoodInputComponent, GoodButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-date-input', '[attr.data-size]': 'size()' },
   providers: [
@@ -34,8 +35,8 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
     { provide: GOOD_COMPOSITE_REQUIRED_CONTROL, useExisting: forwardRef(() => GoodDateInputComponent) },
   ],
   template: `
-    <good-input #field [label]="label()" [showLabel]="showLabel()" [size]="size()" [value]="draftText()"
-      [placeholder]="placeholder() || examplePlaceholder()" [disabled]="isDisabled()" [error]="error() || invalidText()"
+    <good-input #field [label]="(label()) | goodT" [showLabel]="showLabel()" [size]="size()" [value]="draftText()"
+      [placeholder]="(placeholder() || examplePlaceholder()) | goodT" [disabled]="isDisabled()" [error]="error() || invalidText()"
       [required]="effectiveRequired()" [name]="name()" [inputId]="inputId()" [describedBy]="describedBy()"
       [startIcon]="startIcon()" [endIcon]="resolvedEndIcon()" [startText]="startText()" [endText]="endText()"
       [startTone]="startTone()" [endTone]="endTone()" autocomplete="off"
@@ -50,11 +51,11 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
         (keydown)="onPanelKeydown($event)" (cancel)="onPanelCancel($event)" (click)="onPanelClick($event)">
         <div class="good-date-mobile-heading">
           <h2 [id]="mobileTitleId">{{ calendarLabel() }}</h2>
-          <good-button variant="ghost" size="default" [icon]="closeIcon" [iconOnly]="true" ariaLabel="Close calendar"
+          <good-button variant="ghost" size="default" [icon]="closeIcon" [iconOnly]="true" [ariaLabel]="'Close calendar' | goodT"
             (click)="closeAndFocus()" />
         </div>
         <header class="good-date-panel-header">
-          <good-button variant="ghost" size="small" [icon]="chevronLeft" [iconOnly]="true" ariaLabel="Previous period"
+          <good-button variant="ghost" size="small" [icon]="chevronLeft" [iconOnly]="true" [ariaLabel]="'Previous period' | goodT"
             [disabled]="!canNavigate(-1)" (click)="navigate(-1)" />
           <div class="good-date-period">
             @if (view() === 'days') {
@@ -66,7 +67,7 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
               <span>{{ yearPageStart() }}–{{ yearPageStart() + 11 }}</span>
             }
           </div>
-          <good-button variant="ghost" size="small" [icon]="chevronRight" [iconOnly]="true" ariaLabel="Next period"
+          <good-button variant="ghost" size="small" [icon]="chevronRight" [iconOnly]="true" [ariaLabel]="'Next period' | goodT"
             [disabled]="!canNavigate(1)" (click)="navigate(1)" />
         </header>
 
@@ -93,7 +94,7 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
             }
           </div>
         } @else {
-          <div class="good-date-grid good-date-years" role="group" aria-label="Years">
+          <div class="good-date-grid good-date-years" role="group" [aria-label]="'Years' | goodT">
             @for (year of years(); track year) {
               <button type="button" [disabled]="!periodSelectable(year)" [attr.aria-pressed]="isYearSelected(year)"
                 (click)="selectYear(year)">{{ year }}</button>
@@ -103,16 +104,16 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
 
         @if (showTime() && mode() !== 'month' && mode() !== 'year') {
           <div class="good-date-time">
-            <label>{{ mode() === 'range' ? 'Start time' : 'Time' }}
+            <label>{{(mode() === 'range' ? 'Start time' : 'Time') | goodT}}
               <input type="time" [lang]="effectiveLocale()" [value]="startTime()" (input)="startTime.set($any($event.target).value)" />
             </label>
             @if (mode() === 'range') {
-              <label>End time<input type="time" [lang]="effectiveLocale()" [value]="endTime()" (input)="endTime.set($any($event.target).value)" /></label>
+              <label>{{'End time' | goodT}}<input type="time" [lang]="effectiveLocale()" [value]="endTime()" (input)="endTime.set($any($event.target).value)" /></label>
             }
           </div>
         }
         @if (presets().length) {
-          <div class="good-date-presets" aria-label="Quick selections">
+          <div class="good-date-presets" [aria-label]="'Quick selections' | goodT">
             @for (preset of presets(); track preset.id) {
               <button type="button" [disabled]="!isValidValue(preset.value, true)" (click)="selectPreset(preset)">{{ preset.label }}</button>
             }
@@ -120,9 +121,9 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
         }
         </div>
         <footer class="good-date-panel-footer">
-          <button type="button" class="good-date-clear" [disabled]="effectiveRequired()" (click)="clear()">Clear</button>
+          <button type="button" class="good-date-clear" [disabled]="effectiveRequired()" (click)="clear()">{{'Clear' | goodT}}</button>
           @if (mode() === 'multiple' || showTime()) {
-            <good-button size="small" [disabled]="!canApply()" (click)="apply()">{{ showTime() ? 'Apply' : 'Done' }}</good-button>
+            <good-button size="small" [disabled]="!canApply()" (click)="apply()">{{(showTime() ? 'Apply' : 'Done') | goodT}}</good-button>
           }
         </footer>
       </dialog>
@@ -130,6 +131,7 @@ const withTime = (day: string, time: string): string => `${day}T${time}`;
   `,
 })
 export class GoodDateInputComponent implements ControlValueAccessor, Validator {
+  private readonly localeService=inject(GoodLocaleService);
   readonly panelId = `good-date-panel-${++nextDateInputId}`;
   readonly mobileTitleId = `${this.panelId}-title`;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -188,7 +190,7 @@ export class GoodDateInputComponent implements ControlValueAccessor, Validator {
   readonly positionReady = signal(false);
   readonly effectiveRequired = computed(() => this.required() || this.fieldRequired());
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
-  readonly effectiveLocale = computed(() => this.locale() || (this.browser ? navigator.language : 'en-US'));
+  readonly effectiveLocale = computed(() => this.locale() || this.localeService.locale());
   readonly resolvedEndIcon = computed(() => this.endIcon() ?? (this.endText() ? undefined : this.calendarIcon));
   readonly today = computed(() => isoDay(new Date()));
   readonly monthName = computed(() => new Intl.DateTimeFormat(this.effectiveLocale(), { month: 'long' }).format(new Date(this.visibleYear(), this.visibleMonth(), 1)));

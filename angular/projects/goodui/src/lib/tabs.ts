@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import {
   booleanAttribute, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy,
   computed, contentChildren, effect, forwardRef, inject, input, model, output, signal, viewChild,
@@ -51,14 +52,14 @@ export class GoodTabComponent {
 @Component({
   selector: 'good-tabs',
   standalone: true,
-  imports: [LucideDynamicIcon, GoodBadgeComponent],
+  imports: [GoodTranslatePipe,LucideDynamicIcon, GoodBadgeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'good-tabs', '[attr.data-fill-height]': 'fillHeight()', '[attr.data-appearance]': 'appearance()' },
   template: `
     <div class="good-tabs-header">
       <div class="good-tabs-bar">
         @if (overflow()) {
-          <button type="button" class="good-tabs-scroll-button" aria-label="Scroll tabs left"
+          <button type="button" class="good-tabs-scroll-button" [aria-label]="'Scroll tabs left' | goodT"
             [attr.aria-controls]="tablistId" [disabled]="!canScrollLeft()" (click)="scrollTabs(-1)">
             <svg [lucideIcon]="chevronLeft" [size]="16" aria-hidden="true"></svg>
           </button>
@@ -74,7 +75,7 @@ export class GoodTabComponent {
               [attr.aria-selected]="activeTab() === tab" [tabIndex]="activeTab() === tab ? 0 : -1"
               [disabled]="tab.disabled()" (click)="onTabClick($event, tab)" (keydown)="onTabKeydown($event, tab)">
               @if (tab.icon(); as icon) { <svg class="good-tabs-icon" [lucideIcon]="icon" [size]="16" aria-hidden="true"></svg> }
-              <span class="good-tabs-label">{{ tab.label() }}</span>
+              <span class="good-tabs-label">{{(tab.label()) | goodT}}</span>
               @if (tab.badge() !== null) {
                 <good-badge [label]="badgeLabel(tab)" [color]="tab.badgeColor()" variant="light" size="small" />
               }
@@ -82,7 +83,7 @@ export class GoodTabComponent {
           }
         </div>
         @if (overflow()) {
-          <button type="button" class="good-tabs-scroll-button" aria-label="Scroll tabs right"
+          <button type="button" class="good-tabs-scroll-button" [aria-label]="'Scroll tabs right' | goodT"
             [attr.aria-controls]="tablistId" [disabled]="!canScrollRight()" (click)="scrollTabs(1)">
             <svg [lucideIcon]="chevronRight" [size]="16" aria-hidden="true"></svg>
           </button>

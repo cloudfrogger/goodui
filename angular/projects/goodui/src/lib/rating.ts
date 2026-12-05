@@ -1,3 +1,4 @@
+import { GoodTranslatePipe } from './locale';
 import { ChangeDetectionStrategy, Component, computed, forwardRef, input, model, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LucideDynamicIcon, LucideHeart, LucideStar, LucideThumbsUp } from '@lucide/angular';
@@ -11,7 +12,7 @@ let nextRatingId = 0;
 @Component({
   selector: 'good-rating',
   standalone: true,
-  imports: [LucideDynamicIcon],
+  imports: [GoodTranslatePipe,LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => GoodRatingComponent), multi: true }],
   host: { class: 'good-rating' },
@@ -19,7 +20,7 @@ let nextRatingId = 0;
     @if (readonly()) {
       <div class="good-rating-row" [class.good-rating-fillable]="!customIcon()" [attr.data-icon]="customIcon() ? 'custom' : icon()"
         [style.--good-rating-active-color]="selectedColor() || null" [attr.data-size]="size()" [attr.data-disabled]="isDisabled()"
-        role="img" [attr.aria-label]="description()">
+        role="img" [attr.aria-label]="(description()) | goodT">
         @for (number of positions(); track number) {
           <span class="good-rating-item" [class.good-rating-selected]="number <= selected()">
             <svg [lucideIcon]="iconData()" [size]="iconSize()" aria-hidden="true"></svg>
@@ -28,7 +29,7 @@ let nextRatingId = 0;
       </div>
     } @else {
       <fieldset class="good-rating-fieldset" [disabled]="isDisabled()" [attr.aria-describedby]="describedBy() || null">
-        <legend class="good-sr-only">{{ label() }}</legend>
+        <legend class="good-sr-only">{{(label()) | goodT}}</legend>
         <div class="good-rating-row" [class.good-rating-fillable]="!customIcon()" [attr.data-icon]="customIcon() ? 'custom' : icon()"
           [style.--good-rating-active-color]="selectedColor() || null" [attr.data-size]="size()" [attr.data-disabled]="isDisabled()" (mouseleave)="hovered.set(null)">
           @for (number of positions(); track number) {

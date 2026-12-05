@@ -1,0 +1,41 @@
+.good-workspace-commandbar{display:block;flex:none;min-width:0;background:var(--good-color-surface);border-bottom:1px solid var(--good-color-border)}
+.good-workspace-commandbar-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 16px}
+.good-workspace-commandbar-heading{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+.good-workspace-commandbar-heading h1{font-size:18px;font-weight:650;letter-spacing:-.4px;margin:0;color:var(--good-color-text)}
+.good-workspace-commandbar-heading>span{font-size:13px;color:var(--good-color-muted);border-left:1px solid var(--good-color-border);padding-left:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.good-workspace-commandbar .good-workspace-commandbar-navigation{display:none}
+.good-workspace-commandbar-actions{display:flex;align-items:center;gap:4px;flex:none}
+.good-workspace-commandbar-actions .good-button-control{min-height:44px}
+.good-workspace-commandbar-actions .good-button-icon-only{width:44px;min-width:44px}
+.good-workspace-commandbar-tools-trigger{position:relative;display:flex}
+.good-workspace-commandbar-tools-trigger>span{position:absolute;top:3px;right:2px;pointer-events:none;display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:20px;font-size:10px;font-weight:650;background:var(--good-color-accent);color:var(--good-button-default-foreground,#fff);border:2px solid var(--good-color-surface)}
+.good-workspace-commandbar-tools{display:flex;flex-direction:column;gap:16px}
+.good-workspace-commandbar .good-modal-dialog{max-height:calc(100dvh - 24px)}
+@media(max-width:760px){
+ .good-workspace[data-navigation='commandbar'] .good-workspace-pane-tabs{display:none}
+ .good-workspace-commandbar-row{min-height:52px;padding:4px 10px;gap:6px}
+ .good-workspace-commandbar-heading{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .good-workspace-commandbar .good-workspace-commandbar-navigation{display:block;flex:1;min-width:0}
+ .good-workspace-commandbar-navigation .good-select-trigger{min-height:44px;background:transparent;border-color:transparent;padding-inline:4px;font-size:14px;font-weight:600;box-shadow:none}
+ .good-workspace-commandbar-actions>.good-button .good-button-control{width:44px;min-width:44px;padding:0}
+ .good-workspace-commandbar-actions>.good-button .good-button-label{display:none}
+ .good-workspace-commandbar .good-modal-dialog[data-mobile-presentation='dialog']{margin:auto 12px 12px;width:calc(100% - 24px);max-width:calc(100% - 24px);border-radius:18px}
+}
+@media(max-width:760px){
+ .good-workspace-commandbar-navigation .good-select-control{min-height:44px;height:44px;padding:0 6px;border-color:transparent;background:transparent}
+ .good-workspace-commandbar-navigation .good-select-trigger{height:42px;min-height:42px}
+}
+.good-workspace-commandbar-context{display:block;min-width:0;max-width:360px}
+.good-workspace-commandbar-context .good-button-control{min-height:44px;max-width:100%;font-size:14px}
+.good-workspace-commandbar-context .good-button-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.good-workspace-commandbar-actions>[goodWorkspaceQuickActions]{display:flex;align-items:center;gap:0}
+.good-workspace-commandbar-actions>[goodWorkspaceQuickActions] .good-button-control{width:44px;min-width:44px;min-height:44px;padding:0}
+@media(max-width:760px){
+ .good-workspace-commandbar .good-workspace-commandbar-context{flex:1;min-width:0;max-width:none}
+ .good-workspace-commandbar-context .good-button-control{width:100%;padding-inline:3px;justify-content:flex-start;gap:7px}
+ .good-workspace-commandbar-context .good-button-icon{flex:none}
+ .good-workspace-commandbar-actions{gap:0}
+ .good-workspace-commandbar-context .good-button-label{font-size:13px;font-weight:600;min-width:0}
+}
+
+.good-workspace-commandbar-context-count{display:inline-grid;place-items:center;min-width:17px;height:17px;padding-inline:4px;margin-left:6px;border-radius:20px;vertical-align:middle;background:var(--good-color-accent);color:var(--good-button-default-foreground,#fff);font-size:10px;font-weight:650}
