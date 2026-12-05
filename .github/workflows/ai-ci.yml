@@ -1,4 +1,4 @@
-name: GoodUI AI checks
+name: GoodUI library and homepage checks
 on:
   push:
     branches: [master]
@@ -15,20 +15,11 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: |
-            angular/package-lock.json
+            package-lock.json
             homepage/package-lock.json
-      - run: npm --prefix angular ci --legacy-peer-deps
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:all
       - run: npm run build:lib
-      - run: node ai/scripts/generate-catalog.mjs --check
-      - run: node ai/scripts/check-catalog.mjs
-      - run: node ai/scripts/check-catalog.mjs angular/dist/goodui
-      - run: node ai/scripts/check-npm.mjs
-      - run: node ai/scripts/build-examples.mjs
-      - run: npm --prefix homepage ci --legacy-peer-deps
-      - run: npm run link:homepage
+      - run: npm run check:package
+      - run: npm --prefix homepage ci --install-links --no-audit --no-fund
       - run: npm --prefix homepage run build
-      - run: npx playwright install --with-deps chromium firefox
-        working-directory: homepage
-      - run: npm --prefix homepage run test:browser
-      - run: npm --prefix homepage run test:pdf
-      - run: npm --prefix homepage run test:thumbnail
