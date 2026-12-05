@@ -29,7 +29,7 @@ Nach `setup` funktioniert auch `npm --prefix homepage start`. Die Homepage ist e
 Das mit `npm run pack:lib` erzeugte Archiv installieren und das fertige CSS einmal global einbinden:
 
 ```sh
-npm install /pfad/zur/cloudfrogger-goodui-0.0.103-next.0.tgz
+npm install /pfad/zur/cloudfrogger-goodui-0.0.103.tgz
 ```
 
 ```css
@@ -38,7 +38,7 @@ npm install /pfad/zur/cloudfrogger-goodui-0.0.103-next.0.tgz
 
 Standalone-Komponenten und `provideGoodUI()` werden aus `@cloudfrogger/goodui` importiert. Das Paket enthält Angular Partial Compilation, Typdefinitionen, alle Komponentenstyles, die aktuelle kompakte Darstellung und Themes sowie den passenden PDF-Worker. Consumer benötigen weder Tailwind noch Homepage-Dateien. Die reine Token-Datei ist separat unter `@cloudfrogger/goodui/tokens.css` exportiert. Einstieg und Beispiel: [Library-README](angular/projects/goodui/README.md).
 
-Die lokale Version `0.0.103-next.0` kennzeichnet die Paketierung des aktuellen Codes. Sie wurde nicht auf npm veröffentlicht. SSR/Hydration und eine vollständige Accessibility-Konformität sind nicht nachgewiesen.
+Version `0.0.103` enthält die aktuelle Library mit separat gebauter Homepage. SSR/Hydration und eine vollständige Accessibility-Konformität sind nicht nachgewiesen.
 
 ## Aufbau
 
@@ -70,7 +70,7 @@ Das Image enthält ausschließlich den Produktionsbuild der Homepage und läuft 
 
 Die lokale Library-Abhängigkeit der Homepage wird als Paket installiert. `homepage/.npmrc` setzt dafür `install-links=true`; CI-Befehle setzen `--install-links` ausdrücklich, damit npm 9 und die npm-Version des Node-22-Images dieselbe Lockfile-Semantik verwenden. `npm run check:all` führt alle bestehenden Struktur-/Verhaltensprüfungen einschließlich der Deployment-Skripttests aus.
 
-Der Push auf `master` startet wie zuvor den Drone-Imagebuild und den vorhandenen Kubernetes-Rollout. npm-Veröffentlichungen bleiben an einen stabilen Release-Tag mit passender Paketversion und veröffentlichter GitHub-Release gebunden; die aktuelle Vorschauversion wird nicht veröffentlicht. GitHub-Release-Assets enthalten das installierbare Library-Archiv statt der nicht mehr vorhandenen alten AI-Archive.
+Der Push auf `master` startet wie zuvor den Drone-Imagebuild und den vorhandenen Kubernetes-Rollout. npm-Veröffentlichungen bleiben an einen stabilen Release-Tag mit passender Paketversion und veröffentlichter GitHub-Release gebunden. GitHub-Release-Assets enthalten das installierbare Library-Archiv statt der nicht mehr vorhandenen alten AI-Archive.
 
 ## Verhalten
 
