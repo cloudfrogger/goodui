@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.104 — 2026-12-06
+
+- Add canvas-local wheel/pinch zoom and middle-mouse/touch panning to QReport, preserving report geometry and history.
+- Extend QReport page setup with DPI, output color space, mm/cm/inch editing, standard paper/envelope formats and the existing regional locale selector with flags.
+- Add `good-qreport`, a command-driven report designer with millimetre geometry, linked bands, direct text editing, movable/resizable objects, data bindings, a paginated local preview and responsive properties.
+- Export a versioned report JSON Schema in the package and provide a documentation download and a complete fictional example.
+- Add reusable native download support to `good-link`.
+
 ## 0.0.103 — 2026-12-05
 
 - Restore GoodUI as an Angular Package Format library under `angular/projects/goodui`.

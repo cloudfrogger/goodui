@@ -1,4 +1,5 @@
 @layer theme, base, components, utilities;
+@import "./qreport.css";
 @import './communication.css';
 @import "./high-contrast.css";
 @import "./workspace-commandbar.css";

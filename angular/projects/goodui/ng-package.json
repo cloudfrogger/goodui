@@ -16,6 +16,11 @@
       "glob": "LICENSE-GoodUI",
       "input": "assets",
       "output": "."
+    },
+    {
+      "glob": "*.json",
+      "input": "src/schemas",
+      "output": "schemas"
     }
   ],
   "allowedNonPeerDependencies": [

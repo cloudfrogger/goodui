@@ -857,6 +857,16 @@ export const families = [
       "good-message-content",
       "good-message-inline"
     ]
+  },
+  {
+    "id": "qreport",
+    "label": "QReport Reportdesigner",
+    "category": "Inhalte",
+    "icon": "FileText",
+    "route": "/components/qreport",
+    "selectors": [
+      "good-qreport"
+    ]
   }
 ];
-export const selectorCount = 184;
+export const selectorCount = 185;

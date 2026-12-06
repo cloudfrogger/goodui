@@ -13,6 +13,7 @@ export type GoodLinkDecoration = 'solid' | 'dashed' | 'dotted';
   host: { class: 'good-link' },
   template: `
     <a class="good-link-control" [attr.href]="destinationHref()" (click)="onClick($event)"
+      [attr.download]="disabled() || route() ? null : download()"
       [attr.target]="disabled() || route() ? null : target()" [attr.rel]="effectiveRel() || null"
       [attr.role]="disabled() || (!href() && !route()) ? 'link' : null"
       [attr.aria-disabled]="disabled() || (!href() && !route()) ? 'true' : null"
@@ -25,6 +26,7 @@ export class GoodLinkComponent {
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   readonly href = input('');
+  readonly download = input<string|null>(null);
   readonly route = input('');
   readonly target = input<'_self' | '_blank'>('_self');
   readonly rel = input('');

@@ -43,6 +43,12 @@ Use a single outer `good-theme` to select Carbon, Nord, Fruit Pop, High Contrast
 
 PDF preview includes its matching PDF.js worker and creates its worker URL on demand. A deployment with a restrictive Content Security Policy can supply its own `workerUrl` through the documented PDF preview API.
 
+## QReport designer
+
+`GoodQReportComponent` (`good-qreport`) provides a band-based WYSIWYG report editor with millimetre geometry, rulers, drag/drop, resizing, command history, a responsive property inspector and local sample-data preview. Import `goodQNewReport()` to create a document and pass an explicit array JSON Schema with `dataSchema`, or supply examples for field inference.
+
+The versioned interchange schema is included at `@cloudfrogger/goodui/schemas/qreport-v1.schema.json`. Report JSON contains layout and source contracts, not sample records or undo history. Actual report execution belongs to the consuming application or an external renderer. The supported data-schema vocabulary and preview boundaries are documented in [QREPORT.md](https://github.com/cloudfrogger/goodui/blob/master/QREPORT.md).
+
 ## Boundaries
 
 Application state, routing, transport, persistence, validation rules, and user data belong to the consuming application. GoodUI handles rendering, layout, and interaction. Mail and chat controls do not connect to a delivery service or AI provider.

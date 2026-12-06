@@ -1,0 +1,1117 @@
+.good-qreport {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  font-family: var(--good-typography-font-family), system-ui, sans-serif;
+  color: var(--good-color-text);
+  background: var(--good-color-surface);
+}
+.good-qreport-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  --qreport-line: var(--good-color-border);
+  --qreport-accent: var(--good-color-accent);
+  --qreport-muted: var(--good-color-muted);
+}
+.good-qreport-editor button,
+.good-qreport-editor input,
+.good-qreport-editor select,
+.good-qreport-editor textarea {
+  font: inherit;
+  box-sizing: border-box;
+}
+.good-qreport-editor button {
+  cursor: pointer;
+}
+.good-qreport-editor button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.good-qreport-editor :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--qreport-accent);
+  outline-offset: 2px;
+}
+.good-qreport-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-block-size: 48px;
+  padding: 5px 12px;
+  border-block-end: 1px solid var(--qreport-line);
+  background: var(--good-color-surface);
+}
+.good-qreport-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  color: var(--qreport-accent);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+  margin-inline-end: 15px;
+}
+.good-qreport-brand > span {
+  font-weight: 550;
+  color: var(--good-color-text);
+}
+.good-qreport-brand small {
+  display: none;
+}
+.good-qreport-title {
+  inline-size: 155px;
+  min-inline-size: 60px;
+  border: 0;
+  background: transparent;
+  color: var(--good-color-text);
+  font-size: 12px !important;
+  font-weight: 550;
+  padding: 8px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.good-qreport-toolbar-space {
+  flex: 1;
+}
+.good-qreport-divider {
+  inline-size: 1px;
+  block-size: 20px;
+  background: var(--qreport-line);
+  margin-inline: 6px;
+  flex: none;
+}
+.good-qreport-mode {
+  display: flex;
+  align-items: center;
+  background: var(--good-color-canvas);
+  border: 1px solid var(--qreport-line);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+.good-qreport-mode > button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 550;
+  background: transparent;
+  color: var(--qreport-muted);
+}
+.good-qreport-mode > button[aria-pressed="true"] {
+  color: var(--qreport-accent);
+  background: var(--good-color-surface);
+  box-shadow: 0 1px 3px #00000012;
+}
+.good-qreport-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--qreport-muted);
+  flex: none;
+}
+.good-qreport-icon:hover {
+  background: var(--good-color-canvas);
+  color: var(--qreport-accent);
+}
+.good-qreport-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--qreport-line);
+  border-radius: 6px;
+  padding: 6px 9px;
+  background: var(--good-color-surface);
+  font-size: 12px !important;
+  color: var(--good-color-text);
+  white-space: nowrap;
+}
+.good-qreport-palette {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  min-block-size: 42px;
+  padding: 4px 12px;
+  border-block-end: 1px solid var(--qreport-line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: var(--good-color-surface);
+}
+.good-qreport-palette > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  padding: 6px 9px;
+  min-block-size: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--good-color-text);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.good-qreport-palette > button:hover,
+.good-qreport-palette > button[aria-pressed="true"] {
+  color: var(--qreport-accent);
+  background: var(--good-color-selected);
+}
+.good-qreport-palette > .good-qreport-schema {
+  margin-inline-start: auto;
+  font-size: 10px;
+  color: var(--qreport-muted);
+}
+.good-qreport-layout {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.good-qreport-layout[data-docked="true"] {
+  grid-template-columns: 176px minmax(0, 1fr) 260px;
+}
+.good-qreport-navigation {
+  overflow: auto;
+  min-block-size: 0;
+  border-inline-end: 1px solid var(--qreport-line);
+  background: var(--good-color-surface);
+  scrollbar-width: thin;
+}
+.good-qreport-inspector {
+  overflow: auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  border-inline-start: 1px solid var(--qreport-line);
+  background: var(--good-color-surface);
+  scrollbar-width: thin;
+}
+.good-qreport-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-block-size: 43px;
+  padding: 10px 12px 7px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-block-end: 1px solid var(--qreport-line);
+}
+.good-qreport-add-band select {
+  inline-size: 26px;
+  block-size: 24px;
+  padding: 0 3px;
+  border: 1px solid var(--qreport-line);
+  border-radius: 5px;
+  background: var(--good-color-surface);
+  color: var(--qreport-accent);
+  font-size: 11px;
+}
+.good-qreport-count {
+  color: var(--qreport-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.good-qreport-band-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+}
+.good-qreport-band-tree > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: start;
+  padding: 9px 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--good-color-text);
+  min-inline-size: 0;
+}
+.good-qreport-band-tree > button[data-active="true"] {
+  border-color: var(--good-color-border);
+  background: var(--good-color-selected);
+}
+.good-qreport-band-tree > button > span:nth-child(2) {
+  min-inline-size: 0;
+  flex: 1;
+  font-size: 11px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.good-qreport-band-tree small {
+  display: block;
+  color: var(--qreport-muted);
+  font-size: 9px;
+  font-weight: 400;
+  margin-block-start: 4px;
+}
+.good-qreport-band-tree b {
+  color: var(--qreport-muted);
+  font-size: 9px;
+  font-weight: 500;
+}
+.good-qreport-band-dot {
+  inline-size: 5px;
+  block-size: 24px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--qreport-accent);
+  opacity: 0.5;
+}
+.good-qreport-band-tree > [data-kind="detail"] .good-qreport-band-dot,
+.good-qreport-band-tree > [data-kind="subdetail"] .good-qreport-band-dot {
+  background: #147d86;
+}
+.good-qreport-band-tree > [data-kind="groupHeader"] .good-qreport-band-dot,
+.good-qreport-band-tree > [data-kind="groupFooter"] .good-qreport-band-dot {
+  background: #a55833;
+}
+.good-qreport-field-tree {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  gap: 2px;
+}
+.good-qreport-field-tree > strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin-block: 8px 5px;
+  overflow-wrap: anywhere;
+}
+.good-qreport-field-tree > strong > small {
+  display: block;
+  font:
+    10px ui-monospace,
+    monospace;
+  color: var(--qreport-muted);
+  font-weight: 400;
+  margin-block-start: 3px;
+}
+.good-qreport-field-tree > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 3px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--good-color-text);
+  text-align: start;
+  font-size: 11px;
+  min-inline-size: 0;
+}
+.good-qreport-field-tree > button:hover {
+  background: var(--good-color-selected);
+}
+.good-qreport-field-tree > button > span:first-child {
+  inline-size: 19px;
+  block-size: 20px;
+  border: 1px solid var(--qreport-line);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font:
+    10px ui-monospace,
+    monospace;
+  color: var(--qreport-accent);
+  flex: none;
+}
+.good-qreport-field-tree > button > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.good-qreport-field-tree small {
+  display: block;
+  font-size: 9px;
+  color: var(--qreport-muted);
+  margin-block-start: 2px;
+}
+.good-qreport-field-tree > p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--qreport-muted);
+}
+.good-qreport-help {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--qreport-muted);
+  padding: 10px 13px;
+  margin: 0;
+}
+.good-qreport-page-settings {
+  border: 0;
+  border-block-start: 1px solid var(--qreport-line);
+  background: transparent;
+  color: var(--qreport-accent);
+  inline-size: 100%;
+  text-align: start;
+  padding: 13px;
+  font-size: 11px !important;
+}
+.good-qreport-canvas {
+  touch-action: none;
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--good-color-canvas);
+  padding: 20px;
+  scrollbar-width: thin;
+  direction: ltr;
+  outline: none;
+  background-image: radial-gradient(
+    var(--good-color-border) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 9px 9px;
+}
+.good-qreport-design-stage {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  min-inline-size: 0;
+  margin-inline: auto;
+  direction: ltr;
+}
+.good-qreport-paper {
+  position: absolute;
+  inset-block-start: 24px;
+  inset-inline-start: 90px;
+  transform-origin: top left;
+  background: #ffffff;
+  color: #202633;
+  outline: 1px solid #b5bdcc;
+  box-shadow: 0 4px 18px #19233822;
+  direction: ltr;
+  box-sizing: border-box;
+  overflow: visible;
+}
+.good-qreport-margins {
+  position: absolute;
+  border: 1px dashed #cbd1db;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.good-qreport-band {
+  position: absolute;
+  box-sizing: border-box;
+  border-block-end: 1px dashed #b6c0d0;
+  pointer-events: auto;
+}
+.good-qreport-band[data-grid="true"] {
+  background-image:
+    linear-gradient(to right, #b5c3d220 0.2px, transparent 0.2px),
+    linear-gradient(to bottom, #b5c3d220 0.2px, transparent 0.2px);
+  background-size: var(--qreport-grid) var(--qreport-grid);
+}
+.good-qreport-band[data-active="true"] {
+  background-color: #5955d805;
+}
+.good-qreport-band-resize {
+  position: absolute;
+  inset-block-end: -3px;
+  inset-inline: 0;
+  block-size: 6px;
+  inline-size: 100%;
+  background: transparent;
+  border: 0;
+  cursor: ns-resize !important;
+  touch-action: none;
+  padding: 0;
+  z-index: 3;
+}
+.good-qreport-band-resize:hover {
+  background: #5955d83b;
+}
+.good-qreport-band-resize:focus-visible {
+  outline: 2px solid #4f46e5 !important;
+}
+.good-qreport-object {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: inherit;
+  box-sizing: border-box;
+  touch-action: none;
+  cursor: move !important;
+  outline: 1px solid transparent;
+  border-radius: 0;
+  overflow: hidden;
+}
+.good-qreport-object:hover {
+  outline: 1px dashed #8681e1;
+}
+.good-qreport-object[data-locked="true"] {
+  cursor: default !important;
+}
+.good-qreport-object:focus-visible {
+  outline: 2px solid #4f46e5 !important;
+  outline-offset: 1px;
+}
+.good-qreport-object > span {
+  pointer-events: none;
+}
+.good-qreport-item-view {
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  line-height: 1.25;
+  box-sizing: border-box;
+  white-space: normal;
+}
+.good-qreport-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  block-size: 100%;
+  inline-size: 100%;
+}
+.good-qreport-item-view > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.good-qreport-item-view > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.good-qreport-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2mm;
+  inline-size: 100%;
+  block-size: 100%;
+  background: #eef1f7;
+  color: #526179;
+  border: 1px dashed #a9b5c8;
+  font-size: 14pt;
+  box-sizing: border-box;
+}
+.good-qreport-placeholder > small {
+  font:
+    7pt ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+  text-align: center;
+  padding: 1mm;
+}
+.good-qreport-selection {
+  position: absolute;
+  outline: 1.5px solid #4f46e5;
+  pointer-events: none;
+  z-index: 8;
+  box-sizing: border-box;
+}
+.good-qreport-selection[data-locked="true"] {
+  outline-style: dashed;
+}
+.good-qreport-measure {
+  position: absolute;
+  inset-block-start: -6mm;
+  inset-inline-start: 0;
+  background: #4f46e5;
+  color: #fff;
+  padding: 1mm 1.8mm;
+  border-radius: 1mm;
+  font:
+    7pt ui-monospace,
+    monospace;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.good-qreport-handle {
+  position: absolute;
+  inline-size: 3mm;
+  block-size: 3mm;
+  padding: 0;
+  border: 0.4mm solid #4f46e5;
+  background: #fff;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 0.2mm;
+}
+.good-qreport-handle-nw {
+  left: -1.5mm;
+  top: -1.5mm;
+  cursor: nwse-resize !important;
+}
+.good-qreport-handle-n {
+  left: calc(50% - 1.5mm);
+  top: -1.5mm;
+  cursor: ns-resize !important;
+}
+.good-qreport-handle-ne {
+  right: -1.5mm;
+  top: -1.5mm;
+  cursor: nesw-resize !important;
+}
+.good-qreport-handle-e {
+  right: -1.5mm;
+  top: calc(50% - 1.5mm);
+  cursor: ew-resize !important;
+}
+.good-qreport-handle-se {
+  right: -1.5mm;
+  bottom: -1.5mm;
+  cursor: nwse-resize !important;
+}
+.good-qreport-handle-s {
+  left: calc(50% - 1.5mm);
+  bottom: -1.5mm;
+  cursor: ns-resize !important;
+}
+.good-qreport-handle-sw {
+  left: -1.5mm;
+  bottom: -1.5mm;
+  cursor: nesw-resize !important;
+}
+.good-qreport-handle-w {
+  left: -1.5mm;
+  top: calc(50% - 1.5mm);
+  cursor: ew-resize !important;
+}
+.good-qreport-inline-text {
+  position: absolute;
+  z-index: 12;
+  resize: none;
+  padding: 0;
+  border: 0.4mm solid #4f46e5;
+  background: #ffffffef;
+  color: #202633;
+  font-family: inherit;
+  line-height: 1.25;
+  border-radius: 0;
+  white-space: pre-wrap;
+}
+.good-qreport-ruler-corner {
+  position: absolute;
+  left: 66px;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--good-color-surface);
+  color: var(--qreport-muted);
+  font:
+    8px ui-monospace,
+    monospace;
+}
+.good-qreport-ruler-x {
+  position: absolute;
+  left: 90px;
+  top: 0;
+  background: var(--good-color-surface);
+  overflow: visible;
+}
+.good-qreport-ruler-y {
+  position: absolute;
+  left: 66px;
+  top: 24px;
+  background: var(--good-color-surface);
+  overflow: visible;
+}
+.good-qreport-ruler-x line,
+.good-qreport-ruler-y line {
+  stroke: var(--qreport-muted);
+  stroke-width: 0.2;
+}
+.good-qreport-ruler-x text,
+.good-qreport-ruler-y text {
+  fill: var(--qreport-muted);
+  font:
+    2.5px ui-monospace,
+    monospace;
+}
+.good-qreport-band-rail {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 62px;
+}
+.good-qreport-band-rail > button {
+  position: absolute;
+  left: 0;
+  width: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 6px 0 0;
+  background: transparent;
+  color: var(--qreport-muted);
+  border: 0;
+  border-right: 2px solid var(--qreport-line);
+  font-size: 8px;
+  font-weight: 650;
+  overflow: hidden;
+}
+.good-qreport-band-rail > button[data-active="true"] {
+  color: var(--qreport-accent);
+  border-color: var(--qreport-accent);
+}
+.good-qreport-band-rail small {
+  font-size: 7px;
+  font-weight: 400;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.good-qreport-paper-caption {
+  position: absolute;
+  bottom: 2px;
+  left: 90px;
+  font:
+    9px ui-monospace,
+    monospace;
+  color: var(--qreport-muted);
+}
+.good-qreport-property-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block-end: 1px solid var(--qreport-line);
+  padding: 14px 14px 12px;
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  min-block-size: 43px;
+  box-sizing: border-box;
+}
+.good-qreport-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  min-inline-size: 0;
+}
+.good-qreport-selected-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+.good-qreport-selected-type > code {
+  font:
+    9px ui-monospace,
+    monospace;
+  color: var(--qreport-muted);
+}
+.good-qreport-properties label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 550;
+  color: var(--qreport-muted);
+  min-inline-size: 0;
+}
+.good-qreport-properties label > small {
+  font-size: 9px;
+  font-weight: 400;
+  display: inline;
+  margin-top: -3px;
+}
+.good-qreport-properties :is(input:not([type="checkbox"]), textarea, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 31px;
+  border: 1px solid var(--qreport-line);
+  border-radius: 5px;
+  background: var(--good-color-canvas);
+  color: var(--good-color-text);
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 400;
+}
+.good-qreport-properties textarea {
+  resize: vertical;
+  min-block-size: 70px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.good-qreport-properties input[type="color"] {
+  padding: 4px;
+  block-size: 31px;
+}
+.good-qreport-properties h3 {
+  margin: 4px -14px 0;
+  padding: 11px 14px 0;
+  border-block-start: 1px solid var(--qreport-line);
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--good-color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.good-qreport-property-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.good-qreport-properties .good-qreport-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 25px;
+}
+.good-qreport-check > input {
+  accent-color: var(--qreport-accent);
+  margin: 0;
+}
+.good-qreport-property-actions {
+  display: flex;
+  gap: 5px;
+}
+.good-qreport-property-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  min-inline-size: 0;
+  border: 1px solid var(--qreport-line);
+  border-radius: 5px;
+  background: var(--good-color-surface);
+  color: var(--good-color-text);
+  padding: 7px 4px;
+  font-size: 10px;
+  min-block-size: 31px;
+}
+.good-qreport-property-actions > button:hover,
+.good-qreport-property-actions > button[aria-pressed="true"] {
+  background: var(--good-color-selected);
+  color: var(--qreport-accent);
+}
+.good-qreport-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: none;
+  min-block-size: 31px;
+  padding: 3px 12px;
+  border-block-start: 1px solid var(--qreport-line);
+  font-size: 9px;
+  color: var(--qreport-muted);
+  background: var(--good-color-surface);
+}
+.good-qreport-status > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.good-qreport-status b {
+  font-weight: 400;
+  padding-inline: 5px;
+}
+.good-qreport-status > div {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex: none;
+}
+.good-qreport-status button {
+  border: 0;
+  border-radius: 4px;
+  min-inline-size: 24px;
+  block-size: 24px;
+  background: transparent;
+  color: var(--good-color-text);
+  font-size: 11px;
+}
+.good-qreport-status button:hover {
+  background: var(--good-color-canvas);
+}
+.good-qreport-status select {
+  border: 0;
+  background: transparent;
+  color: var(--good-color-text);
+  font-size: 10px;
+  padding: 3px;
+  inline-size: 61px;
+}
+.good-qreport-error {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 7px 12px;
+  background: var(--good-color-surface);
+  border-block-end: 1px solid var(--good-color-error);
+  color: var(--good-color-error);
+  font-size: 11px;
+  max-block-size: 64px;
+  overflow: auto;
+}
+.good-qreport-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+}
+.good-qreport-preview-notice {
+  margin: 0 auto 15px;
+  max-inline-size: 680px;
+  background: var(--good-color-surface);
+  border: 1px solid var(--qreport-line);
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 12px;
+}
+.good-qreport-preview-stage {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto 25px;
+  flex: none;
+}
+.good-qreport-preview-stage > .good-qreport-paper {
+  top: 0;
+  left: 0;
+}
+.good-qreport-preview-object {
+  position: absolute;
+  display: block;
+}
+.good-qreport-preview-number {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--qreport-muted);
+}
+.good-qreport-navigation-toggle {
+  display: none;
+}
+.good-qreport-floating-properties {
+  position: fixed;
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--good-color-border);
+  border-radius: 9px;
+  background: var(--good-color-surface);
+  color: var(--qreport-accent);
+  box-shadow: 0 3px 12px #0003;
+}
+@media (max-width: 1279px) {
+  .good-qreport-title {
+    inline-size: 120px;
+  }
+  .good-qreport-inspector {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .good-qreport-layout,
+  .good-qreport-layout[data-docked="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .good-qreport-navigation {
+    display: none;
+  }
+  .good-qreport-navigation-toggle {
+    display: inline-flex;
+  }
+  .good-qreport-title {
+    inline-size: 140px;
+  }
+  .good-qreport-canvas {
+    padding: 14px;
+  }
+  .good-qreport-toolbar {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+  .good-qreport-palette {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 600px) {
+  .good-qreport-title,
+  .good-qreport-brand,
+  .good-qreport-toolbar > .good-qreport-divider {
+    display: none;
+  }
+  .good-qreport-toolbar {
+    min-block-size: 43px;
+  }
+  .good-qreport-mode > button {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .good-qreport-icon {
+    inline-size: 29px;
+    block-size: 31px;
+  }
+  .good-qreport-export {
+    padding: 6px;
+    min-block-size: 31px;
+  }
+  .good-qreport-export > span {
+    display: none;
+  }
+  .good-qreport-palette {
+    min-block-size: 40px;
+  }
+  .good-qreport-palette > button {
+    padding: 5px 7px;
+    min-block-size: 30px;
+    font-size: 10px;
+  }
+  .good-qreport-canvas {
+    padding: 12px;
+  }
+  .good-qreport-status {
+    padding-inline: 7px;
+    font-size: 8px;
+  }
+  .good-qreport-status b {
+    padding-inline: 3px;
+  }
+  .good-qreport-status > span {
+    max-inline-size: 47%;
+  }
+  .good-qreport-properties {
+    gap: 13px;
+  }
+  .good-qreport-properties :is(input:not([type="checkbox"]), select) {
+    min-block-size: 40px;
+    font-size: 14px;
+  }
+  .good-qreport-properties label {
+    font-size: 12px;
+  }
+  .good-qreport-property-actions > button {
+    min-block-size: 40px;
+    font-size: 11px;
+  }
+  .good-qreport-property-head {
+    display: none;
+  }
+  .good-qreport-band-tree > button {
+    min-block-size: 44px;
+  }
+  .good-qreport-field-tree > button {
+    min-block-size: 40px;
+  }
+  .good-qreport-band-tree > button > span:nth-child(2),
+  .good-qreport-field-tree > button {
+    font-size: 13px;
+  }
+  .good-qreport-help {
+    font-size: 11px;
+  }
+}
+@media (forced-colors: active) {
+  .good-qreport-selection,
+  .good-qreport-object:focus-visible {
+    outline-color: Highlight !important;
+  }
+  .good-qreport-handle {
+    border-color: Highlight;
+    background: Canvas;
+  }
+  .good-qreport-paper {
+    outline-color: CanvasText;
+  }
+  .good-qreport-band-dot {
+    background: Highlight !important;
+  }
+  .good-qreport-mode > button[aria-pressed="true"] {
+    border: 1px solid Highlight;
+  }
+  .good-qreport-ruler-x line,
+  .good-qreport-ruler-y line {
+    stroke: CanvasText;
+  }
+  .good-qreport-ruler-x text,
+  .good-qreport-ruler-y text {
+    fill: CanvasText;
+  }
+}
+.good-qreport-asset-picker {
+  inline-size: 100%;
+  padding: 8px;
+  border: 1px solid var(--good-color-border);
+  border-radius: 5px;
+  background: var(--good-color-surface);
+  color: var(--good-color-accent);
+  font-size: 11px;
+}
+.good-qreport-band-rail > button > span {
+  display: block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.1;
+  flex: none;
+}
+.good-qreport-band-rail > button > small {
+  flex: none;
+}
+@media (max-width: 600px) {
+  .good-qreport-band-rail > button {
+    font-size: 7px;
+    line-height: 1;
+  }
+  .good-qreport-band-rail > button > small {
+    display: none;
+  }
+}
+
+.good-qreport-canvas[data-panning="true"],
+.good-qreport-canvas[data-panning="true"] * {
+  cursor: grabbing !important;
+  user-select: none;
+}

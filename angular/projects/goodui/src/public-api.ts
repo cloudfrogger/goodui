@@ -113,3 +113,8 @@ export * from './lib/attachments';
 export * from './lib/message-utils';
 export * from './lib/mail-composer';
 export * from './lib/chat';
+
+export * from './lib/qreport-model';
+export * from './lib/qreport-data';
+export * from './lib/qreport-engine';
+export * from './lib/qreport';

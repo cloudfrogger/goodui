@@ -235,6 +235,11 @@
       "selector": "good-message-inline",
       "file": "angular/projects/goodui/src/lib/chat.ts",
       "route": "/components/chat"
+    },
+    {
+      "selector": "good-qreport",
+      "file": "angular/projects/goodui/src/lib/qreport.ts",
+      "route": "/components/qreport"
     }
   ]
 }

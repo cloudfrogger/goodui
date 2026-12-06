@@ -1,5 +1,6 @@
-import { GoodExampleCard, LucideCloud,LucideMessageSquare,LucideStethoscope, LucideMail, LucideNavigation, LucideCalendarDays, LucideUserRoundPlus } from '@cloudfrogger/goodui';
+import { GoodExampleCard, LucideFileText,LucideCloud,LucideMessageSquare,LucideStethoscope, LucideMail, LucideNavigation, LucideCalendarDays, LucideUserRoundPlus } from '@cloudfrogger/goodui';
 export const examples:readonly (GoodExampleCard & {navigationIcon:string})[]=[
+ {navigationIcon:'FileText',title:'Reportdesigner',description:'Drucklayouts auf echtem Papier gestalten: Bänder, Datenfelder, Eigenschaften und Vorschau.',route:'/showcase/qreport',icon:LucideFileText,tag:'REPORTS',tone:'record'},
  {navigationIcon:'Mail',title:'Mailclient',description:'Ordner, Nachrichtenliste und Lesebereich. Drei Bereiche, ein Arbeitsfluss.',route:'/showcase/mail',icon:LucideMail,tag:'KOMMUNIKATION',tone:'mail'},
  {navigationIcon:'Navigation',title:'Navigation',description:'Route planen, Alternativen wählen und die Demokarte erkunden.',route:'/showcase/navigation',icon:LucideNavigation,tag:'UNTERWEGS',tone:'map'},
  {navigationIcon:'CalendarDays',title:'Kalender & Planner',description:'Eine ganze Woche im Blick. Termine erstellen, verschieben und organisieren.',route:'/showcase/planner',icon:LucideCalendarDays,tag:'PLANUNG',tone:'planner'},

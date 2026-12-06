@@ -6698,5 +6698,187 @@ export const STUDIO_TRANSLATIONS=goodTranslations([
     "Felületek",
     "Interfaces",
     "الواجهات"
-  ]
+  ],
+  [
+    "QReport Reportdesigner",
+    "QReport report designer",
+    "QReport riporttervező",
+    "Concepteur de rapports QReport",
+    "مصمم تقارير QReport"
+  ],
+  [
+    "Reportdesigner",
+    "Report designer",
+    "Riporttervező",
+    "Concepteur de rapports",
+    "مصمم التقارير"
+  ],
+  [
+    "Drucklayouts auf echtem Papier gestalten: Bänder, Datenfelder, Eigenschaften und Vorschau.",
+    "Design precise paper layouts with bands, data fields, properties, and preview.",
+    "Pontos lapelrendezések sávokkal, adatmezőkkel, tulajdonságokkal és előnézettel.",
+    "Concevez des mises en page précises avec bandes, champs, propriétés et aperçu.",
+    "صمّم تخطيطات ورقية دقيقة مع النطاقات والحقول والخصائص والمعاينة."
+  ],
+  [
+    "REPORTS",
+    "REPORTS",
+    "RIPORTOK",
+    "RAPPORTS",
+    "التقارير"
+  ],
+  [
+    "Fiktive Demodaten · Kein externer Reportdienst",
+    "Fictional demo data · No external report service",
+    "Fiktív mintaadatok · Nincs külső riportszolgáltatás",
+    "Données fictives · Aucun service de rapports externe",
+    "بيانات تجريبية خيالية · لا توجد خدمة تقارير خارجية"
+  ],
+  [
+    "Beispieldaten",
+    "Sample data",
+    "Mintaadatok",
+    "Données d’exemple",
+    "بيانات تجريبية"
+  ],
+  [
+    "Reportdesigner-Quellcode ansehen",
+    "View report designer source",
+    "Riporttervező forráskódja",
+    "Voir le code du concepteur",
+    "عرض مصدر مصمم التقارير"
+  ],
+  [
+    "Reportdesigner öffnen",
+    "Open report designer",
+    "Riporttervező megnyitása",
+    "Ouvrir le concepteur",
+    "فتح مصمم التقارير"
+  ],
+  [
+    "Report-Schema herunterladen",
+    "Download report schema",
+    "Riportséma letöltése",
+    "Télécharger le schéma du rapport",
+    "تنزيل مخطط التقرير"
+  ],
+  [
+    "Verwendung",
+    "Usage",
+    "Használat",
+    "Utilisation",
+    "الاستخدام"
+  ],
+  [
+    "Daten und Schema",
+    "Data and schema",
+    "Adatok és séma",
+    "Données et schéma",
+    "البيانات والمخطط"
+  ],
+  [
+    "Layout und Bedienung",
+    "Layout and interaction",
+    "Elrendezés és kezelés",
+    "Mise en page et interaction",
+    "التخطيط والتفاعل"
+  ],
+  [
+    "Öffentliche API",
+    "Public API",
+    "Nyilvános API",
+    "API publique",
+    "واجهة API العامة"
+  ],
+  [
+    "Portables Reportformat",
+    "Portable report format",
+    "Hordozható riportformátum",
+    "Format de rapport portable",
+    "تنسيق تقرير قابل للنقل"
+  ],
+  [
+    "Prüfumfang und Grenzen",
+    "Verification and limits",
+    "Ellenőrzés és korlátok",
+    "Vérification et limites",
+    "التحقق والحدود"
+  ],
+  [
+    "Ein bandbasierter WYSIWYG-Reportdesigner mit Millimetergeometrie, Datenfeldern, Eigenschafteneditor und Command-Historie. Der Report bleibt ein portables JSON-Dokument; ein externer Dienst kann ihn unabhängig ausführen.",
+    "A band-based WYSIWYG report designer with millimetre geometry, data fields, property editing, and command history. The report remains a portable JSON document for an independent external renderer.",
+    "Sávos WYSIWYG riporttervező milliméteres geometriával, adatmezőkkel, tulajdonságszerkesztővel és parancselőzményekkel. A riport hordozható JSON-dokumentum, amelyet külső szolgáltatás is feldolgozhat.",
+    "Un concepteur WYSIWYG à bandes avec géométrie millimétrique, champs, éditeur de propriétés et historique des commandes. Le rapport reste un document JSON portable pour un moteur externe indépendant.",
+    "مصمم تقارير WYSIWYG بنطاقات وهندسة بالملليمتر وحقول بيانات ومحرر خصائص وسجل أوامر. يبقى التقرير مستند JSON قابلاً للنقل ويمكن لمحرك خارجي تنفيذه بشكل مستقل."
+  ],
+  [
+    "Eine Datenquelle ist ein JSON-Array von Objekten. Ein explizites dataSchema hat Vorrang vor Beispieldaten. Ohne explizites Schema werden Felder aus den Beispielen abgeleitet. Unterdetails verwenden eine benannte Kindquelle und den Pfad zum verschachtelten Array.",
+    "A data source is a JSON array of objects. An explicit dataSchema takes precedence over samples. Without an explicit schema, fields are inferred from samples. Subdetails use a named child source and the path to its nested array.",
+    "Az adatforrás JSON-objektumok tömbje. Az explicit dataSchema elsőbbséget élvez a mintákkal szemben. Séma nélkül a mezők a mintákból származnak. Az alrészletek névvel ellátott gyermekforrást és a beágyazott tömb útvonalát használják.",
+    "Une source est un tableau JSON d’objets. Un dataSchema explicite est prioritaire sur les exemples. Sans schéma explicite, les champs sont déduits des exemples. Les sous-détails utilisent une source enfant nommée et le chemin du tableau imbriqué.",
+    "مصدر البيانات مصفوفة JSON من الكائنات. للمخطط dataSchema الصريح أولوية على الأمثلة. بدونه تُستنتج الحقول من الأمثلة. تستخدم التفاصيل الفرعية مصدراً فرعياً مسمى ومسار المصفوفة المتداخلة."
+  ],
+  [
+    "Feldbindungen verwenden sourceId und einen Punktpfad. Textvorlagen erlauben [projects.customer.name], [projects.date|date] und [$page.number]. Es werden keine JavaScript-Ausdrücke ausgewertet. Auch Bild-, SVG-, Barcode- und QR-Inhalte können aus Feldern stammen.",
+    "Field bindings use sourceId and a dotted path. Text templates accept [projects.customer.name], [projects.date|date], and [$page.number]. JavaScript expressions are never evaluated. Image, SVG, barcode, and QR values can also come from fields.",
+    "A mezőkötések sourceId-t és pontozott útvonalat használnak. A szövegsablonok támogatják a [projects.customer.name], [projects.date|date] és [$page.number] alakokat. JavaScript-kifejezések nem futnak. A kép-, SVG-, vonalkód- és QR-értékek is származhatnak mezőkből.",
+    "Les liaisons utilisent sourceId et un chemin à points. Les modèles acceptent [projects.customer.name], [projects.date|date] et [$page.number]. Aucune expression JavaScript n’est évaluée. Les valeurs d’image, SVG, code-barres et QR peuvent aussi provenir des champs.",
+    "تستخدم روابط الحقول sourceId ومساراً منقطاً. تقبل القوالب [projects.customer.name] و[projects.date|date] و[$page.number]. لا تُنفّذ تعبيرات JavaScript. ويمكن أيضاً أخذ قيم الصور وSVG والرموز الشريطية وQR من الحقول."
+  ],
+  [
+    "Alle Positionen, Größen, Ränder und Bandhöhen sind Millimeterwerte; Schriftgrößen sind Punkte. Die Lineale skalieren mit dem Zoom. Objekte können aus der Werkzeugleiste gezogen, im Band verschoben und an acht Griffen skaliert werden. Doppelklick bearbeitet Text direkt auf dem Papier.",
+    "Positions, sizes, margins, and band heights use millimetres; font sizes use points. Rulers follow zoom. Drag objects from the toolbar, move them within bands, and resize with eight handles. Double-click to edit text directly on paper.",
+    "A pozíciók, méretek, margók és sávmagasságok milliméterben, a betűméretek pontban értendők. A vonalzók követik a nagyítást. Az objektumok az eszköztárból húzhatók, a sávon belül mozgathatók és nyolc fogantyúval méretezhetők. A szöveg dupla kattintással közvetlenül szerkeszthető.",
+    "Positions, dimensions, marges et hauteurs de bandes sont en millimètres ; les polices sont en points. Les règles suivent le zoom. Glissez les objets depuis la barre, déplacez-les et redimensionnez-les avec huit poignées. Double-cliquez pour modifier le texte sur la feuille.",
+    "المواضع والأبعاد والهوامش وارتفاعات النطاقات بالملليمتر وأحجام الخطوط بالنقاط. تتبع المساطر التكبير. اسحب العناصر من الشريط وحرّكها داخل النطاقات وغيّر حجمها بثمانية مقابض. انقر مرتين لتحرير النص مباشرة على الورقة."
+  ],
+  [
+    "Pfeiltasten verschieben die Auswahl, Umschalt vergrößert den Schritt, Alt und Pfeiltasten ändern die Größe. Strg/⌘+Z, Strg/⌘+Umschalt+Z und Strg+Y steuern Undo/Redo; Strg/⌘+D dupliziert. Escape verwirft eine laufende Geste. Auf Mobilgeräten öffnet das Symbol an der Auswahl die Eigenschaften.",
+    "Arrow keys move the selection; Shift increases the step; Alt and arrows resize. Ctrl/⌘+Z, Ctrl/⌘+Shift+Z, and Ctrl+Y undo/redo; Ctrl/⌘+D duplicates. Escape cancels a gesture. On mobile, the icon beside the selection opens properties.",
+    "A nyilak mozgatják a kijelölést, a Shift növeli a lépést, az Alt és a nyilak méreteznek. A Ctrl/⌘+Z, Ctrl/⌘+Shift+Z és Ctrl+Y visszavon és ismétel; a Ctrl/⌘+D másol. Az Escape megszakítja a műveletet. Mobilon a kijelölés melletti ikon nyitja a tulajdonságokat.",
+    "Les flèches déplacent la sélection ; Maj augmente le pas ; Alt et flèches redimensionnent. Ctrl/⌘+Z, Ctrl/⌘+Maj+Z et Ctrl+Y annulent/rétablissent ; Ctrl/⌘+D duplique. Échap annule le geste. Sur mobile, l’icône à côté de la sélection ouvre les propriétés.",
+    "تحرّك الأسهم التحديد ويزيد Shift الخطوة ويغيّر Alt مع الأسهم الحجم. تستخدم Ctrl/⌘+Z وCtrl/⌘+Shift+Z وCtrl+Y للتراجع والإعادة وCtrl/⌘+D للتكرار. يلغي Escape الإيماءة. على الجوال يفتح الرمز بجوار التحديد الخصائص."
+  ],
+  [
+    "Title erscheint einmal, Page header und Page footer auf jeder Vorschauseite. Gruppen werden in der Reihenfolge der Daten gebildet; wiederholte Gruppenüberschriften begleiten Seitenwechsel. Detail wird je Hauptdatensatz wiederholt, Subdetail je Datensatz im Kind-Array. Die Vorschau verwendet feste Bandhöhen und begrenzte Seiten- und Datensatzanzahlen.",
+    "Title appears once; page headers and footers appear on every preview page. Groups follow input order, with optional repeated headers across page breaks. Detail repeats for each root record, subdetail for each child-array record. Preview uses fixed band heights and bounded page and record counts.",
+    "A cím egyszer, az oldalfejléc és -láb minden előnézeti oldalon jelenik meg. A csoportok az adatok sorrendjét követik, opcionálisan ismétlődő fejléccel. A részlet minden főrekordhoz, az alrészlet minden gyermekrekordhoz ismétlődik. Az előnézet rögzített sávmagasságokat és korlátozott oldal- és rekordszámot használ.",
+    "Le titre apparaît une fois, les en-têtes et pieds sur chaque page. Les groupes suivent l’ordre des données, avec répétition facultative des en-têtes aux sauts de page. Le détail se répète par enregistrement principal, le sous-détail par élément enfant. L’aperçu utilise des hauteurs fixes et limite pages et enregistrements.",
+    "يظهر العنوان مرة واحدة ورأس الصفحة وتذييلها في كل صفحة معاينة. تتبع المجموعات ترتيب البيانات مع إمكانية تكرار رؤوسها عند فواصل الصفحات. تتكرر التفاصيل لكل سجل رئيسي والتفاصيل الفرعية لكل عنصر في المصفوفة الفرعية. تستخدم المعاينة ارتفاعات ثابتة وحدوداً للصفحات والسجلات."
+  ],
+  [
+    "Das versionierte Report-Schema verwendet JSON Schema 2020-12 und wird mit dem npm-Paket exportiert. Es beschreibt ausschließlich Vorlage und Datenverträge. Beispieldatensätze, Auswahl, Zoom und Historie werden nicht exportiert. Bandverkettung, Referenzen und Geometrie werden zusätzlich semantisch geprüft.",
+    "The versioned report schema uses JSON Schema 2020-12 and is exported with the npm package. It describes the template and data contracts only. Samples, selection, zoom, and history are excluded. Band links, references, and geometry receive additional semantic validation.",
+    "A verziózott riportséma JSON Schema 2020-12 formátumú és az npm-csomag része. Csak a sablont és az adatszerződéseket írja le. A minták, kijelölés, nagyítás és előzmények nem kerülnek exportálásra. A sávkapcsolatok, hivatkozások és geometria külön szemantikai ellenőrzést kapnak.",
+    "Le schéma versionné utilise JSON Schema 2020-12 et est exporté avec le paquet npm. Il décrit seulement le modèle et les contrats de données. Exemples, sélection, zoom et historique sont exclus. Les liens, références et géométries sont aussi validés sémantiquement.",
+    "يستخدم مخطط التقرير ذي الإصدار JSON Schema 2020-12 ويُصدّر مع حزمة npm. ويصف القالب وعقود البيانات فقط. تُستبعد الأمثلة والتحديد والتكبير والسجل. وتُفحص روابط النطاقات والمراجع والهندسة دلالياً أيضاً."
+  ],
+  [
+    "Der Designer enthält eine Client-Vorschau, keinen PDF-Druckdienst. CSS-Millimeter sind keine Bildschirmkalibrierung. Ein externer Renderer muss Maße, Schriften, Bandregeln und URL-Richtlinien selbst einhalten. Code 39 unterstützt Großbuchstaben, Ziffern und seine Standard-Sonderzeichen; QR-Codes werden lokal codiert.",
+    "The designer provides client preview; PDF printing belongs to an external renderer. CSS millimetres do not calibrate physical screens. The external renderer must implement dimensions, fonts, band rules, and URL policies. Code 39 supports uppercase letters, digits, and its standard symbols; QR codes are encoded locally.",
+    "A tervező kliensoldali előnézetet biztosít; a PDF-nyomtatás külső megjelenítő feladata. A CSS-milliméter nem képernyőkalibráció. A külső megjelenítőnek kell kezelnie a méreteket, betűket, sávs szabályokat és URL-házirendet. A Code 39 nagybetűket, számokat és szabványos jeleket támogat; a QR-kódok helyben készülnek.",
+    "Le concepteur fournit un aperçu client ; l’impression PDF appartient au moteur externe. Les millimètres CSS ne calibrent pas les écrans. Le moteur externe doit respecter dimensions, polices, règles des bandes et politique d’URL. Code 39 prend en charge majuscules, chiffres et symboles standards ; les QR sont encodés localement.",
+    "يوفر المصمم معاينة على العميل؛ والطباعة بصيغة PDF مسؤولية محرك خارجي. لا تعاير ملليمترات CSS الشاشة الفعلية. يجب أن يطبق المحرك الخارجي الأبعاد والخطوط وقواعد النطاقات وسياسات الروابط. يدعم Code 39 الأحرف الكبيرة والأرقام ورموزه القياسية وتُرمّز QR محلياً."
+  ],
+  [
+    "Datenschemas werden ohne eval interpretiert: lokale Referenzen, Objekte, Arrays, Pflichtfelder, Typen, Alternativen, Aufzählungen und Größen-/Zahlengrenzen. Nicht unterstützte Prüf-Keywords werden abgelehnt; format dient als Feldmetadatum. SVG ist auf eine inaktive Teilmenge ohne Skripte oder externe Referenzen beschränkt. Eingaben bleiben bis zum expliziten Export im Speicher.",
+    "Data schemas are interpreted without eval: local references, objects, arrays, required fields, types, alternatives, enums, and size/number bounds. Unsupported assertion keywords are rejected; format is field metadata. SVG is limited to an inert subset without scripts or external references. Input stays in memory until explicit export.",
+    "Az adatsémák eval nélkül értelmeződnek: helyi hivatkozások, objektumok, tömbök, kötelező mezők, típusok, alternatívák, felsorolások és méret-/számhatárok. A nem támogatott ellenőrző kulcsszavak elutasításra kerülnek; a format metaadat. Az SVG csak inaktív, szkript és külső hivatkozás nélküli részhalmaz. Az adatok az exportálásig memóriában maradnak.",
+    "Les schémas sont interprétés sans eval : références locales, objets, tableaux, champs requis, types, alternatives, énumérations et limites. Les mots-clés d’assertion non pris en charge sont rejetés ; format est une métadonnée. SVG est limité à un sous-ensemble inerte sans scripts ni références externes. Les entrées restent en mémoire jusqu’à l’export explicite.",
+    "تُفسّر مخططات البيانات دون eval: مراجع محلية وكائنات ومصفوفات وحقول مطلوبة وأنواع وبدائل وتعدادات وحدود أحجام وأرقام. تُرفض كلمات التحقق غير المدعومة ويُستخدم format كبيانات وصفية. يُقيّد SVG بمجموعة خاملة دون شيفرات أو مراجع خارجية. تبقى المدخلات في الذاكرة حتى التصدير الصريح."
+  ],
+[
+  "Die Seiteneinstellungen bieten Standardformate, DPI, RGB/CMYK/HSL/OKLab/OKLCH, mm/cm/inch und den Locale-Selektor mit Flaggen. Maße bleiben im JSON in Millimetern; DPI und Farbraum sind Vorgaben für den externen Renderer. Die Bildschirmvorschau bleibt RGB.",
+  "Page settings offer standard paper sizes, DPI, RGB/CMYK/HSL/OKLab/OKLCH, mm/cm/inch and the locale selector with flags. JSON dimensions remain millimetres; DPI and color space are instructions for the external renderer. The screen preview remains RGB.",
+  "Az oldalbeállítások szabványos papírméreteket, DPI-t, RGB/CMYK/HSL/OKLab/OKLCH színteret, mm/cm/inch egységeket és zászlós területválasztót kínálnak. A JSON méretei milliméterben maradnak; a DPI és a színtér a külső renderelőnek szólnak. A képernyős előnézet RGB marad.",
+  "Les réglages proposent des formats standard, DPI, RGB/CMYK/HSL/OKLab/OKLCH, mm/cm/inch et le sélecteur régional avec drapeaux. Les dimensions JSON restent en millimètres ; DPI et espace colorimétrique sont destinés au moteur externe. L’aperçu reste en RGB.",
+  "تتيح إعدادات الصفحة مقاسات قياسية ودقة DPI وفضاءات RGB/CMYK/HSL/OKLab/OKLCH ووحدات mm/cm/inch ومحدد الإعدادات المحلية بالأعلام. تبقى أبعاد JSON بالمليمتر؛ الدقة وفضاء الألوان تعليمات لمحرك الإخراج الخارجي. تبقى المعاينة على الشاشة RGB."
+],
+[
+  "In der Zeichenfläche zoomt das Mausrad am Zeiger. Die mittlere Maustaste oder zwei Finger verschieben die Ansicht; Pinch-Gesten zoomen. Zoom und Ansichtsposition ändern weder Reportmaße noch Undo-Historie.",
+  "Inside the canvas, the wheel zooms at the pointer. The middle mouse button or two fingers pan; pinch gestures zoom. Zoom and view position change neither report dimensions nor undo history.",
+  "A rajzfelületen a görgő a mutatónál nagyít. A középső egérgomb vagy két ujj mozgatja a nézetet; a csippentés nagyít. A nézet nem módosítja a riportméreteket vagy a visszavonási előzményeket.",
+  "Dans la zone de dessin, la molette zoome au pointeur. Le bouton central ou deux doigts déplacent la vue ; le pincement zoome. La vue ne modifie ni les dimensions du rapport ni l’historique.",
+  "داخل مساحة الرسم تُكبّر العجلة حول المؤشر. يُحرّك زر الفأرة الأوسط أو إصبعان العرض، وتُكبّر إيماءة القرص. لا يغيّر العرض أبعاد التقرير أو سجل التراجع."
+]
 ]);

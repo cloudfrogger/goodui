@@ -1,6 +1,6 @@
 # GoodUI Angular Library und Homepage
 
-GoodUI ist eine wiederverwendbare Angular-21.2-Library. Die aktuelle Studio-Oberfläche mit allen Beispielen liegt separat unter `homepage/` und verwendet das gebaute Paket `@cloudfrogger/goodui`. Alle 184 Selektoren, 75 Komponentenfamilien und acht Anwendungsbeispiele bleiben erhalten.
+GoodUI ist eine wiederverwendbare Angular-21.2-Library. Die aktuelle Studio-Oberfläche mit allen Beispielen liegt separat unter `homepage/` und verwendet das gebaute Paket `@cloudfrogger/goodui`. Alle 185 Selektoren, 76 Komponentenfamilien und neun Anwendungsbeispiele bleiben erhalten.
 
 ## Lokal starten
 
@@ -11,7 +11,7 @@ npm run setup
 npm start
 ```
 
-Die Homepage läuft unter http://localhost:4200. Die Bibliothek wird vor dem Start gebaut. Bei Änderungen an der Bibliothek `npm run build:lib` erneut ausführen; bei einer neuen öffentlichen API gegebenenfalls den Homepage-Devserver neu starten. Änderungen an Homepage-Dateien lädt Angular automatisch nach.
+Die Homepage läuft unter http://localhost:4200. Die Bibliothek wird vor dem Start gebaut. Bei Änderungen an der Bibliothek den Homepage-Devserver stoppen, `npm run build:lib` und `npm --prefix homepage ci --install-links` ausführen und den Server neu starten. Die lokale Paketabhängigkeit wird als Kopie installiert. Änderungen an Homepage-Dateien lädt Angular automatisch nach.
 
 ```sh
 npm run build:lib       # Angular-Paket: angular/dist/goodui/
@@ -29,7 +29,7 @@ Nach `setup` funktioniert auch `npm --prefix homepage start`. Die Homepage ist e
 Das mit `npm run pack:lib` erzeugte Archiv installieren und das fertige CSS einmal global einbinden:
 
 ```sh
-npm install /pfad/zur/cloudfrogger-goodui-0.0.103.tgz
+npm install /pfad/zur/cloudfrogger-goodui-0.0.104.tgz
 ```
 
 ```css
@@ -38,7 +38,7 @@ npm install /pfad/zur/cloudfrogger-goodui-0.0.103.tgz
 
 Standalone-Komponenten und `provideGoodUI()` werden aus `@cloudfrogger/goodui` importiert. Das Paket enthält Angular Partial Compilation, Typdefinitionen, alle Komponentenstyles, die aktuelle kompakte Darstellung und Themes sowie den passenden PDF-Worker. Consumer benötigen weder Tailwind noch Homepage-Dateien. Die reine Token-Datei ist separat unter `@cloudfrogger/goodui/tokens.css` exportiert. Einstieg und Beispiel: [Library-README](angular/projects/goodui/README.md).
 
-Version `0.0.103` enthält die aktuelle Library mit separat gebauter Homepage. SSR/Hydration und eine vollständige Accessibility-Konformität sind nicht nachgewiesen.
+Version `0.0.104` ergänzt den QReport-Designer in der Library und der separat gebauten Homepage. SSR/Hydration und eine vollständige Accessibility-Konformität sind nicht nachgewiesen.
 
 ## Aufbau
 
@@ -51,7 +51,7 @@ Version `0.0.103` enthält die aktuelle Library mit separat gebauter Homepage. S
 - `homepage/src/reference/`: bisherige interaktive Referenzseiten.
 - `homepage/src/*theme.css`: verbleibende Studio-/Seitenanpassungen; gemeinsame Komponentenregeln liegen in der Library.
 - `homepage/public/goodui-catalog.json`: öffentlicher Selektorkatalog.
-- `upstream/catalog-index.json`: unveränderte Referenz der 137 Basis-Selektoren; `workspace-extension.json` ergänzt die aktuellen 47 Erweiterungen.
+- `upstream/catalog-index.json`: unveränderte Referenz der 137 Basis-Selektoren; `workspace-extension.json` ergänzt die aktuellen 48 Erweiterungen.
 - `scripts/`: Buildvorbereitung, Komponenten-, Katalog-, Architektur- und Paketprüfungen.
 - `old-ingore-this/`: frühere Projektstruktur als historische Referenz; wird nicht gebaut oder paketiert.
 
@@ -80,11 +80,15 @@ Auf Desktop erscheinen Projekte als sortierbare Tabelle. Auf Mobilgeräten werde
 
 Die neue Oberfläche ist deutsch; die übernommenen technischen Referenzbeispiele bleiben englisch. Die aktuelle GoodUI-Implementierung bildet jetzt die Library; die ursprüngliche Penpot-Bibliothek bleibt unverändert.
 
+## QReport Reportdesigner
+
+Der neue `good-qreport` liegt im aktuellen Entwicklungsstand: Millimeterpapier mit Linealen, verkettete Bänder, Datenbindungen, Text/Bild/Form/Code-39/QR/SVG, Eigenschafteneditor und Command-Historie mit Undo/Redo. Die Seiteneinstellungen bieten DPI, Farbraum, Standard-Papier-/Umschlagformate, mm/cm/inch und den regionalen Locale-Selektor. Beispiel: `/showcase/qreport`; Live-Dokumentation und Schema-Download: `/components/qreport`. API, Modell und Ausführungsregeln stehen in [QREPORT.md](QREPORT.md). Der Reportdesigner ist ab Version `0.0.104` enthalten.
+
 ## Anwendungsbeispiele und Vollflächen-Layouts
 
-Unter **Beispiele** stehen ein Mailclient, eine Navi-Demo, ein Kalender/Planner, eine dreistufige Registrierung, eine Patientenanlage, eine Patientenakte, ein Konfigurationsformular und ein Chat zur Verfügung. Die konsumierenden Templates verwenden ausschließlich registrierte GoodUI-Komponenten und Angular-Kontrollfluss. Natives Präsentations-Markup sowie eigene CSS-/Tailwind-Klassen sind ausgeschlossen und werden vor jedem Start und Build geprüft. Wiederverwendbare Layout- und Inhaltsbausteine übernehmen die Darstellung. Mail und Planner speichern Demodaten lokal; Navigation und Registrierung verwenden keine externen Dienste.
+Unter **Beispiele** stehen ein Mailclient, eine Navi-Demo, ein Kalender/Planner, eine dreistufige Registrierung, eine Patientenanlage, eine Patientenakte, ein Konfigurationsformular, ein Chat und der Reportdesigner zur Verfügung. Die konsumierenden Templates verwenden ausschließlich registrierte GoodUI-Komponenten und Angular-Kontrollfluss. Natives Präsentations-Markup sowie eigene CSS-/Tailwind-Klassen sind ausgeschlossen und werden vor jedem Start und Build geprüft. Wiederverwendbare Layout- und Inhaltsbausteine übernehmen die Darstellung. Mail und Planner speichern Demodaten lokal; Navigation und Registrierung verwenden keine externen Dienste.
 
-`WORKSPACE-COMPONENTS.md` dokumentiert die neuen Bausteine und den Layoutvertrag. Die npm-Veröffentlichung und die ursprüngliche Penpot-Bibliothek wurden nicht verändert. Über das Code-Symbol in jedem Beispiel lässt sich der tatsächliche Template- und TypeScript-Code öffnen. Diese Codeansicht wird vor Start/Build automatisch aus den Quelldateien erzeugt.
+`WORKSPACE-COMPONENTS.md` dokumentiert die neuen Bausteine und den Layoutvertrag. Der npm-Veröffentlichungsablauf und die ursprüngliche Penpot-Bibliothek bleiben unverändert. Über das Code-Symbol in jedem Beispiel lässt sich der tatsächliche Template- und TypeScript-Code öffnen. Diese Codeansicht wird vor Start/Build automatisch aus den Quelldateien erzeugt.
 
 ## Herkunft und Lizenz
 

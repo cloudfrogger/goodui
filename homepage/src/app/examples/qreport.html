@@ -1,0 +1,25 @@
+<good-workspace [label]="'QReport Reportdesigner'|goodT">
+  <good-qreport
+    [(report)]="report"
+    [sampleData]="useSamples()?samples:[]"
+    [dataSchema]="schema"
+  />
+  <good-workspace-footer
+    [text]="'Fiktive Demodaten · Kein externer Reportdienst'|goodT"
+    ><good-switch
+      [label]="'Beispieldaten'|goodT"
+      [showLabel]="true"
+      [(checked)]="useSamples" /><good-button
+      variant="ghost"
+      [icon]="code"
+      [iconOnly]="true"
+      [ariaLabel]="'Reportdesigner-Quellcode ansehen'|goodT"
+      (click)="source.open.set(true)"
+  /></good-workspace-footer>
+</good-workspace>
+<good-example-source
+  #source
+  [title]="'QReport Reportdesigner'|goodT"
+  [templateCode]="sources.template"
+  [logicCode]="sources.logic"
+/>

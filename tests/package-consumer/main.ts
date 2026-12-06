@@ -6,7 +6,7 @@ import {
   GoodWorkspaceHeaderComponent, GoodScrollAreaComponent, GoodStackComponent,
   GoodButtonComponent, GoodInputPasswordComponent, GoodBasicTableComponent,
   GoodBasicTableColumn, GoodChatMessageComponent, GoodChatComposerComponent,
-  GoodPdfPreviewComponent,
+  GoodPdfPreviewComponent, GoodQReportComponent, GoodQReportDocument, GoodQJsonSchema, goodQNewReport,
 } from '@cloudfrogger/goodui';
 
 @Component({
@@ -15,11 +15,13 @@ import {
   imports: [GoodThemeComponent, GoodWorkspaceComponent, GoodWorkspaceHeaderComponent,
     GoodScrollAreaComponent, GoodStackComponent, GoodButtonComponent,
     GoodInputPasswordComponent, GoodBasicTableComponent, GoodChatMessageComponent,
-    GoodChatComposerComponent, GoodPdfPreviewComponent],
+    GoodChatComposerComponent, GoodPdfPreviewComponent, GoodQReportComponent],
   template: `
     <good-theme theme="carbon">
       <good-workspace label="Independent package consumer">
         <good-workspace-header title="Independent package consumer" />
+        <good-button (click)="showReport.set(!showReport())">Report designer</good-button>
+        @if(showReport()){<good-qreport [(report)]="qReport" [dataSchema]="qSchema" [sampleData]="qRows"/>}@else{
         <good-scroll-area label="Package controls">
           <good-stack>
             <good-button (click)="clicked.set(true)">{{ clicked() ? 'Package works' : 'Test package' }}</good-button>
@@ -30,10 +32,15 @@ import {
             <good-pdf-preview [source]="pdf" title="Package PDF" />
           </good-stack>
         </good-scroll-area>
+        }
       </good-workspace>
     </good-theme>`,
 })
 class Consumer {
+  readonly showReport=signal(false);
+  readonly qReport=signal<GoodQReportDocument>(goodQNewReport());
+  readonly qSchema:GoodQJsonSchema={type:"array",items:{type:"object",properties:{fixed:{type:"string",title:"Fixed schema field"}}}};
+  readonly qRows=[{fixed:"Report row",sampleOnly:"Not a schema field"}];
   readonly pdf = packagePdf();
   readonly clicked = signal(false);
   readonly rows = [{ name: 'Current components', amount: 12.5 }];

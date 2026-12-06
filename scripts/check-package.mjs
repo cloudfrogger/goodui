@@ -11,12 +11,14 @@ const run = (args, cwd = temporary) => execFileSync('npm', args, { cwd, stdio: '
 try {
   const packed = JSON.parse(execFileSync('npm', ['pack', source, '--json', '--pack-destination', temporary], { encoding: 'utf8' }))[0];
   const packageFiles = packed.files.map(f => f.path);
+  assert(packageFiles.includes('schemas/qreport-v1.schema.json'));
   assert(packageFiles.includes('styles.css') && packageFiles.includes('tokens.css') && packageFiles.includes('LICENSE-GoodUI'));
   assert(packageFiles.some(f => f.endsWith('.d.ts')));
   assert(!packageFiles.some(f => /(?:^|\/)(?:homepage|src|tests|node_modules)\//.test(f)), 'Distribution contains app or test source.');
   const manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
   assert.equal(manifest.exports['./styles.css'], './styles.css');
   assert.equal(manifest.exports['./tokens.css'], './tokens.css');
+  assert.equal(manifest.exports['./schemas/qreport-v1.schema.json'], './schemas/qreport-v1.schema.json');
   const root = JSON.parse(readFileSync('package.json', 'utf8'));
   const installedVersion = name => JSON.parse(readFileSync(`node_modules/${name}/package.json`, 'utf8')).version;
   const dependencies = Object.fromEntries(['@angular/common', '@angular/compiler', '@angular/core', '@angular/forms', '@angular/platform-browser', '@angular/router', 'rxjs', 'tslib'].map(name => [name, installedVersion(name)]));

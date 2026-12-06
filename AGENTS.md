@@ -23,7 +23,7 @@ Use the user's current request to determine scope. Read this file, `README.md`, 
 | `homepage/src/app/i18n/`, `angular/projects/goodui/src/lib/locale-messages.ts` | Application translations and reusable control translations |
 | `scripts/` | Catalog, template-policy, accessibility and behavior checks |
 
-Current inventory: **184 selectors, 75 families, eight main examples**. The compose route is part of the mail example. Update these numbers from the registry when adding/removing selectors; do not hardcode old counts into tests.
+Current inventory: **185 selectors, 76 families, nine main examples**. The compose route is part of the mail example. Update these numbers from the registry when adding/removing selectors; do not hardcode old counts into tests.
 
 ## Mandatory composition contract
 
@@ -61,6 +61,13 @@ The original reference pages and Studio shell predate this strict consumer contr
 - Message rendering uses the safe data AST in `message-utils.ts`. Never use `bypassSecurityTrustHtml` or inject received HTML. Keep unsafe URL protocols blocked. The Markdown subset is deliberate; document additions rather than implying full CommonMark support.
 - Scope `GoodAttachmentUrls` to the owning view. `good-attachment-picker` validates and emits File objects; the application creates attachment models. `good-attachment-list` never revokes caller-owned URLs. Apply matching server limits and authorization when a real backend is introduced.
 - Retain `GoodMailMessage.body` and attachment `name`/`size` compatibility. New typed metadata is additive.
+
+## QReport
+
+- `good-qreport` owns its canvas, rulers, band layout, property UI and accessible pointer/keyboard interactions. Examples only provide immutable report models and JSON sample data.
+- Geometry is millimetres and font sizes are points. Keep the report JSON-only and schema-bound; samples and editor state must never enter serialization.
+- All report mutations use `GoodQReportCommand` / `GoodQReportHistory`; a gesture commits once, cancellation discards its draft, transactions are atomic.
+- Keep data schemas interpreted without `eval`, unsafe media/SVG blocked, and the downloadable schema identical to the package export. Update QREPORT.md and run `npm run check:qreport` plus package/browser checks.
 
 ## Existing behavior to preserve
 

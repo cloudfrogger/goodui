@@ -1,0 +1,877 @@
+<section
+  class="good-qreport-editor"
+  [attr.data-mode]="mode()"
+  [attr.aria-label]="'Report designer'|goodT"
+  (pointermove)="pointerMove($event)"
+  (pointerup)="pointerEnd($event)"
+  (pointercancel)="cancelGesture()"
+  (lostpointercapture)="cancelGesture()"
+>
+  <header class="good-qreport-toolbar">
+    <button
+      type="button"
+      class="good-qreport-navigation-toggle good-qreport-icon"
+      [attr.aria-label]="'Bands and fields'|goodT"
+      (click)="navigationOpen.set(true)"
+    >
+      <svg [lucideIcon]="icons.navigation" [size]="17" />
+    </button>
+    <span class="good-qreport-brand"
+      >Q<span>Report</span><small>{{'DESIGN STUDIO'|goodT}}</small></span
+    >
+    <input
+      class="good-qreport-title"
+      [attr.aria-label]="'Report title'|goodT"
+      [value]="report().title"
+      [disabled]="readonly()"
+      (change)="dispatch({type:'update-report',patch:{title:text($event)}})"
+    />
+    <div class="good-qreport-mode" [attr.aria-label]="'Report view'|goodT">
+      <button
+        type="button"
+        [attr.aria-pressed]="mode()==='design'"
+        (click)="setMode('design')"
+      >
+        {{'Design'|goodT}}</button
+      ><button
+        type="button"
+        [attr.aria-pressed]="mode()==='preview'"
+        (click)="setMode('preview')"
+      >
+        {{'Preview'|goodT}}
+      </button>
+    </div>
+    <span class="good-qreport-divider"></span>
+    <button
+      type="button"
+      class="good-qreport-icon"
+      [disabled]="!canUndo()||readonly()"
+      [attr.aria-label]="'Undo'|goodT"
+      [title]="'Undo'|goodT"
+      (click)="undo()"
+    >
+      <svg [lucideIcon]="icons.undo" [size]="17" />
+    </button>
+    <button
+      type="button"
+      class="good-qreport-icon"
+      [disabled]="!canRedo()||readonly()"
+      [attr.aria-label]="'Redo'|goodT"
+      [title]="'Redo'|goodT"
+      (click)="redo()"
+    >
+      <svg [lucideIcon]="icons.redo" [size]="17" />
+    </button>
+    <span class="good-qreport-toolbar-space"></span>
+    <button
+      type="button"
+      class="good-qreport-icon"
+      [attr.aria-label]="'Import report'|goodT"
+      [disabled]="readonly()"
+      (click)="fileInput.click()"
+    >
+      <svg [lucideIcon]="icons.upload" [size]="17" />
+    </button>
+    <button type="button" class="good-qreport-export" (click)="exportReport()">
+      <svg [lucideIcon]="icons.download" [size]="16" /><span
+        >{{'Export JSON'|goodT}}</span
+      >
+    </button>
+    <input
+      #fileInput
+      type="file"
+      accept=".json,application/json"
+      hidden
+      (change)="importReport($event)"
+    />
+  </header>
+  <nav
+    class="good-qreport-palette"
+    [attr.aria-label]="'Insert report object'|goodT"
+  >
+    @for(tool of tools;track tool.kind){<button
+      type="button"
+      draggable="true"
+      [disabled]="readonly()||mode()!=='design'"
+      (dragstart)="dragTool($event,tool.kind)"
+      (click)="add(tool.kind)"
+      [title]="(label(tool.kind)|goodT)+' · '+('Click or drag onto a band'|goodT)"
+    >
+      <svg [lucideIcon]="tool.icon" [size]="16" /><span
+        >{{label(tool.kind)|goodT}}</span
+      ></button
+    >} <span class="good-qreport-divider"></span
+    ><button
+      type="button"
+      (click)="showGrid.set(!showGrid())"
+      [attr.aria-pressed]="showGrid()"
+      [disabled]="mode()!=='design'"
+    >
+      ▦ <span>{{'Grid'|goodT}}</span>
+    </button>
+    <button type="button" (click)="exportSchema()" class="good-qreport-schema">
+      {{'JSON Schema'|goodT}} ↗
+    </button>
+  </nav>
+  @if(error()){
+  <div class="good-qreport-error" role="alert">
+    <span>{{error()|goodT}}</span
+    ><button
+      type="button"
+      [attr.aria-label]="'Close'|goodT"
+      (click)="error.set('')"
+    >
+      ×
+    </button>
+  </div>
+  } @if(issues().length){
+  <div class="good-qreport-error" role="alert">
+    {{issues()[0].message|goodT}} · {{issues()[0].path}}
+  </div>
+  }
+  <div class="good-qreport-layout" [attr.data-docked]="wide()">
+    <aside class="good-qreport-navigation">
+      <ng-container [ngTemplateOutlet]="navigation" />
+    </aside>
+    <main
+      #canvas
+      class="good-qreport-canvas"
+      tabindex="0"
+      [attr.aria-label]="'Report paper. Arrow keys move, Alt and arrows resize.'|goodT"
+      [attr.aria-description]="'Scroll to zoom. Middle mouse or two fingers pan; pinch to zoom.'|goodT"
+      (scroll)="updateFloating()"
+    >
+      @if(mode()==='design'){
+      <div
+        class="good-qreport-design-stage"
+        [style.width.px]="pageWidth()+94"
+        [style.height.px]="pageHeight()+46"
+      >
+        <div class="good-qreport-ruler-corner">{{unit()}}</div>
+        <svg
+          class="good-qreport-ruler-x"
+          [attr.width]="pageWidth()"
+          height="24"
+          [attr.viewBox]="'0 0 '+report().page.width+' 8'"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          @for(n of rulerX();track n.position){
+          <line
+            [attr.x1]="n.position"
+            [attr.x2]="n.position"
+            [attr.y1]="n.major?3:n.medium?5:6.5"
+            y2="8"
+          />
+          @if(n.major){
+          <text [attr.x]="n.position+.7" y="2.8">{{n.label}}</text>
+          }}
+        </svg>
+        <svg
+          class="good-qreport-ruler-y"
+          width="24"
+          [attr.height]="pageHeight()"
+          [attr.viewBox]="'0 0 8 '+report().page.height"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          @for(n of rulerY();track n.position){
+          <line
+            [attr.y1]="n.position"
+            [attr.y2]="n.position"
+            [attr.x1]="n.major?3:n.medium?5:6.5"
+            x2="8"
+          />
+          @if(n.major){
+          <text x=".4" [attr.y]="n.position+3">{{n.label}}</text>
+          }}
+        </svg>
+        <div class="good-qreport-band-rail" [style.height.px]="pageHeight()">
+          @for(p of bandPositions();track p.band.id){<button
+            type="button"
+            [style.top.px]="p.y*mm*zoom()"
+            [style.height.px]="p.height*mm*zoom()"
+            [attr.data-active]="selectedBandId()===p.band.id"
+            [attr.data-kind]="p.band.kind"
+            (click)="selectBand(p.band.id)"
+          >
+            <span>{{label(p.band.kind)|goodT}}</span
+            ><small>{{measure(p.height)}} {{unit()}}</small></button
+          >}
+        </div>
+        <div
+          #paper
+          class="good-qreport-paper good-qreport-design-paper"
+          [style.width.mm]="report().page.width"
+          [style.height.mm]="report().page.height"
+          [style.transform]="'scale('+zoom()+')'"
+          (dragover)="dragOver($event)"
+          (drop)="drop($event)"
+        >
+          <div
+            class="good-qreport-margins"
+            [style.left.mm]="report().page.marginLeft"
+            [style.top.mm]="report().page.marginTop"
+            [style.right.mm]="report().page.marginRight"
+            [style.bottom.mm]="report().page.marginBottom"
+          ></div>
+          @for(p of bandPositions();track p.band.id){
+          <section
+            class="good-qreport-band"
+            [attr.data-band]="p.band.id"
+            [attr.data-active]="selectedBandId()===p.band.id"
+            [attr.data-grid]="showGrid()"
+            [style.--qreport-grid]="report().grid+'mm'"
+            [style.left.mm]="report().page.marginLeft"
+            [style.top.mm]="p.y"
+            [style.width.mm]="printableWidth()"
+            [style.height.mm]="p.height"
+            (click)="$event.stopPropagation();selectBand(p.band.id)"
+          >
+            @for(o of p.band.objects;track o.id){<button
+              type="button"
+              class="good-qreport-object"
+              [attr.data-q-object]="o.id"
+              [attr.data-selected]="selectedId()===o.id"
+              [attr.aria-label]="o.name+' · '+(label(o.kind)|goodT)"
+              [attr.aria-pressed]="selectedId()===o.id"
+              [style.left.mm]="visual(o).x"
+              [style.top.mm]="visual(o).y"
+              [style.width.mm]="visual(o).width"
+              [style.height.mm]="visual(o).height"
+              [attr.data-locked]="o.locked"
+              (pointerdown)="startPointer($event,o,p.band)"
+              (focus)="selectObject(o,p.band)"
+              (click)="$event.stopPropagation();selectObject(o,p.band)"
+              (dblclick)="editObject(o)"
+            >
+              <span
+                goodQReportItem
+                [object]="visual(o)"
+                [locale]="report().locale"
+                [allowRemote]="allowRemoteAssets()"
+              ></span></button
+            >}
+            <button
+              type="button"
+              class="good-qreport-band-resize"
+              [disabled]="readonly()"
+              [attr.aria-label]="('Band height'|goodT)+' · '+p.band.name"
+              (pointerdown)="startBand($event,p.band)"
+              (keydown.arrowdown)="$event.preventDefault();selectBand(p.band.id);bandProperty({height:p.band.height+report().grid})"
+              (keydown.arrowup)="$event.preventDefault();selectBand(p.band.id);bandProperty({height:p.band.height-report().grid})"
+            ></button>
+          </section>
+          } @if(selectionBox();as box){
+          <div
+            class="good-qreport-selection"
+            [style.left.mm]="box.x"
+            [style.top.mm]="box.y"
+            [style.width.mm]="box.width"
+            [style.height.mm]="box.height"
+            [attr.data-locked]="selected()!.locked"
+          >
+            <span class="good-qreport-measure"
+              >{{measure(box.width)}} × {{measure(box.height)}} {{unit()}}</span
+            >
+            @if(!readonly()&&!selected()!.locked){@for(handle of handles;track
+            handle){<button
+              type="button"
+              [class]="'good-qreport-handle good-qreport-handle-'+handle"
+              [attr.aria-label]="('Resize object'|goodT)+' '+handle"
+              (pointerdown)="startPointer($event,selected()!,owner()!,handle)"
+            ></button
+            >}}
+          </div>
+          @if(editingId()) {<textarea
+            #textEditor
+            class="good-qreport-inline-text"
+            [style.left.mm]="box.x"
+            [style.top.mm]="box.y"
+            [style.width.mm]="box.width"
+            [style.height.mm]="box.height"
+            [style.font-size.pt]="selected()!.fontSize"
+            [value]="editText()"
+            [attr.aria-label]="'Edit text. Ctrl+Enter applies.'|goodT"
+            (input)="editText.set(text($event))"
+            (blur)="finishText()"
+            (keydown)="textKey($event)"
+          ></textarea
+          >} }
+        </div>
+        <span class="good-qreport-paper-caption"
+          >{{measure(report().page.width)}} × {{measure(report().page.height)}}
+          {{unit()}}</span
+        >
+      </div>
+      }@else{ @if(preview().issues.length){
+      <div class="good-qreport-preview-notice" role="alert">
+        {{preview().issues[0].message|goodT}} · {{preview().issues[0].path}}
+      </div>
+      } @if(!preview().rows){
+      <div class="good-qreport-preview-notice">
+        {{'Provide sample records to preview data.'|goodT}}
+      </div>
+      } @if(preview().truncated){
+      <div class="good-qreport-preview-notice" role="status">
+        {{'Preview limit reached. Export includes the complete
+        template.'|goodT}}
+      </div>
+      } @for(page of preview().pages;track page.number){
+      <div
+        class="good-qreport-preview-stage"
+        [style.width.px]="pageWidth()"
+        [style.height.px]="pageHeight()+24"
+      >
+        <div
+          class="good-qreport-paper"
+          [style.width.mm]="report().page.width"
+          [style.height.mm]="report().page.height"
+          [style.transform]="'scale('+zoom()+')'"
+          [attr.aria-label]="('Page'|goodT)+' '+page.number"
+        >
+          @for(p of page.bands;track p.key){@for(o of p.band.objects;track
+          o.id){<span
+            class="good-qreport-preview-object"
+            [style.left.mm]="report().page.marginLeft+o.x"
+            [style.top.mm]="p.y+o.y"
+            [style.width.mm]="o.width"
+            [style.height.mm]="o.height"
+            ><span
+              goodQReportItem
+              [object]="o"
+              [context]="p.context"
+              [design]="false"
+              [locale]="report().locale"
+              [allowRemote]="allowRemoteAssets()"
+            ></span></span
+          >}}
+        </div>
+        <span class="good-qreport-preview-number"
+          >{{'Page'|goodT}} {{page.number}} / {{preview().pages.length}}</span
+        >
+      </div>
+      } }
+    </main>
+    @if(wide()){
+    <aside class="good-qreport-inspector">
+      <ng-container [ngTemplateOutlet]="properties" />
+    </aside>
+    }
+  </div>
+  <footer class="good-qreport-status">
+    <span
+      >{{mode()==='design'?('DESIGN'|goodT):('PREVIEW'|goodT)}}
+      <b>·</b>
+      {{mode()==='design'?report().bands.length:preview().pages.length}}
+      {{(mode()==='design'?'Bands':'Pages')|goodT}} <b>·</b> {{'Grid'|goodT}}
+      {{measure(report().grid)}} {{unit()}}</span
+    >
+    <div>
+      <button
+        type="button"
+        (click)="setZoom(zoom()-.1)"
+        [attr.aria-label]="'Zoom out'|goodT"
+      >
+        −</button
+      ><label
+        ><span class="good-sr-only">{{'Zoom'|goodT}}</span
+        ><select [value]="zoomValue()" (change)="setZoom(number($event))">
+          <option value="custom">{{(zoom()*100).toFixed(0)}}%</option>
+          @for(z of [.25,.5,.75,1,1.25,1.5,2];track z){
+          <option [value]="z">{{z*100}}%</option>
+          }
+        </select></label
+      ><button
+        type="button"
+        (click)="setZoom(zoom()+.1)"
+        [attr.aria-label]="'Zoom in'|goodT"
+      >
+        +</button
+      ><button type="button" (click)="fit()">{{'Fit'|goodT}}</button>
+    </div>
+  </footer>
+  <span class="good-sr-only" aria-live="polite">{{announcement()}}</span>
+  @if(!wide()&&selected()&&mode()==='design'){<button
+    type="button"
+    class="good-qreport-floating-properties"
+    [style.left.px]="floating().left"
+    [style.top.px]="floating().top"
+    [attr.aria-label]="'Object properties'|goodT"
+    (click)="propertiesOpen.set(true)"
+  >
+    <svg [lucideIcon]="icons.properties" [size]="19" /></button
+  >} @if(!wide()){<good-modal
+    [(open)]="propertiesOpen"
+    size="default"
+    [scrollBody]="true"
+    mobilePresentation="dialog"
+    ><good-modal-header [title]="'Properties'|goodT" /><ng-container
+      [ngTemplateOutlet]="properties" /></good-modal
+  >}
+  <good-modal
+    [(open)]="navigationOpen"
+    size="small"
+    [scrollBody]="true"
+    mobilePresentation="dialog"
+    ><good-modal-header [title]="'Bands and fields'|goodT" /><ng-container
+      [ngTemplateOutlet]="navigation"
+  /></good-modal>
+</section>
+
+<ng-template #navigation>
+  <div class="good-qreport-section-heading">
+    <span>{{'Bands'|goodT}}</span
+    ><label class="good-qreport-add-band"
+      ><span class="good-sr-only">{{'Add band'|goodT}}</span
+      ><select
+        [disabled]="readonly()||mode()!=='design'"
+        (change)="addBand($event)"
+      >
+        <option value="">＋</option>
+        @for(kind of bandKinds;track kind){
+        <option [value]="kind">{{label(kind)|goodT}}</option>
+        }
+      </select></label
+    >
+  </div>
+  <nav class="good-qreport-band-tree" [attr.aria-label]="'Band sequence'|goodT">
+    @for(band of bands();track band.id){<button
+      type="button"
+      [attr.data-active]="selectedBandId()===band.id"
+      [attr.data-kind]="band.kind"
+      (click)="selectBand(band.id)"
+    >
+      <span class="good-qreport-band-dot"></span
+      ><span
+        >{{band.name}}<small
+          >{{label(band.kind)|goodT}} · {{measure(band.height)}}
+          {{unit()}}</small
+        ></span
+      ><b>{{band.objects.length}}</b></button
+    >}
+  </nav>
+  <div class="good-qreport-section-heading">
+    <span>{{'Data fields'|goodT}}</span
+    ><span class="good-qreport-count">{{fields().length}}</span>
+  </div>
+  <div class="good-qreport-field-tree">
+    @for(source of doc().sources;track source.id){<strong
+      >{{source.name}}<small>{{source.id}}[]</small></strong
+    >@for(field of fields();track
+    field.sourceId+'.'+field.path){@if(field.sourceId===source.id){<button
+      type="button"
+      draggable="true"
+      [disabled]="readonly()||mode()!=='design'"
+      (dragstart)="dragField($event,field)"
+      (click)="insertField(field)"
+      [title]="field.sourceId+'.'+field.path"
+    >
+      <span
+        >{{field.type.startsWith('date')?'◷':field.type==='number'?'#':'T'}}</span
+      ><span>{{field.title}}<small>{{field.path}}</small></span></button
+    >}}}@if(!fields().length){
+    <p>{{'Provide sample records or a data schema.'|goodT}}</p>
+    }
+  </div>
+  <p class="good-qreport-help">
+    {{'Click or drag onto a band'|goodT}}<br />{{'Double-click text to
+    edit.'|goodT}}
+  </p>
+  <button
+    type="button"
+    class="good-qreport-page-settings"
+    (click)="selectedId.set('');navigationOpen.set(false);propertiesOpen.set(true)"
+  >
+    {{'Page setup'|goodT}} ↗
+  </button>
+</ng-template>
+
+<ng-template #properties>
+  @if(!wide()&&propertiesOpen()&&error()){
+  <div class="good-qreport-error" role="alert">{{error()}}</div>
+  }
+  <div class="good-qreport-property-head">
+    <span
+      >{{selected()?('Object properties'|goodT):('Band and page'|goodT)}}</span
+    >@if(selected()){<svg [lucideIcon]="tools[0].icon" [size]="15" />}
+  </div>
+  <fieldset
+    class="good-qreport-properties"
+    [disabled]="readonly()||mode()!=='design'"
+  >
+    @if(selected();as o){
+    <div class="good-qreport-selected-type">
+      {{label(o.kind)|goodT}}<code>{{o.id.slice(-8)}}</code>
+    </div>
+    <label
+      >{{'Name'|goodT}}<input
+        [value]="o.name"
+        (change)="objectText('name',$event)"
+    /></label>
+    <div class="good-qreport-property-grid">
+      @for(key of ['x','y','width','height'];track key){<label
+        >{{key==='x'?'X':key==='y'?'Y':(key==='width'?'Width':'Height')|goodT}}
+        <small>{{unit()}}</small
+        ><input
+          type="number"
+          [step]="unitStep()"
+          [attr.aria-label]="(key==='x'?'X':key==='y'?'Y':((key==='width'?'Width':'Height')|goodT))+' ('+unit()+')'"
+          [value]="measure($any(o)[key])"
+          (change)="objectNumber($any(key),$event)"
+          [disabled]="o.locked" /></label
+      >}
+    </div>
+    <label class="good-qreport-check"
+      ><input
+        type="checkbox"
+        [checked]="o.locked"
+        (change)="updateObject({locked:checked($event)})"
+      />{{'Lock object'|goodT}}</label
+    >
+    @if(o.kind!=='shape'){
+    <h3>{{'Content and data'|goodT}}</h3>
+    <label
+      >{{'Binding'|goodT}}<select
+        [value]="o.value.kind"
+        (change)="binding($event)"
+      >
+        <option value="literal">{{'Static value'|goodT}}</option>
+        <option value="field">{{'Data field'|goodT}}</option>
+        <option value="template">{{'Text with fields'|goodT}}</option>
+      </select></label
+    >
+    @if(o.value.kind==='field'){<label
+      >{{'Data field'|goodT}}<select
+        [value]="o.value.sourceId+'.'+o.value.text"
+        (change)="chooseField($event)"
+      >
+        @for(f of fields();track f.sourceId+'.'+f.path){
+        <option [value]="f.sourceId+'.'+f.path">
+          {{f.sourceId}}.{{f.path}}
+        </option>
+        }
+      </select></label
+    >} @else{<label
+      >{{o.kind==='svg'?('SVG markup'|goodT):o.kind==='image'?('Image
+      source'|goodT):('Value'|goodT)}}<textarea
+        rows="4"
+        [value]="o.value.text"
+        (change)="updateValue({text:text($event)})"
+      ></textarea></label
+    >}
+    <label
+      >{{'Insert field into text'|goodT}}<select (change)="appendField($event)">
+        <option value="">{{'Choose a field'|goodT}}</option>
+        @for(f of fields();track f.sourceId+'.'+f.path){
+        <option [value]="f.sourceId+'.'+f.path">
+          {{f.sourceId}}.{{f.path}}
+        </option>
+        }
+        <option value="$page.number">{{'Page number'|goodT}}</option>
+        <option value="$page.count">{{'Page count'|goodT}}</option>
+        <option value="$report.title">{{'Report title'|goodT}}</option>
+      </select></label
+    >
+    @if(o.value.kind==='field'){<label
+      >{{'Format'|goodT}}<select
+        [value]="o.value.format??'text'"
+        (change)="updateValue({format:$any(text($event))})"
+      >
+        <option value="text">{{'Text'|goodT}}</option>
+        <option value="date">{{'Date'|goodT}}</option>
+        <option value="number">{{'Number'|goodT}}</option>
+        <option value="currency">{{'Currency'|goodT}}</option>
+      </select></label
+    >@if(o.value.format==='currency'){<label
+      >{{'Currency'|goodT}}<input
+        maxlength="3"
+        [value]="o.value.currency??'EUR'"
+        (change)="updateValue({currency:text($event)})" /></label
+    >}} } @if(o.kind==='text'){
+    <h3>{{'Typography'|goodT}}</h3>
+    <div class="good-qreport-property-grid">
+      <label
+        >{{'Font size'|goodT}} <small>pt</small
+        ><input
+          type="number"
+          min="4"
+          max="200"
+          [value]="o.fontSize"
+          (change)="objectNumber('fontSize',$event)" /></label
+      ><label
+        >{{'Font'|goodT}}<select
+          [value]="o.fontFamily"
+          (change)="objectText('fontFamily',$event)"
+        >
+          <option value="sans-serif">Sans serif</option>
+          <option value="serif">Serif</option>
+          <option value="monospace">Monospace</option>
+        </select></label
+      >
+    </div>
+    <div class="good-qreport-property-actions">
+      <button
+        type="button"
+        [attr.aria-pressed]="o.bold"
+        (click)="updateObject({bold:!o.bold})"
+      >
+        <b>B</b> {{'Bold'|goodT}}</button
+      ><button
+        type="button"
+        [attr.aria-pressed]="o.italic"
+        (click)="updateObject({italic:!o.italic})"
+      >
+        <i>I</i> {{'Italic'|goodT}}
+      </button>
+    </div>
+    <label
+      >{{'Text alignment'|goodT}}<select
+        [value]="o.align"
+        (change)="objectText('align',$event)"
+      >
+        <option value="left">{{'Left'|goodT}}</option>
+        <option value="center">{{'Center'|goodT}}</option>
+        <option value="right">{{'Right'|goodT}}</option>
+      </select></label
+    >
+    } @if(o.kind==='shape'){
+    <h3>{{'Shape'|goodT}}</h3>
+    <label
+      >{{'Shape'|goodT}}<select
+        [value]="o.shape"
+        (change)="objectText('shape',$event)"
+      >
+        <option value="rectangle">{{'Rectangle'|goodT}}</option>
+        <option value="ellipse">{{'Ellipse'|goodT}}</option>
+        <option value="line">{{'Line'|goodT}}</option>
+      </select></label
+    ><label
+      >{{'Stroke width'|goodT}} <small>{{unit()}}</small
+      ><input
+        type="number"
+        [step]="unitStep()"
+        min="0"
+        [max]="measure(10)"
+        [value]="measure(o.strokeWidth)"
+        (change)="objectNumber('strokeWidth',$event)" /></label
+    >} @if(o.kind==='image'||o.kind==='svg'){<button
+      type="button"
+      class="good-qreport-asset-picker"
+      (click)="assetInput.click()"
+    >
+      {{'Choose asset file'|goodT}}</button
+    ><input
+      #assetInput
+      type="file"
+      hidden
+      [accept]="o.kind==='svg'?'.svg,image/svg+xml':'image/png,image/jpeg,image/webp,image/gif'"
+      (change)="loadAsset($event)"
+    /><label
+      >{{'Image fit'|goodT}}<select
+        [value]="o.fit"
+        (change)="objectText('fit',$event)"
+      >
+        <option value="contain">{{'Contain'|goodT}}</option>
+        <option value="cover">{{'Cover'|goodT}}</option>
+      </select></label
+    >}
+    <div class="good-qreport-property-grid">
+      <label
+        >{{'Color'|goodT}}<input
+          type="color"
+          [value]="o.color"
+          (change)="objectText('color',$event)" /></label
+      ><label
+        >{{'Background'|goodT}}<input
+          [value]="o.background"
+          (change)="objectText('background',$event)"
+      /></label>
+    </div>
+    <h3>{{'Arrange'|goodT}}</h3>
+    <div class="good-qreport-property-actions">
+      <button type="button" (click)="align('left')">{{'Left'|goodT}}</button
+      ><button type="button" (click)="align('center')">
+        {{'Center'|goodT}}</button
+      ><button type="button" (click)="align('right')">{{'Right'|goodT}}</button>
+    </div>
+    <div class="good-qreport-property-actions">
+      <button type="button" (click)="arrange('front')">
+        {{'Bring to front'|goodT}}</button
+      ><button type="button" (click)="arrange('back')">
+        {{'Send to back'|goodT}}
+      </button>
+    </div>
+    <div class="good-qreport-property-actions">
+      <button type="button" (click)="duplicate()">
+        <svg
+          [lucideIcon]="icons.copy"
+          [size]="14"
+        />{{'Duplicate'|goodT}}</button
+      ><button type="button" (click)="remove()" [disabled]="o.locked">
+        <svg [lucideIcon]="icons.remove" [size]="14" />{{'Delete'|goodT}}
+      </button>
+    </div>
+    }@else{ @if(selectedBand();as band){<label
+      >{{'Band name'|goodT}}<input
+        [value]="band.name"
+        (change)="bandProperty({name:text($event)})" /></label
+    ><label
+      >{{'Band height'|goodT}} <small>{{unit()}}</small
+      ><input
+        type="number"
+        [min]="measure(2)"
+        [step]="unitStep()"
+        [value]="measure(band.height)"
+        (change)="bandHeight($event)"
+    /></label>
+    @if(band.kind==='subdetail'){<label
+      >{{'Parent detail band'|goodT}}<select
+        [value]="band.parentBandId"
+        (change)="parentBand($event)"
+      >
+        @for(b of bands();track
+        b.id){@if((b.kind==='detail'||b.kind==='subdetail')&&b.id!==band.id){
+        <option [value]="b.id">{{b.name}}</option>
+        }}
+      </select></label
+    ><label
+      >{{'Data source'|goodT}}<select
+        [value]="band.sourceId"
+        (change)="bandProperty({sourceId:text($event)})"
+      >
+        @for(s of doc().sources;track s.id){@if(s.parentSourceId){
+        <option [value]="s.id">{{s.name}}</option>
+        }}
+      </select></label
+    >} @if(band.kind==='groupHeader'){<label
+      >{{'Group by'|goodT}}<select
+        [value]="band.groupBy"
+        (change)="bandProperty({groupBy:text($event)})"
+      >
+        @for(f of fields();track
+        f.sourceId+'.'+f.path){@if(f.sourceId===report().rootSourceId){
+        <option [value]="f.path">{{f.path}}</option>
+        }}
+      </select></label
+    ><label class="good-qreport-check"
+      ><input
+        type="checkbox"
+        [checked]="band.repeatOnPage"
+        (change)="bandProperty({repeatOnPage:checked($event)})"
+      />{{'Repeat on page'|goodT}}</label
+    >} @if(band.kind==='groupFooter'){<label
+      >{{'Group header'|goodT}}<select
+        [value]="band.groupHeaderId"
+        (change)="bandProperty({groupHeaderId:text($event)})"
+      >
+        @for(b of bands();track b.id){@if(b.kind==='groupHeader'){
+        <option [value]="b.id">{{b.name}}</option>
+        }}
+      </select></label
+    >}
+    <div class="good-qreport-property-actions">
+      <button
+        type="button"
+        (click)="bandMove(-1)"
+        [attr.aria-label]="'Move band up'|goodT"
+      >
+        <svg [lucideIcon]="icons.up" [size]="14" /></button
+      ><button
+        type="button"
+        (click)="bandMove(1)"
+        [attr.aria-label]="'Move band down'|goodT"
+      >
+        <svg [lucideIcon]="icons.down" [size]="14" /></button
+      ><button type="button" (click)="removeBand()">
+        {{'Delete band'|goodT}}
+      </button>
+    </div>
+    }
+    <h3>{{'Page setup'|goodT}}</h3>
+    <label
+      >{{'Units'|goodT}}<select
+        [value]="unit()"
+        (change)="pageOption('unit',$event)"
+      >
+        <option value="mm">mm</option>
+        <option value="cm">cm</option>
+        <option value="in">inch</option>
+      </select></label
+    >
+
+    <label
+      >{{'Paper size'|goodT}}<select
+        [value]="paperSize()"
+        (change)="paperPreset($event)"
+      >
+        <option value="" [selected]="paperSize()===''">
+          {{'Custom'|goodT}}
+        </option>
+        @for(format of paperFormats;track format.id){
+        <option [value]="format.id" [selected]="paperSize()===format.id">
+          {{format.id}} · {{measure(format.width)}} × {{measure(format.height)}}
+          {{unit()}}
+        </option>
+        }
+      </select></label
+    >
+    <div class="good-qreport-property-grid">
+      @for(key of
+      ['width','height','marginTop','marginRight','marginBottom','marginLeft'];track
+      key){<label
+        >{{pageLabel(key)|goodT}} <small>{{unit()}}</small
+        ><input
+          type="number"
+          min="0"
+          [step]="unitStep()"
+          [value]="measure($any(report().page)[key])"
+          (change)="pageProperty($any(key),$event)" /></label
+      >}
+    </div>
+    <label
+      >{{'Grid'|goodT}} <small>{{unit()}}</small
+      ><input
+        type="number"
+        [min]="measure(0.1)"
+        [max]="measure(10)"
+        [step]="unitStep()"
+        [value]="measure(report().grid)"
+        (change)="gridProperty($event)"
+    /></label>
+    <label
+      >{{'Resolution'|goodT}} <small>DPI</small
+      ><input
+        type="number"
+        min="1"
+        max="9600"
+        step="1"
+        [value]="report().page.dpi??300"
+        (change)="pageOption('dpi',$event)"
+    /></label>
+    <label
+      >{{'Color space'|goodT}}<select
+        [value]="report().page.colorSpace??'rgb'"
+        (change)="pageOption('colorSpace',$event)"
+      >
+        <option value="rgb">RGB</option>
+        <option value="cmyk">CMYK</option>
+        <option value="hsl">HSL</option>
+        <option value="oklab">OKLab</option>
+        <option value="oklch">OKLCH</option>
+      </select></label
+    >
+    <good-select-locale
+      mode="locale"
+      [label]="'Report locale'|goodT"
+      [showLabel]="true"
+      [value]="report().locale"
+      (valueChange)="reportLocale($event)"
+      [disabled]="readonly()||mode()!=='design'"
+    />
+    <p class="good-qreport-help">
+      {{'Select an object to edit its properties.'|goodT}}
+    </p>
+    }
+  </fieldset>
+</ng-template>

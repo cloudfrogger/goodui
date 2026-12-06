@@ -1,7 +1,7 @@
 {
   "upstream": "cloudfrogger/goodui",
   "version": "0.0.102",
-  "selectors": 184,
+  "selectors": 185,
   "families": [
     {
       "id": "typography",
@@ -859,6 +859,16 @@
         "good-chat-composer",
         "good-message-content",
         "good-message-inline"
+      ]
+    },
+    {
+      "id": "qreport",
+      "label": "QReport Reportdesigner",
+      "category": "Inhalte",
+      "icon": "FileText",
+      "route": "/components/qreport",
+      "selectors": [
+        "good-qreport"
       ]
     }
   ],
